@@ -1,0 +1,319 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "external-results",
+  "title": "Raw files an external HealGuard evaluation may consist of",
+  "$defs": {
+    "benchmark": {
+      "type": "object",
+      "required": [
+        "results"
+      ],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "verdict"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "id"
+                ]
+              },
+              {
+                "required": [
+                  "caller",
+                  "originalLocator",
+                  "proposedLocator"
+                ]
+              }
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "caller": {
+                "type": "string",
+                "minLength": 1
+              },
+              "originalLocator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "proposedLocator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "before": {
+                "type": "object",
+                "required": [
+                  "role",
+                  "name"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "after": {
+                "type": "object",
+                "required": [
+                  "role",
+                  "name"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "verdict": {
+                "enum": [
+                  "same",
+                  "different",
+                  "uncertain",
+                  null
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "score": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "recorded": {
+                "type": "boolean"
+              },
+              "status": {
+                "enum": [
+                  "completed",
+                  "recorded-only",
+                  "unresolved",
+                  "execution-error",
+                  "not-checked"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "healenium_healed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "tool": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "healguard-report": {
+      "type": "object",
+      "required": [
+        "summary",
+        "results"
+      ],
+      "properties": {
+        "summary": {
+          "type": "object",
+          "required": [
+            "checks",
+            "recorded",
+            "same",
+            "uncertain",
+            "different"
+          ],
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "recorded",
+              "verdict",
+              "reasons",
+              "score"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recorded": {
+                "type": "boolean"
+              },
+              "verdict": {
+                "enum": [
+                  "same",
+                  "different",
+                  "uncertain"
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "score": {
+                "type": "number"
+              },
+              "status": {
+                "enum": [
+                  "completed",
+                  "recorded-only",
+                  "unresolved",
+                  "execution-error",
+                  "not-checked"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "healenium_healed": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "healguard-verdicts": {
+      "type": "object",
+      "required": [
+        "healguard_version",
+        "rows"
+      ],
+      "properties": {
+        "healguard_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "anyOf": [
+              {
+                "required": [
+                  "id"
+                ]
+              },
+              {
+                "required": [
+                  "pageObject",
+                  "locator",
+                  "healedTo"
+                ]
+              }
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pageObject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "healedTo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "healguard_verdict": {
+                "enum": [
+                  "same",
+                  "different",
+                  "uncertain",
+                  null
+                ]
+              },
+              "healguard_reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "original": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "healenium_picked": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "healenium_healed": {
+                "type": "boolean"
+              },
+              "recorded": {
+                "type": "boolean"
+              },
+              "status": {
+                "enum": [
+                  "completed",
+                  "recorded-only",
+                  "unresolved",
+                  "execution-error",
+                  "not-checked"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

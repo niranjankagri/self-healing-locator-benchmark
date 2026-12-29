@@ -15,4 +15,7 @@ baselines/
 datasets/**/*.json
 reports/reviewed/
 docs/BENCHMARK_RESULTS.md
+docs/EXTERNAL_COMPARISON.md
+reports/comparison/
+evaluations/
 private/

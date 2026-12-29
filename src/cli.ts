@@ -1,11 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { collectLiveProposals } from './adapters/healenium/live.ts';
 import { baselineDifferences, baselineFiles, recordBaseline } from './baseline/recorder.ts';
 import { acceptVerdicts, gateProblems, reviewProblems } from './benchmark/gates.ts';
 import { runPerformance } from './benchmark/performance.ts';
 import { launch, runBenchmark, type RunOptions } from './benchmark/runner.ts';
 import { COMMANDS, parseCli, USAGE, UsageError, type CliOptions, type Command } from './cli-options.ts';
+import { runCompare } from './comparison/command.ts';
+import { extractReference, loadReference, REFERENCE_FILE } from './comparison/reference.ts';
 import { DATASET_DIRS, fromRoot, LIVE_PROPOSALS } from './configuration/config.ts';
 import type { DatasetName, RunResults } from './models/types.ts';
 import { buildSite, publishResults } from './reporting/build.ts';
@@ -111,6 +114,24 @@ async function live(options: CliOptions): Promise<number> {
   return Math.max(code, report(missing, 'every recorded heal has a live counterpart'));
 }
 
+/** Verifies the artifact of the preserved run and that the committed extract is what it contains. */
+function evidence(options: CliOptions): number {
+  const extract = extractReference(fs.readFileSync(options.artifact ?? ''));
+  if (options.accept) writeJson(REFERENCE_FILE, extract);
+  const same = isDeepStrictEqual(loadReference(), JSON.parse(JSON.stringify(extract)));
+  return report(
+    same ? [] : ['the committed extract is not what the artifact contains'],
+    'the artifact has the published checksum, and the committed extract matches it',
+  );
+}
+
+function compare(options: CliOptions): number {
+  const { code, output, errors } = runCompare(options);
+  process.stdout.write(output);
+  for (const error of errors) log.error(error);
+  return code;
+}
+
 const HANDLERS: Record<Command, (options: CliOptions) => number | Promise<number>> = {
   validate,
   record,
@@ -134,6 +155,8 @@ const HANDLERS: Record<Command, (options: CliOptions) => number | Promise<number
     if (options.accept) publishResults(fromRoot('site'));
     return 0;
   },
+  evidence,
+  compare,
   serve: (options) => serveSite(fromRoot('site'), options.port),
   clean: (options) => {
     for (const dir of [path.resolve(options.output), fromRoot('site'), fromRoot('coverage')]) {

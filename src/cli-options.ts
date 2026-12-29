@@ -16,6 +16,8 @@ export const COMMANDS = [
   'live',
   'performance',
   'report',
+  'evidence',
+  'compare',
   'serve',
   'clean',
 ] as const;
@@ -30,6 +32,8 @@ Commands
   live          start Healenium, collect fresh proposals and evaluate them (needs Docker, Java 21+ and Chrome)
   performance   measure how long each stage takes, one lookup at a time
   report        build the dashboard and the exports from the results in the output folder
+  evidence      check the downloaded artifact of the preserved run against its checksum (needs --artifact)
+  compare       compare external HealGuard results with the preserved run
   serve         serve the built dashboard on http://localhost:5190
   clean         delete the generated folders (output, site, coverage)
 
@@ -49,7 +53,11 @@ Options
   --fresh-baseline       record new baselines for this run (always on for Firefox and WebKit)
   --check                record: compare with the committed baselines instead of replacing them
   --accept               benchmark: store the verdicts as reviewed; live: store the proposals as recorded;
-                         report: also write docs/BENCHMARK_RESULTS.md
+                         report: also write docs/BENCHMARK_RESULTS.md; evidence: store the extract;
+                         compare: publish the reviewed summary
+  --reviewed <sha256>    compare --accept: checksum of the public summary a person has read
+  --artifact <zip>       evidence: the downloaded output-chromium.zip
+  --submission <folder>  compare: folder with submission.json (default: evaluations/healguard-original-18)
   --port <n>             serve: port of the dashboard (default 5190)
   --keep-backend         live: leave the Healenium containers running
 `;
@@ -70,6 +78,9 @@ export interface CliOptions extends Settings {
   accept: boolean;
   keepBackend: boolean;
   port: number;
+  artifact: string | null;
+  submission: string | null;
+  reviewed: string | null;
 }
 
 export class UsageError extends Error {}
@@ -112,6 +123,9 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
         check: { type: 'boolean', default: false },
         accept: { type: 'boolean', default: false },
         'keep-backend': { type: 'boolean', default: false },
+        artifact: { type: 'string' },
+        submission: { type: 'string' },
+        reviewed: { type: 'string' },
       },
     });
   } catch (error) {
@@ -127,6 +141,7 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
   if (values.accept && command === 'benchmark' && !complete) {
     throw new UsageError('--accept needs a complete run: leave out scenario, dataset, category and strategy');
   }
+  if (command === 'evidence' && !values.artifact) throw new UsageError('evidence needs --artifact <zip>');
   return {
     ...defaults,
     command,
@@ -149,5 +164,8 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
     accept: values.accept,
     keepBackend: values['keep-backend'],
     port: positive('port', values.port),
+    artifact: values.artifact ?? null,
+    submission: values.submission ?? null,
+    reviewed: values.reviewed ?? null,
   };
 }

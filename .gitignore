@@ -13,3 +13,7 @@ test-results/
 .idea/
 .vscode/
 private/
+# Only the waiting example is tracked here. External results belong in private/
+evaluations/*/*
+!evaluations/*/reference.json
+!evaluations/*/submission.json
