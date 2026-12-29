@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Results of an independent benchmark of Healenium and HealGuard: which locator repairs are wrong, and which checks notice."
+    />
+    <title>Self-healing locator benchmark</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23257de0' stroke-width='3'/%3E%3Ccircle cx='8' cy='8' r='1.5' fill='%23257de0'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to the results</a>
+    <header class="top">
+      <div class="bar">
+        <p class="brand">Self-healing locator benchmark</p>
+        <button type="button" id="theme" class="quiet">Theme: system</button>
+      </div>
+      <nav aria-label="Sections"><ul id="nav"></ul></nav>
+    </header>
+    <main id="content" tabindex="-1"><p id="loading" role="status">Loading results</p></main>
+    <footer>
+      <p>
+        Independent evaluation. Healenium is an EPAM project; HealGuard is by Suneet Malhotra. Neither project
+        endorses these results.
+        <a href="https://github.com/niranjankagri/self-healing-locator-benchmark">Source and method</a>
+      </p>
+    </footer>
+    <dialog id="detail" aria-labelledby="detail-title"></dialog>
+    <div id="tip" role="tooltip" hidden></div>
+    <noscript>This page needs JavaScript. The same results are in data/BENCHMARK_RESULTS.md.</noscript>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
