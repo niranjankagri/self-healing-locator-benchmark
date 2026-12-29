@@ -22,7 +22,11 @@ export async function auditCase(
 ): Promise<AuditRecord> {
   const { original, modified } = scenario.releases;
   const act = (page: ScenarioPage, target: ReturnType<ScenarioPage['locate']>): Promise<Observation> =>
-    page.observe(target, () => page.act(target));
+    page.observe(
+      target,
+      () => page.act(target),
+      label.assertion.type === 'url' ? label.assertion.path : null,
+    );
   const shoot = async (page: ScenarioPage, marks: Mark[], suffix: string): Promise<string | null> => {
     if (!screenshots) return null;
     fs.mkdirSync(screenshots, { recursive: true });
