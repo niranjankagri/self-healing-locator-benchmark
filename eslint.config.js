@@ -2,7 +2,18 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['output/', 'site/', 'coverage/', '.cache/', 'playwright-report/', 'test-results/', 'fixtures/'] },
+  {
+    ignores: [
+      'output/',
+      'site/',
+      'coverage/',
+      '.cache/',
+      'playwright-report/',
+      'test-results/',
+      'fixtures/',
+      '**/target/',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
@@ -19,8 +30,14 @@ export default tseslint.config(
     files: ['src/reporting/dashboard/**/*.js'],
     languageOptions: {
       globals: {
-        document: 'readonly', window: 'readonly', localStorage: 'readonly', location: 'readonly',
-        fetch: 'readonly', matchMedia: 'readonly', URLSearchParams: 'readonly', history: 'readonly',
+        document: 'readonly',
+        window: 'readonly',
+        localStorage: 'readonly',
+        location: 'readonly',
+        fetch: 'readonly',
+        matchMedia: 'readonly',
+        URLSearchParams: 'readonly',
+        history: 'readonly',
       },
     },
   },
