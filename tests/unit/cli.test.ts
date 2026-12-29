@@ -127,4 +127,17 @@ describe('files and processes', () => {
     );
     await expect(run('no-such-program', [], { cwd: temp, logFile })).rejects.toThrow('Could not start');
   });
+
+  it('tc191 regression: a path with shell characters reaches the program unchanged, also through cmd.exe', async () => {
+    const logFile = path.join(temp, 'env.log');
+    const folder = path.join(temp, 'R&D files');
+    const print = path.join(temp, 'print.cjs');
+    fs.writeFileSync(print, 'console.log(process.env.BENCH_OUTPUT)');
+    const [command, args] =
+      process.platform === 'win32'
+        ? ['cmd.exe', ['/d', '/s', '/c', 'node', 'print.cjs']]
+        : ['node', ['print.cjs']];
+    await run(command, args, { cwd: temp, logFile, env: { BENCH_OUTPUT: folder } });
+    expect(fs.readFileSync(logFile, 'utf8').trim()).toBe(folder);
+  });
 });

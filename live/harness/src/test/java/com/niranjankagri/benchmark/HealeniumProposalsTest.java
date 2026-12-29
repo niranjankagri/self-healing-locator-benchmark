@@ -52,12 +52,12 @@ public class HealeniumProposalsTest {
         driver = SelfHealingDriver.create(chrome);
         recorder = new RecordingHealingService(driver.getCurrentEngine());
         driver.getCurrentEngine().setHealingService(recorder);
-        page = new LookupPage(driver, required("bench.baseUrl"));
+        page = new LookupPage(driver, required("bench.baseUrl", System.getProperty("bench.baseUrl")));
     }
 
     @DataProvider
     public Object[][] lookups() throws IOException {
-        Lookup[] all = JSON.readValue(Path.of(required("bench.lookups")).toFile(), Lookup[].class);
+        Lookup[] all = JSON.readValue(Path.of(required("BENCH_LOOKUPS", System.getenv("BENCH_LOOKUPS"))).toFile(), Lookup[].class);
         Object[][] rows = new Object[all.length][];
         for (int i = 0; i < all.length; i++) {
             rows[i] = new Object[]{all[i]};
@@ -89,7 +89,7 @@ public class HealeniumProposalsTest {
         if (driver != null) {
             driver.quit();
         }
-        Path output = Path.of(required("bench.output"));
+        Path output = Path.of(required("BENCH_OUTPUT", System.getenv("BENCH_OUTPUT")));
         Files.createDirectories(output.toAbsolutePath().getParent());
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("browser", browserVersion);
@@ -97,10 +97,9 @@ public class HealeniumProposalsTest {
         JSON.writeValue(output.toFile(), result);
     }
 
-    private static String required(String name) {
-        String value = System.getProperty(name);
+    private static String required(String name, String value) {
         if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Missing system property " + name + ": start this suite with npm run benchmark:live");
+            throw new IllegalStateException("Missing setting " + name + ": start this suite with npm run benchmark:live");
         }
         return value;
     }

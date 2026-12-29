@@ -164,8 +164,6 @@ async function runHarness(output: string, settings: Settings): Promise<LivePropo
       '-ntp',
       'verify',
       `-Dbench.baseUrl=${app.baseUrl}`,
-      `-Dbench.lookups=${lookups}`,
-      `-Dbench.output=${result}`,
       `-Dheadless=${settings.headless}`,
       `-Dhlm.server.url=${settings.healeniumUrl}`,
       `-Dhlm.imitator.url=${settings.imitatorUrl}`,
@@ -173,6 +171,7 @@ async function runHarness(output: string, settings: Settings): Promise<LivePropo
     await run(command, args, {
       cwd: fromRoot('live', 'harness'),
       logFile: path.join(output, 'live', 'harness.log'),
+      env: { BENCH_LOOKUPS: lookups, BENCH_OUTPUT: result },
     });
     const { browser, proposals } = readJson<{ browser: string; proposals: LiveProposal[] }>(result);
     return {
