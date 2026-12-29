@@ -64,11 +64,12 @@ export function findings(run: RunResults, summary: Summary): Finding[] {
 
   const torque = first.get('HLM-11');
   const torqueRight = first.get('EXT-131');
+  const torqueScore = run.cases.find((c) => c.id === 'HLM-11')?.healenium;
   if (torque) {
     add(
       'finding',
       'Torque wrench: Healenium was confident and wrong',
-      `Healenium healed the torque wrench label to the spirit level's button with a clear lead (0.897 against 0.781), so the margin rule let it through. HealGuard answered ${say(torque)}.` +
+      `Healenium healed the torque wrench label to the spirit level's button with a clear lead (${torqueScore?.score.toFixed(3)} against ${torqueScore?.runnerUp?.toFixed(3)}), so the margin rule let it through. HealGuard answered ${say(torque)}.` +
         (torqueRight
           ? ` The rejection does not mean HealGuard knows the right card: for the right button (EXT-131, a hand-written proposal) it answered ${say(torqueRight)}.`
           : ''),
@@ -92,10 +93,13 @@ export function findings(run: RunResults, summary: Summary): Finding[] {
     const blocked = ids(
       (e, c) => c.dataset === 'original' && !wrong(c) && e.identity?.verdict === 'different',
     );
+    const relabelled = blocked.every((id) =>
+      first.get(id)?.identity?.reasons[0]?.startsWith('accessible name changed'),
+    );
     add(
       'finding',
       'HealGuard rejects legitimate heals when the wording changes',
-      `On the original heals it accepted ${share(d.overall.verifiedRepairRate)} of the correct repairs, rejected ${share(d.overall.blockedRepairRate)} and was uncertain about ${d.counts.uncertainCorrect}. Every rejection there is a control that was relabelled, such as Log in to Sign in.`,
+      `On the original heals it accepted ${share(d.overall.verifiedRepairRate)} of the correct repairs, rejected ${share(d.overall.blockedRepairRate)} and was uncertain about ${d.counts.uncertainCorrect}.${relabelled ? ' Every rejection there is a control that was relabelled, such as Log in to Sign in.' : ''}`,
       blocked,
     );
   }
@@ -118,7 +122,7 @@ export function findings(run: RunResults, summary: Summary): Finding[] {
     add(
       'finding',
       'The effect check finds wrong repairs that identity does not reject',
-      `${behaviour.length} incorrect repairs were accepted or doubted by the identity check and rejected by HealGuard's effect check, for example a Submit button that keeps its label and place but now pays.`,
+      `${behaviour.length} incorrect repairs, over all datasets, were accepted or doubted by the identity check and rejected by HealGuard's effect check, for example a Submit button that keeps its label and place but now pays.`,
       behaviour,
     );
   }
@@ -128,7 +132,7 @@ export function findings(run: RunResults, summary: Summary): Finding[] {
     add(
       'finding',
       'A wrong product through the same endpoint has the same effect',
-      `For ${payload.length} incorrect repairs HealGuard's effect check answered \`same\`: the request goes to the same path and only its payload names another product, amount or step. HealGuard documents that it strips query strings; request bodies are not compared either. In ${escaped.length} of them the identity check also said \`same\`, so neither check objected. This benchmark's own payload comparison marked all ${payload.filter((id) => first.get(id)?.payload.verdict === 'different').length} as different.`,
+      `For ${payload.length} incorrect repairs HealGuard's effect check answered \`same\`: the method and path of the request stayed the same, or only stored state changed, while the payload named another product, amount or step. HealGuard documents that it compares method and path without the query. In ${escaped.length} of them the identity check also said \`same\`, so neither check objected. This benchmark's own payload comparison marked all ${payload.filter((id) => first.get(id)?.payload.verdict === 'different').length} as different, and ${ids((e, c) => !wrong(c) && e.payload.verdict === 'different').length} correct repairs. That works on these deterministic pages; real payloads with times and ids would need rules.`,
       payload,
     );
   }
@@ -160,12 +164,15 @@ export function findings(run: RunResults, summary: Summary): Finding[] {
         .map((r) => r.lookupId),
     );
   }
-  add(
-    'hypothesis',
-    'Why Healenium preferred the wrong card',
-    "After the learning run the Healenium database holds a reference for the torque wrench button under addToCart (text: Add to cart) but none under buttonLabel. The wrong heal has exactly the score of a comparison with that addToCart reference, so Healenium probably compared with the button as it was before the click. That would explain the result, but it was not traced through Healenium's source.",
-    ['HLM-11'],
-  );
+  const addedLater = run.cases.find((c) => c.id === 'HLM-04')?.healenium?.score;
+  if (torque && torqueScore && torqueScore.score === addedLater) {
+    add(
+      'hypothesis',
+      'Why Healenium preferred the wrong card',
+      `The wrong heal has exactly the score (${torqueScore.score.toFixed(3)}) with which addToCart was healed to a button reading Add to basket (HLM-04). After the learning run the Healenium database holds the torque wrench button under addToCart, where it reads Add to cart, but has no entry for it under buttonLabel. So Healenium probably compared with the button as it was before the click. This was not traced through Healenium's source.`,
+      ['HLM-11', 'HLM-04'],
+    );
+  }
   add(
     'recommendation',
     'Combine the checks, and keep a person for what stays uncertain',
@@ -174,7 +181,7 @@ export function findings(run: RunResults, summary: Summary): Finding[] {
   add(
     'recommendation',
     'Give repeated items a stable hook',
-    'Most wrong heals pick a look-alike in a repeated card or row. A test id per item removes the ambiguity before any healing is needed.',
+    'The torque wrench heal went to the same button in another card. A test id per item makes such a locator unambiguous, so it needs no healing after a redesign.',
   );
   add(
     'limitation',
