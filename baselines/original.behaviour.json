@@ -1,0 +1,342 @@
+{
+  "cart-count": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\",\"socket-set\"]"
+      },
+      "text": "2",
+      "failure": null
+    }
+  },
+  "cart-row-1": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/cart.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\",\"socket-set\"]"
+      },
+      "text": "Torque wrench",
+      "failure": null
+    }
+  },
+  "cart-row-2": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/cart.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\",\"socket-set\"]"
+      },
+      "text": "Socket set",
+      "failure": null
+    }
+  },
+  "cart-total": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/cart.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\",\"socket-set\"]"
+      },
+      "text": "€84.50",
+      "failure": null
+    }
+  },
+  "checkout": {
+    "effect": {
+      "requests": [
+        "GET /confirmation.html"
+      ],
+      "urlChange": "/confirmation.html",
+      "dialogs": [],
+      "domDelta": {
+        "navigation": -1,
+        "link": -1,
+        "table": -1,
+        "row": -2,
+        "cell": -4,
+        "button": -1
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/confirmation.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "lastOrder": "{\"number\":\"HS-1014\",\"total\":84.5}",
+        "cart": "[]"
+      },
+      "text": null,
+      "failure": null
+    }
+  },
+  "log-out": {
+    "effect": {
+      "requests": [
+        "GET /index.html"
+      ],
+      "urlChange": "/index.html",
+      "dialogs": [],
+      "domDelta": {
+        "navigation": -1,
+        "link": -1,
+        "button": -3,
+        "heading": -3,
+        "form": 1,
+        "textbox": 2
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/index.html",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "login-button": {
+    "effect": {
+      "requests": [
+        "GET /products.html"
+      ],
+      "urlChange": "/products.html",
+      "dialogs": [],
+      "domDelta": {
+        "form": -1,
+        "heading": 3,
+        "textbox": -2,
+        "button": 3,
+        "navigation": 1,
+        "link": 1
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[]"
+      },
+      "text": null,
+      "failure": null
+    }
+  },
+  "login-email": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[]"
+      },
+      "text": null,
+      "failure": null
+    }
+  },
+  "login-error": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/index.html",
+      "dialogs": [],
+      "storage": {},
+      "text": "Email or password is wrong.",
+      "failure": null
+    }
+  },
+  "login-password": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[]"
+      },
+      "text": null,
+      "failure": null
+    }
+  },
+  "open-cart": {
+    "effect": {
+      "requests": [
+        "GET /cart.html"
+      ],
+      "urlChange": "/cart.html",
+      "dialogs": [],
+      "domDelta": {
+        "button": -3,
+        "heading": -3,
+        "table": 1,
+        "row": 2,
+        "cell": 4
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/cart.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\",\"socket-set\"]"
+      },
+      "text": null,
+      "failure": null
+    }
+  },
+  "order-heading": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/confirmation.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "lastOrder": "{\"number\":\"HS-1014\",\"total\":84.5}",
+        "cart": "[]"
+      },
+      "text": "Thank you for your order",
+      "failure": null
+    }
+  },
+  "order-number": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/confirmation.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "lastOrder": "{\"number\":\"HS-1014\",\"total\":84.5}",
+        "cart": "[]"
+      },
+      "text": "HS-1014",
+      "failure": null
+    }
+  },
+  "socket-add": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\",\"socket-set\"]"
+      },
+      "text": null,
+      "failure": null
+    }
+  },
+  "spirit-price": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[]"
+      },
+      "text": "€12.25",
+      "failure": null
+    }
+  },
+  "torque-add": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\"]"
+      },
+      "text": null,
+      "failure": null
+    }
+  },
+  "torque-label": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\",\"socket-set\"]"
+      },
+      "text": "In cart",
+      "failure": null
+    }
+  },
+  "torque-price": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[]"
+      },
+      "text": "€49.00",
+      "failure": null
+    }
+  }
+}

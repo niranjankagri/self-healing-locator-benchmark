@@ -1,0 +1,679 @@
+{
+  "add-photo": {
+    "tag": "button",
+    "role": "button",
+    "name": "add photo",
+    "text": "add photo",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "damage report",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "add photo"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "send report"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.08043212890625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "photo"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "adjust-ladder": {
+    "tag": "button",
+    "role": "button",
+    "name": "add one",
+    "text": "add one",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "adjust stock",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "add one"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "add one"
+    ],
+    "box": {
+      "x": 0.24205322265625,
+      "y": 0.15763888888888888,
+      "w": 0.07000732421875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "lp"
+      ],
+      "attrs": {
+        "data-t": "ladder"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "book-tuesday": {
+    "tag": "button",
+    "role": "button",
+    "name": "book",
+    "text": "book",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "van bookings",
+    "container": "tr:tuesday",
+    "dupIndex": 1,
+    "dupCount": 3,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "book"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.2787353515625,
+      "y": 0.23875,
+      "w": 0.0519287109375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "b-tue"
+      ],
+      "attrs": {
+        "data-d": "tue"
+      },
+      "depth": 7,
+      "siblingIndex": 0,
+      "parentTag": "td"
+    }
+  },
+  "driver-last-name": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "last name",
+    "text": "",
+    "type": "",
+    "nameAttr": "last",
+    "hrefPath": "",
+    "label": "last name",
+    "heading": "driver",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "last name",
+    "altNames": [
+      "last name"
+    ],
+    "slot": {
+      "index": 1,
+      "count": 3
+    },
+    "peerNames": [
+      "first name",
+      "licence number"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.2520833333333333,
+      "w": 0.25,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "ln",
+      "classes": [],
+      "attrs": {
+        "name": "last"
+      },
+      "depth": 4,
+      "siblingIndex": 1,
+      "parentTag": "form"
+    }
+  },
+  "driver-save": {
+    "tag": "button",
+    "role": "button",
+    "name": "save driver",
+    "text": "save driver",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "driver",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "save driver"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.453125,
+      "y": 0.33541666666666664,
+      "w": 0.08665771484375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "sdr",
+      "classes": [],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "internal-note": {
+    "tag": "textarea",
+    "role": "textbox",
+    "name": "internal note",
+    "text": "",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "notes",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "internal note"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.203125,
+      "y": 0.2042013888888889,
+      "w": 0.25,
+      "h": 0.05333333333333334
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "nt"
+      ],
+      "attrs": {
+        "aria-label": "Internal note"
+      },
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "new-order-fr": {
+    "tag": "button",
+    "role": "button",
+    "name": "new order",
+    "text": "new order",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "orders",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "new order"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "export"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.081103515625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "nw"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "open-faq": {
+    "tag": "a",
+    "role": "link",
+    "name": "questions",
+    "text": "questions",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "/help/faq",
+    "label": "",
+    "heading": "",
+    "container": "nav:help",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "questions"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "chat"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.06222222222222222,
+      "w": 0.05628662109375,
+      "h": 0.01888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "faq"
+      ],
+      "attrs": {
+        "href": "/help/faq"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "nav"
+    }
+  },
+  "open-notifications": {
+    "tag": "button",
+    "role": "button",
+    "name": "notifications",
+    "text": "",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "desk",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "bell",
+    "nearLabel": "",
+    "altNames": [
+      "notifications"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "settings"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.0375,
+      "h": 0.044444444444444446
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "bell"
+      ],
+      "attrs": {
+        "title": "Notifications"
+      },
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "pin-order": {
+    "tag": "button",
+    "role": "button",
+    "name": "pin",
+    "text": "pin",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "order 12",
+    "container": "form:order tools",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "pin"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.04150390625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "pin"
+      ],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "promote-amara": {
+    "tag": "button",
+    "role": "button",
+    "name": "make manager",
+    "text": "make manager",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "team",
+    "container": "li:amara remove",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "make manager"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "remove"
+    ],
+    "box": {
+      "x": 0.27467041015625,
+      "y": 0.15763888888888888,
+      "w": 0.1068115234375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "mk-a"
+      ],
+      "attrs": {},
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "li"
+    }
+  },
+  "refund-deposit": {
+    "tag": "button",
+    "role": "button",
+    "name": "refund deposit",
+    "text": "refund deposit",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "refund order 77",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "refund deposit"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "refund everything",
+      "close"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.10753173828125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "r-part"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "return-undamaged": {
+    "tag": "button",
+    "role": "button",
+    "name": "no damage",
+    "text": "no damage",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "return ladder",
+    "container": "dialog:condition",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "no damage"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "report damage"
+    ],
+    "box": {
+      "x": 0.39647216796875,
+      "y": 0.48,
+      "w": 0.0880615234375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "good"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "dialog"
+    }
+  },
+  "select-inv1": {
+    "tag": "input",
+    "role": "checkbox",
+    "name": "select inv-1",
+    "text": "",
+    "type": "checkbox",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "invoices",
+    "container": "li: inv-1",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "select inv-1"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.2375,
+      "y": 0.15430555555555556,
+      "w": 0.01015625,
+      "h": 0.014444444444444444
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "s1"
+      ],
+      "attrs": {
+        "type": "checkbox",
+        "aria-label": "Select INV-1",
+        "value": "1"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "li"
+    }
+  },
+  "unread-count": {
+    "tag": "span",
+    "role": "",
+    "name": "4",
+    "text": "4",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "desk",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "desk 4",
+      "act('.bell', 'post', '/api/notifications/read', undefined, 'notifications opened'); act('.gear', 'post', '/api/settings/open', undefined, 'settings opened');"
+    ],
+    "box": {
+      "x": 0.2875,
+      "y": 0.17208333333333334,
+      "w": 0.0069580078125,
+      "h": 0.01888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "n"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "week-price": {
+    "tag": "td",
+    "role": "cell",
+    "name": "55.00",
+    "text": "55.00",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "prices",
+    "container": "tr:week",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "55.00"
+    ],
+    "slot": {
+      "index": 1,
+      "count": 2
+    },
+    "peerNames": [
+      "week"
+    ],
+    "box": {
+      "x": 0.25360107421875,
+      "y": 0.18930555555555556,
+      "w": 0.05003662109375,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "pw"
+      ],
+      "attrs": {},
+      "depth": 6,
+      "siblingIndex": 1,
+      "parentTag": "tr"
+    }
+  }
+}

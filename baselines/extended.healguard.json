@@ -1,0 +1,2593 @@
+{
+  "activate-spring": {
+    "tag": "button",
+    "role": "button",
+    "name": "activate",
+    "text": "activate",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "discounts",
+    "container": "li:spring10",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "activate"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.2996826171875,
+      "y": 0.15763888888888888,
+      "w": 0.06790771484375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "on1"
+      ],
+      "attrs": {},
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "li"
+    }
+  },
+  "add-ladder": {
+    "tag": "button",
+    "role": "button",
+    "name": "add",
+    "text": "add",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "ladder",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 3,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "add"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "add"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.24065972222222223,
+      "w": 0.0456787109375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "add"
+      ],
+      "attrs": {
+        "data-id": "ladder"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "address-find": {
+    "tag": "button",
+    "role": "button",
+    "name": "find address",
+    "text": "find address",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "delivery address",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "find address"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "save address"
+    ],
+    "box": {
+      "x": 0.45660400390625,
+      "y": 0.25875,
+      "w": 0.095703125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [],
+      "attrs": {
+        "type": "button",
+        "data-testid": "find-address"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "address-postcode": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "postcode",
+    "text": "",
+    "type": "",
+    "nameAttr": "postcode",
+    "hrefPath": "",
+    "label": "postcode",
+    "heading": "delivery address",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "postcode",
+    "altNames": [
+      "postcode"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "city"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.17541666666666667,
+      "w": 0.25,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "pc",
+      "classes": [],
+      "attrs": {
+        "name": "postcode",
+        "data-testid": "delivery-postcode"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "archive-order": {
+    "tag": "button",
+    "role": "button",
+    "name": "archive order",
+    "text": "archive order",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "closed orders",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "archive order"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "archive all orders",
+      "restore order"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.0977783203125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "archive-one",
+      "classes": [],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "book-saw": {
+    "tag": "button",
+    "role": "button",
+    "name": "book",
+    "text": "book",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "tools",
+    "container": "tr:tile saw",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "book"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.281982421875,
+      "y": 0.16652777777777777,
+      "w": 0.0519287109375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "bk"
+      ],
+      "attrs": {
+        "data-id": "saw"
+      },
+      "depth": 7,
+      "siblingIndex": 0,
+      "parentTag": "td"
+    }
+  },
+  "checkout-button": {
+    "tag": "button",
+    "role": "button",
+    "name": "checkout",
+    "text": "checkout",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "basket total 98.00",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "checkout"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.0762451171875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "co"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "claim-approve": {
+    "tag": "button",
+    "role": "button",
+    "name": "approve",
+    "text": "approve",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "damage claim 31",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "approve"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "reject"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.19541666666666666,
+      "w": 0.0699951171875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "ok"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "claim-offer": {
+    "tag": "button",
+    "role": "button",
+    "name": "claim offer",
+    "text": "claim offer",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "offers",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "claim offer"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.28629150390625,
+      "y": 0.15763888888888888,
+      "w": 0.083642578125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "take"
+      ],
+      "attrs": {},
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "p"
+    }
+  },
+  "collections-count": {
+    "tag": "p",
+    "role": "",
+    "name": "3 planned",
+    "text": "3 planned",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "collections",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "3 planned"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "deliveries 8 planned open",
+      "8 planned",
+      "collections 3 planned open",
+      "repairs 2 waiting open",
+      "2 waiting"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.3373263888888889,
+      "w": 0.59375,
+      "h": 0.02
+    },
+    "dom": {
+      "id": "",
+      "classes": [],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "section"
+    }
+  },
+  "confirm-cash": {
+    "tag": "button",
+    "role": "button",
+    "name": "confirm",
+    "text": "confirm",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "close the day",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "confirm"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "confirm"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.19541666666666666,
+      "w": 0.06719970703125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "k1"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "confirm-delete": {
+    "tag": "button",
+    "role": "button",
+    "name": "delete",
+    "text": "delete",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "tool 88",
+    "container": "dialog:confirm deletion",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "delete"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "keep"
+    ],
+    "box": {
+      "x": 0.439208984375,
+      "y": 0.5077777777777778,
+      "w": 0.0595703125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "yes"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "dialog"
+    }
+  },
+  "credit-limit": {
+    "tag": "strong",
+    "role": "",
+    "name": "€1,250.00",
+    "text": "€1,250.00",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "customer",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "€1,250.00"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "name",
+      "credit limit: €1,250.00",
+      "outstanding: €310.00",
+      "€310.00",
+      "act('#save', 'put', '/api/customers/7', () => formdata('#k'), 'saved'); act('#cancel', 'post', '/api/customers/7/cancel', undefined, 'cancelled');"
+    ],
+    "box": {
+      "x": 0.26910400390625,
+      "y": 0.2465277777777778,
+      "w": 0.055615234375,
+      "h": 0.01888888888888889
+    },
+    "dom": {
+      "id": "limit",
+      "classes": [],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "p"
+    }
+  },
+  "customer-edit": {
+    "tag": "button",
+    "role": "button",
+    "name": "edit",
+    "text": "edit",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "customers",
+    "container": "tr:birch and co | silver",
+    "dupIndex": 1,
+    "dupCount": 3,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "edit"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "delete"
+    ],
+    "box": {
+      "x": 0.35396728515625,
+      "y": 0.23875,
+      "w": 0.04498291015625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "edit"
+      ],
+      "attrs": {
+        "data-id": "2"
+      },
+      "depth": 7,
+      "siblingIndex": 0,
+      "parentTag": "td"
+    }
+  },
+  "delete-inv7": {
+    "tag": "button",
+    "role": "button",
+    "name": "delete",
+    "text": "delete",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "invoices",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "delete"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "delete"
+    ],
+    "box": {
+      "x": 0.2378662109375,
+      "y": 0.15763888888888888,
+      "w": 0.0595703125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "d7"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "draft-save": {
+    "tag": "button",
+    "role": "button",
+    "name": "save",
+    "text": "save",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "email to customer",
+    "container": "form:message",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "save"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "cancel"
+    ],
+    "box": {
+      "x": 0.453125,
+      "y": 0.18208333333333335,
+      "w": 0.0519287109375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "sv"
+      ],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "edit-price-icon": {
+    "tag": "button",
+    "role": "button",
+    "name": "",
+    "text": "",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "work light",
+    "container": "li:price 6.00",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "pencil",
+    "nearLabel": "",
+    "altNames": [],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.29412841796875,
+      "y": 0.19541666666666666,
+      "w": 0.0359375,
+      "h": 0.042222222222222223
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "ip"
+      ],
+      "attrs": {},
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "li"
+    }
+  },
+  "extend-hire": {
+    "tag": "button",
+    "role": "button",
+    "name": "extend hire",
+    "text": "extend hire",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "hire 72",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "extend hire"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "end hire"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.23541666666666666,
+      "w": 0.086669921875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "extend",
+      "classes": [],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "filter-overdue": {
+    "tag": "button",
+    "role": "button",
+    "name": "overdue (3)",
+    "text": "overdue (3)",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "hires",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "overdue"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "due today (4)",
+      "sort by date",
+      "sort by customer"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.09013671875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "f-over"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "hire-deposit": {
+    "tag": "td",
+    "role": "cell",
+    "name": "50.00",
+    "text": "50.00",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "hire 72",
+    "container": "tr:deposit",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "50.00"
+    ],
+    "slot": {
+      "index": 1,
+      "count": 2
+    },
+    "peerNames": [
+      "deposit"
+    ],
+    "box": {
+      "x": 0.27606201171875,
+      "y": 0.18930555555555556,
+      "w": 0.0873046875,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "dep"
+      ],
+      "attrs": {},
+      "depth": 6,
+      "siblingIndex": 1,
+      "parentTag": "tr"
+    }
+  },
+  "hire-quantity": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "quantity",
+    "text": "",
+    "type": "number",
+    "nameAttr": "quantity",
+    "hrefPath": "",
+    "label": "quantity",
+    "heading": "hire a ladder",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "quantity",
+    "altNames": [
+      "quantity"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "days"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.17541666666666667,
+      "w": 0.25,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "qt",
+      "classes": [],
+      "attrs": {
+        "name": "quantity",
+        "type": "number"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "hire-return": {
+    "tag": "button",
+    "role": "button",
+    "name": "return",
+    "text": "return",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "active hires",
+    "container": "tr:floor sander | nordic tools | 14 may",
+    "dupIndex": 1,
+    "dupCount": 3,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "return"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.46396484375,
+      "y": 0.2776388888888889,
+      "w": 0.0609619140625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "ret"
+      ],
+      "attrs": {
+        "data-id": "72"
+      },
+      "depth": 7,
+      "siblingIndex": 0,
+      "parentTag": "td"
+    }
+  },
+  "import-error": {
+    "tag": "div",
+    "role": "",
+    "name": "3 lines could not be imported",
+    "text": "3 lines could not be imported",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "stock import",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "3 lines could not be imported"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "stock import 3 lines could not be imported retry import",
+      "act('#retry', 'post', '/api/imports/9/retry', undefined, 'import restarted');"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15097222222222223,
+      "w": 0.59375,
+      "h": 0.02
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "alert"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "import-retry": {
+    "tag": "button",
+    "role": "button",
+    "name": "retry import",
+    "text": "retry import",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "stock import",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "retry import"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.203125,
+      "y": 0.1776388888888889,
+      "w": 0.09150390625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "retry",
+      "classes": [],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "invoice-customer": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "customer",
+    "text": "",
+    "type": "",
+    "nameAttr": "customer",
+    "hrefPath": "",
+    "label": "customer",
+    "heading": "new invoice",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "customer",
+    "altNames": [
+      "customer"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "reference"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.17541666666666667,
+      "w": 0.25,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "ember410",
+      "classes": [],
+      "attrs": {
+        "name": "customer"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "invoice-save": {
+    "tag": "button",
+    "role": "button",
+    "name": "save invoice",
+    "text": "save invoice",
+    "type": "submit",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "new invoice",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "save invoice"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "cancel"
+    ],
+    "box": {
+      "x": 0.45660400390625,
+      "y": 0.25875,
+      "w": 0.0943115234375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "ember412",
+      "classes": [],
+      "attrs": {
+        "type": "submit"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "light-price": {
+    "tag": "p",
+    "role": "",
+    "name": "6.00",
+    "text": "6.00",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "work light",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "6.00"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "ladder 12.00 add",
+      "12.00",
+      "scaffold tower 80.00 add",
+      "80.00",
+      "work light 6.00 add",
+      "act('.add', 'post', '/api/basket', e => ({ tool: e.dataset.id }), 'added');"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.5105208333333333,
+      "w": 0.59375,
+      "h": 0.02
+    },
+    "dom": {
+      "id": "",
+      "classes": [],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "localized-save": {
+    "tag": "button",
+    "role": "button",
+    "name": "save",
+    "text": "save",
+    "type": "submit",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "customer",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "save"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "cancel"
+    ],
+    "box": {
+      "x": 0.453125,
+      "y": 0.18208333333333335,
+      "w": 0.0519287109375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "save",
+      "classes": [],
+      "attrs": {
+        "type": "submit"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "login-error": {
+    "tag": "div",
+    "role": "",
+    "name": "email or password is wrong.",
+    "text": "email or password is wrong.",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "sign in",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "email or password is wrong."
+    ],
+    "slot": {
+      "index": 2,
+      "count": 3
+    },
+    "peerNames": [
+      "email",
+      "password"
+    ],
+    "box": {
+      "x": 0.221875,
+      "y": 0.42430555555555555,
+      "w": 0.55625,
+      "h": 0.023333333333333334
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "error-message"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "menu-hires": {
+    "tag": "a",
+    "role": "link",
+    "name": "hires",
+    "text": "hires",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "/hires",
+    "label": "",
+    "heading": "",
+    "container": "nav:main",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "hires"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "invoices"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.06222222222222222,
+      "w": 0.0291748046875,
+      "h": 0.01888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "top-hires"
+      ],
+      "attrs": {
+        "href": "/hires"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "nav"
+    }
+  },
+  "nav-support": {
+    "tag": "a",
+    "role": "link",
+    "name": "support",
+    "text": "support",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "/support",
+    "label": "",
+    "heading": "",
+    "container": "nav:main",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "support"
+    ],
+    "slot": {
+      "index": 1,
+      "count": 2
+    },
+    "peerNames": [
+      "hires"
+    ],
+    "box": {
+      "x": 0.23577880859375,
+      "y": 0.06222222222222222,
+      "w": 0.04378662109375,
+      "h": 0.01888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "m2"
+      ],
+      "attrs": {
+        "href": "/support"
+      },
+      "depth": 4,
+      "siblingIndex": 1,
+      "parentTag": "nav"
+    }
+  },
+  "new-hire": {
+    "tag": "a",
+    "role": "link",
+    "name": "new hire",
+    "text": "new hire",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "/hires/new",
+    "label": "",
+    "heading": "hire settings",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "new hire"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "import hires"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.14097222222222222,
+      "w": 0.07276611328125,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "btn",
+        "new-hire"
+      ],
+      "attrs": {
+        "href": "/hires/new"
+      },
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "next-page": {
+    "tag": "button",
+    "role": "button",
+    "name": "next",
+    "text": "next",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "orders, page 1 of 9",
+    "container": "nav:pages",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "next"
+    ],
+    "slot": {
+      "index": 1,
+      "count": 3
+    },
+    "peerNames": [
+      "previous",
+      "last"
+    ],
+    "box": {
+      "x": 0.2798828125,
+      "y": 0.15763888888888888,
+      "w": 0.0491455078125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "nx"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 1,
+      "parentTag": "nav"
+    }
+  },
+  "open-deliveries": {
+    "tag": "a",
+    "role": "link",
+    "name": "open",
+    "text": "open",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "/deliveries",
+    "label": "",
+    "heading": "deliveries",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 3,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "open"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "open"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.24197916666666666,
+      "w": 0.03057861328125,
+      "h": 0.01888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "open-deliveries"
+      ],
+      "attrs": {
+        "href": "/deliveries"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "section"
+    }
+  },
+  "order-print": {
+    "tag": "button",
+    "role": "button",
+    "name": "print picking list",
+    "text": "print picking list",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "order 2041",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "print picking list"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "export order",
+      "put on hold"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.1102783203125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "toolbar__print"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "order-status": {
+    "tag": "span",
+    "role": "",
+    "name": "ready to pick",
+    "text": "ready to pick",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "order 2041",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "ready to pick"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "print picking listexport orderput on hold",
+      "status: ready to pick 2 days old",
+      "2 days old",
+      "act('.toolbar__print', 'post', '/api/print-jobs', { order: 2041 }, 'picking list sent to printer'); act('.toolbar__export', 'post', '/api/exports', { order: 2041 }, 'export started'); act('.toolbar__h"
+    ],
+    "box": {
+      "x": 0.2455078125,
+      "y": 0.22208333333333333,
+      "w": 0.075732421875,
+      "h": 0.01888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "order-status"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "p"
+    }
+  },
+  "pay-deposit": {
+    "tag": "button",
+    "role": "button",
+    "name": "pay deposit",
+    "text": "pay deposit",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "pay order 2041",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "pay deposit"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "pay full amount",
+      "pay on collection"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.08875732421875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "pay-deposit",
+      "classes": [],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "phone-field": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "phone",
+    "text": "",
+    "type": "",
+    "nameAttr": "phone",
+    "hrefPath": "",
+    "label": "phone",
+    "heading": "contact",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "phone",
+    "altNames": [
+      "phone"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "fax"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.17541666666666667,
+      "w": 0.25,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "ph",
+      "classes": [],
+      "attrs": {
+        "name": "phone"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "print-label": {
+    "tag": "button",
+    "role": "button",
+    "name": "print label",
+    "text": "print label",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "shipment 55",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "print label"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "print invoice",
+      "email label"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.0790283203125,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "pl"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "profile-save": {
+    "tag": "button",
+    "role": "button",
+    "name": "save",
+    "text": "save",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "account",
+    "container": "form:profile",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "save"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.453125,
+      "y": 0.18208333333333335,
+      "w": 0.0519287109375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "save-profile"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "quantity-up": {
+    "tag": "button",
+    "role": "button",
+    "name": "+",
+    "text": "+",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "ladder",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "-",
+      "remove"
+    ],
+    "box": {
+      "x": 0.24932861328125,
+      "y": 0.15763888888888888,
+      "w": 0.0307373046875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "plus"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 1,
+      "parentTag": "main"
+    }
+  },
+  "quote-approve": {
+    "tag": "button",
+    "role": "button",
+    "name": "approve quote",
+    "text": "approve quote",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "quote q-88",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "approve quote"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "reject quote"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.10474853515625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [],
+      "attrs": {
+        "data-action": "approve-quote"
+      },
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "refresh-list": {
+    "tag": "button",
+    "role": "button",
+    "name": "refresh",
+    "text": "refresh",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "suppliers",
+    "container": "form:list actions",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "refresh"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "filter"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.0672119140625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "refresh",
+      "classes": [],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "remove-ladder": {
+    "tag": "button",
+    "role": "button",
+    "name": "remove",
+    "text": "remove",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "basket",
+    "container": "li:ladder",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "remove"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.27677001953125,
+      "y": 0.15763888888888888,
+      "w": 0.06998291015625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "rm"
+      ],
+      "attrs": {
+        "data-id": "ladder"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "li"
+    }
+  },
+  "remove-light": {
+    "tag": "button",
+    "role": "button",
+    "name": "remove",
+    "text": "remove",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "basket",
+    "container": "li:work light",
+    "dupIndex": 1,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "remove"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.2931884765625,
+      "y": 0.21097222222222223,
+      "w": 0.06998291015625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "rm"
+      ],
+      "attrs": {
+        "data-id": "light"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "li"
+    }
+  },
+  "search-field": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "search tools",
+    "text": "",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "find a tool",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "search tools"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "your email address"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15875,
+      "w": 0.25,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "q"
+      ],
+      "attrs": {
+        "placeholder": "Search tools"
+      },
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "search-orders": {
+    "tag": "button",
+    "role": "button",
+    "name": "search",
+    "text": "",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "orders",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "magnifier",
+    "nearLabel": "",
+    "altNames": [
+      "search"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "clear"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.0375,
+      "h": 0.044444444444444446
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "s-btn"
+      ],
+      "attrs": {
+        "aria-label": "Search"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "send-fax": {
+    "tag": "button",
+    "role": "button",
+    "name": "send quote by fax",
+    "text": "send quote by fax",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "quote q-90",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "send quote by fax"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "download quote"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.12420654296875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "fax"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "shipping-saved": {
+    "tag": "button",
+    "role": "button",
+    "name": "use saved address",
+    "text": "use saved address",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "checkout",
+    "container": "fieldset:shipping address",
+    "dupIndex": 1,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "use saved address"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.465625,
+      "y": 0.35229166666666667,
+      "w": 0.1304443359375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "use-s"
+      ],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "fieldset"
+    }
+  },
+  "shipping-street": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "street",
+    "text": "",
+    "type": "",
+    "nameAttr": "ship_street",
+    "hrefPath": "",
+    "label": "street",
+    "heading": "checkout",
+    "container": "fieldset:shipping address",
+    "dupIndex": 1,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "street",
+    "altNames": [
+      "street"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.215625,
+      "y": 0.3534027777777778,
+      "w": 0.25,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "ss",
+      "classes": [],
+      "attrs": {
+        "name": "ship_street"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "fieldset"
+    }
+  },
+  "sign-out": {
+    "tag": "button",
+    "role": "button",
+    "name": "sign out",
+    "text": "sign out",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "",
+    "container": "nav:user",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "sign out"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "switch user"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.06888888888888889,
+      "w": 0.0693115234375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "so"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "nav"
+    }
+  },
+  "sms-toggle": {
+    "tag": "input",
+    "role": "checkbox",
+    "name": "text message reminders",
+    "text": "",
+    "type": "checkbox",
+    "nameAttr": "sms",
+    "hrefPath": "",
+    "label": "text message reminders",
+    "heading": "hire settings",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "text message reminders"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "email reminders"
+    ],
+    "box": {
+      "x": 0.20625,
+      "y": 0.18763888888888888,
+      "w": 0.01015625,
+      "h": 0.014444444444444444
+    },
+    "dom": {
+      "id": "opt-sms",
+      "classes": [],
+      "attrs": {
+        "type": "checkbox",
+        "name": "sms"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "label"
+    }
+  },
+  "sort-date": {
+    "tag": "button",
+    "role": "button",
+    "name": "sort by date",
+    "text": "sort by date",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "hires",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "sort by date"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "overdue (3)",
+      "due today (4)",
+      "sort by customer"
+    ],
+    "box": {
+      "x": 0.401806640625,
+      "y": 0.15763888888888888,
+      "w": 0.0908447265625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "s-date"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 2,
+      "parentTag": "main"
+    }
+  },
+  "stock-reorder": {
+    "tag": "button",
+    "role": "button",
+    "name": "reorder",
+    "text": "reorder",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "stock",
+    "container": "tr:angle grinder | 0 left",
+    "dupIndex": 1,
+    "dupCount": 3,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "reorder"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.35145263671875,
+      "y": 0.23875,
+      "w": 0.068603515625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "reorder"
+      ],
+      "attrs": {
+        "data-sku": "AG4"
+      },
+      "depth": 7,
+      "siblingIndex": 0,
+      "parentTag": "td"
+    }
+  },
+  "submit-order": {
+    "tag": "button",
+    "role": "button",
+    "name": "submit order",
+    "text": "submit order",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "review order",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "submit order"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "discard order"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15763888888888888,
+      "w": 0.0949951171875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "submit-order"
+      ],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "submit-request": {
+    "tag": "button",
+    "role": "button",
+    "name": "submit",
+    "text": "submit",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "purchase request",
+    "container": "form:request",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "submit"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.453125,
+      "y": 0.18208333333333335,
+      "w": 0.06234130859375,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "sub"
+      ],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "tab-utilisation": {
+    "tag": "button",
+    "role": "button",
+    "name": "utilisation",
+    "text": "utilisation",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "reports",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "utilisation"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "revenue"
+    ],
+    "box": {
+      "x": 0.28128662109375,
+      "y": 0.15763888888888888,
+      "w": 0.07762451171875,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "t-util",
+      "classes": [],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 1,
+      "parentTag": "div"
+    }
+  },
+  "tool-reserve": {
+    "tag": "button",
+    "role": "button",
+    "name": "reserve tool",
+    "text": "reserve tool",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "cordless drill",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "reserve tool"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "join waiting list"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.19541666666666666,
+      "w": 0.09361572265625,
+      "h": 0.04
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "Button_primary__x1Ab9"
+      ],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "torque-add": {
+    "tag": "button",
+    "role": "button",
+    "name": "add to cart",
+    "text": "add to cart",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "torque wrench",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 3,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "add to cart"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "add to cart"
+    ],
+    "box": {
+      "x": 0.215625,
+      "y": 0.30541666666666667,
+      "w": 0.0784912109375,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "add-to-cart",
+        "primary"
+      ],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "torque-label": {
+    "tag": "button",
+    "role": "button",
+    "name": "in cart",
+    "text": "in cart",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "torque wrench",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "in cart"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "in cart",
+      "add to cart"
+    ],
+    "box": {
+      "x": 0.215625,
+      "y": 0.30541666666666667,
+      "w": 0.05706787109375,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "add-to-cart",
+        "primary"
+      ],
+      "attrs": {
+        "type": "button",
+        "disabled": ""
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "view-invoice": {
+    "tag": "a",
+    "role": "link",
+    "name": "view invoice",
+    "text": "view invoice",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "/invoices/1042",
+    "label": "",
+    "heading": "billing",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "view invoice"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "view invoice"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.15097222222222223,
+      "w": 0.06925048828125,
+      "h": 0.01888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "i42"
+      ],
+      "attrs": {
+        "href": "/invoices/1042"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "p"
+    }
+  }
+}

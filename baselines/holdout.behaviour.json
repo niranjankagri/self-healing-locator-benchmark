@@ -1,0 +1,419 @@
+{
+  "add-photo": {
+    "effect": {
+      "requests": [
+        "POST /api/reports/3/photo"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/reports/3/photo",
+          "body": null
+        }
+      ],
+      "path": "/app/photo-upload",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "adjust-ladder": {
+    "effect": {
+      "requests": [
+        "POST /api/stock/adjust"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/stock/adjust",
+          "body": {
+            "tool": "ladder",
+            "by": 1
+          }
+        }
+      ],
+      "path": "/app/stock-split",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "book-tuesday": {
+    "effect": {
+      "requests": [
+        "POST /api/vans/book"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/vans/book",
+          "body": {
+            "day": "tue"
+          }
+        }
+      ],
+      "path": "/app/booking-calendar",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "driver-last-name": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/drivers",
+          "body": {
+            "first": "",
+            "last": "Okafor",
+            "licence": ""
+          }
+        }
+      ],
+      "path": "/app/driver-form",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "driver-save": {
+    "effect": {
+      "requests": [
+        "POST /api/drivers"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/drivers",
+          "body": {
+            "first": "",
+            "last": "",
+            "licence": ""
+          }
+        }
+      ],
+      "path": "/app/driver-form",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "internal-note": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/hires/72/note",
+          "body": {
+            "internal": "Pays late"
+          }
+        }
+      ],
+      "path": "/app/hire-notes",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "new-order-fr": {
+    "effect": {
+      "requests": [
+        "GET /orders/new"
+      ],
+      "urlChange": "/orders/new",
+      "dialogs": [],
+      "domDelta": {
+        "button": -2
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/orders/new",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "open-faq": {
+    "effect": {
+      "requests": [
+        "GET /help/faq"
+      ],
+      "urlChange": "/help/faq",
+      "dialogs": [],
+      "domDelta": {
+        "navigation": -1,
+        "link": -2
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/help/faq",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "open-notifications": {
+    "effect": {
+      "requests": [
+        "POST /api/notifications/read"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/notifications/read",
+          "body": null
+        }
+      ],
+      "path": "/app/notification-bell",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "pin-order": {
+    "effect": {
+      "requests": [
+        "PUT /api/orders/12/pin"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/orders/12/pin",
+          "body": {
+            "pinned": true
+          }
+        }
+      ],
+      "path": "/app/pin-order",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "promote-amara": {
+    "effect": {
+      "requests": [
+        "POST /api/team/amara/manager"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/team/amara/manager",
+          "body": null
+        }
+      ],
+      "path": "/app/team-list",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "refund-deposit": {
+    "effect": {
+      "requests": [
+        "POST /api/refunds"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/refunds",
+          "body": {
+            "order": 77,
+            "amount": 50
+          }
+        }
+      ],
+      "path": "/app/refund",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "return-undamaged": {
+    "effect": {
+      "requests": [
+        "POST /api/returns"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/returns",
+          "body": {
+            "damaged": false
+          }
+        }
+      ],
+      "path": "/app/tool-return-dialog",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "select-inv1": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "checkbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/invoices/paid",
+          "body": {
+            "ids": [
+              "1"
+            ]
+          }
+        }
+      ],
+      "path": "/app/bulk-select",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "unread-count": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/app/notification-bell",
+      "dialogs": [],
+      "storage": {},
+      "text": "4",
+      "failure": null
+    }
+  },
+  "week-price": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/app/price-table",
+      "dialogs": [],
+      "storage": {},
+      "text": "55.00",
+      "failure": null
+    }
+  }
+}
