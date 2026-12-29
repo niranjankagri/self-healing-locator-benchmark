@@ -19,6 +19,20 @@ export const UPSTREAM = {
   },
 } as const;
 
+/** The successful run on main whose verdicts an external evaluation is compared with. */
+export const PRESERVED_RUN = {
+  url: 'https://github.com/niranjankagri/self-healing-locator-benchmark/actions/runs/52470985613',
+  commit: '9d516f21c2fcb70f32a13f57494173af29213d54',
+  /** Name, size and checksum as GitHub recorded them at the upload. GitHub deletes the file on the last date. */
+  artifact: {
+    name: 'output-chromium',
+    id: 18124091146,
+    bytes: 7723593,
+    sha256: 'c56e5e7e703ded9f64fb9fd961ce081c616ac13d836c571051cee5a183ab21aa',
+    expiresAt: '2027-01-28T07:18:46Z',
+  },
+};
+
 /** Strategy B, exactly as the upstream project configures it (healenium.properties and HealingPolicy). */
 export const CONFIDENCE_THRESHOLD = 0.5;
 export const MIN_MARGIN = 0.05;

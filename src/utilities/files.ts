@@ -25,6 +25,9 @@ export function sha256(file: string): string {
   return createHash('sha256').update(text).digest('hex');
 }
 
+/** Checksum of the exact bytes, for evidence that must not be touched at all. */
+export const sha256Bytes = (data: Buffer): string => createHash('sha256').update(data).digest('hex');
+
 export function listFiles(dir: string): string[] {
   return fs
     .readdirSync(dir, { recursive: true, withFileTypes: true })
