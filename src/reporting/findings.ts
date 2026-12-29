@@ -115,6 +115,20 @@ export function findings(run: RunResults, summary: Summary): Finding[] {
       ids((e, c) => c.dataset === 'healenium-extended' && wrong(c) && e.identity?.verdict === 'same'),
     );
   }
+  const decided = new Map(summary.rows.map((r) => [`${r.caseId} ${r.strategy}`, r.decision]));
+  const real = run.cases.filter((c) => c.healenium);
+  if (real.length) {
+    const used = real.filter(
+      (c) => decided.get(`${c.id} B`) === 'accept' && decided.get(`${c.id} E`) === 'accept',
+    );
+    const usedWrong = used.filter(wrong).map((c) => c.id);
+    add(
+      'finding',
+      'Score margin and HealGuard miss different heals',
+      `Of the ${real.length} real Healenium heals, ${used.length} pass both the margin rule and HealGuard's two checks. ${usedWrong.length} of them are wrong, out of ${real.filter(wrong).length} wrong heals in all. The other ${real.length - used.length} would go to a person, among them ${real.filter((c) => !wrong(c)).length - (used.length - usedWrong.length)} of ${real.filter((c) => !wrong(c)).length} correct heals. This combination was counted after the results were known, so it is an observation and not a tested strategy.`,
+      usedWrong,
+    );
+  }
   const behaviour = ids(
     (e, c) => wrong(c) && e.identity?.verdict !== 'different' && e.effect?.verdict === 'different',
   );
