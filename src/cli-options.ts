@@ -45,7 +45,7 @@ Options
   --output <folder>      where results go (default: output)
   --headed               show the browser
   --headless <bool>      true | false
-  --no-screenshots       skip the annotated screenshots
+  --no-screenshots       skip the annotated screenshots (Chromium only)
   --fresh-baseline       record new baselines for this run (always on for Firefox and WebKit)
   --check                record: compare with the committed baselines instead of replacing them
   --accept               benchmark: store the verdicts as reviewed; live: store the proposals as recorded;
@@ -142,7 +142,8 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
     workers: maxWorkers(browser, positive('workers', values.workers)),
     output: values.output,
     headless: !values.headed && oneOf('headless', values.headless, ['true', 'false'] as const) === 'true',
-    screenshots: !values['no-screenshots'],
+    // The evidence pictures come from Chromium; another browser would overwrite them
+    screenshots: !values['no-screenshots'] && browser === 'chromium',
     freshBaseline: values['fresh-baseline'] || browser !== 'chromium',
     check: values.check,
     accept: values.accept,
