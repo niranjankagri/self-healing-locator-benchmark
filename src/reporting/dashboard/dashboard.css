@@ -280,6 +280,9 @@ button:disabled {
 }
 .field {
   display: grid;
+  /* A list may shrink below its longest option */
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 100%;
   gap: 4px;
 }
 .filters label {
