@@ -1,0 +1,1192 @@
+[ {
+  "test" : "Release2FirstReviewTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.080), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-001.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.082), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-002.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-003.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "ProductCard#addToCart",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(1) > button",
+  "score" : 0.8971885257599543,
+  "runnerUp" : 0.8971885257599543,
+  "decision" : "STOPPED_AMBIGUOUS",
+  "reason" : "No clear winner: best 0.897, runner-up 0.897 (gap 0.000, needs 0.05). A person must pick the element",
+  "candidates" : [ {
+    "score" : 0.8971885257599543,
+    "element" : "article [1] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [2] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+  } ],
+  "screenshot" : "screenshots/heal-004.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.080), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-005.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.082), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-006.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-007.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "ProductCard#addToCart",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(1) > button",
+  "score" : 0.8971885257599543,
+  "runnerUp" : 0.8971885257599543,
+  "decision" : "STOPPED_AMBIGUOUS",
+  "reason" : "No clear winner: best 0.897, runner-up 0.897 (gap 0.000, needs 0.05). A person must pick the element",
+  "candidates" : [ {
+    "score" : 0.8971885257599543,
+    "element" : "article [1] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [2] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+  } ],
+  "screenshot" : "screenshots/heal-008.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc04_lockedAccountIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.080), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-009.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc04_lockedAccountIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.082), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-010.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc04_lockedAccountIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-011.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc05_wrongPasswordIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.080), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-012.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc05_wrongPasswordIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.082), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-013.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc05_wrongPasswordIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-014.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc05_wrongPasswordIsRefused",
+  "pageObject" : "LoginPage#errorText",
+  "locator" : "By.cssSelector: .error-message",
+  "healedTo" : "By.cssSelector: div.card",
+  "score" : 0.8,
+  "runnerUp" : 0.8,
+  "decision" : "STOPPED_AMBIGUOUS",
+  "reason" : "No clear winner: best 0.800, runner-up 0.800 (gap 0.000, needs 0.05). A person must pick the element",
+  "candidates" : [ {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  }, {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  }, {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  }, {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  }, {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  } ],
+  "screenshot" : "screenshots/heal-015.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc01_signInShowsProducts",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.080), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-016.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc01_signInShowsProducts",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.082), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-017.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc01_signInShowsProducts",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-018.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc01_signInShowsProducts",
+  "pageObject" : "HeaderComponent#cartCount",
+  "locator" : "By.cssSelector: .cart-count",
+  "healedTo" : "By.cssSelector: span.basket-badge",
+  "score" : 0.9142857142857143,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.9142857142857143,
+    "element" : "a [1] > span.basket-badge [1] \"0\""
+  } ],
+  "screenshot" : "screenshots/heal-019.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc01_signInShowsProducts",
+  "pageObject" : "ProductCard#priceLabel",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/p[@class='price']",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(1) > p",
+  "score" : 1.0,
+  "runnerUp" : 0.9142857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.086), not reviewed yet",
+  "candidates" : [ {
+    "score" : 1.0,
+    "element" : "article [1] > p.price [2] \"€49.00\""
+  }, {
+    "score" : 0.9142857142857143,
+    "element" : "article [2] > p.price [2] \"€35.50\""
+  }, {
+    "score" : 0.9142857142857143,
+    "element" : "article [3] > p.price [2] \"€12.25\""
+  }, {
+    "score" : 0.5142857142857142,
+    "element" : "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+  }, {
+    "score" : 0.5142857142857142,
+    "element" : "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+  } ],
+  "screenshot" : "screenshots/heal-020.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc01_signInShowsProducts",
+  "pageObject" : "ProductCard#priceLabel",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Spirit level']]/p[@class='price']",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(3) > p",
+  "score" : 1.0,
+  "runnerUp" : 0.9142857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.086), not reviewed yet",
+  "candidates" : [ {
+    "score" : 1.0,
+    "element" : "article [3] > p.price [2] \"€12.25\""
+  }, {
+    "score" : 0.9142857142857143,
+    "element" : "article [2] > p.price [2] \"€35.50\""
+  }, {
+    "score" : 0.8285714285714286,
+    "element" : "article [1] > p.price [2] \"€49.00\""
+  }, {
+    "score" : 0.5142857142857142,
+    "element" : "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+  }, {
+    "score" : 0.5142857142857142,
+    "element" : "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+  } ],
+  "screenshot" : "screenshots/heal-021.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.080), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-022.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.082), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-023.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-024.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "HeaderComponent#logOut",
+  "locator" : "By.id: logout",
+  "healedTo" : "By.cssSelector: button#sign-out",
+  "score" : 0.825,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.825,
+    "element" : "nav [2] > button#sign-out [2] \"Sign out\""
+  } ],
+  "screenshot" : "screenshots/heal-025.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.080), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-026.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Clear winner (gap 0.082), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-027.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-028.png"
+}, {
+  "test" : "Release2FirstReviewTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "HeaderComponent#cartCount",
+  "locator" : "By.cssSelector: .cart-count",
+  "healedTo" : "By.cssSelector: span.basket-badge",
+  "score" : 0.9142857142857143,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Clear winner (only candidate), not reviewed yet",
+  "candidates" : [ {
+    "score" : 0.9142857142857143,
+    "element" : "a [1] > span.basket-badge [1] \"0\""
+  } ],
+  "screenshot" : "screenshots/heal-029.png"
+}, {
+  "test" : "Release2HealingTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the email field to #user-email: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-030.png"
+}, {
+  "test" : "Release2HealingTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the password field to #user-password: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-031.png"
+}, {
+  "test" : "Release2HealingTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the button and its text (Log in -> Sign in): same submit button.",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-032.png"
+}, {
+  "test" : "Release2HealingTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "ProductCard#addToCart",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(1) > button",
+  "score" : 0.8971885257599543,
+  "runnerUp" : 0.8971885257599543,
+  "decision" : "USED",
+  "reason" : "Approved in review: Tie of three look-alike buttons; checked: article 1 is the torque wrench. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+  "candidates" : [ {
+    "score" : 0.8971885257599543,
+    "element" : "article [1] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [2] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+  } ],
+  "screenshot" : "screenshots/heal-033.png"
+}, {
+  "test" : "Release2HealingTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "ProductCard#addToCart",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(2) > button",
+  "score" : 0.8971885257599543,
+  "runnerUp" : 0.8971885257599543,
+  "decision" : "USED",
+  "reason" : "Approved in review: Tie between the two buttons still reading 'Add to basket'; checked: article 2 is the socket set. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+  "candidates" : [ {
+    "score" : 0.8971885257599543,
+    "element" : "article [2] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.7807050092764379,
+    "element" : "article [1] > button.btn-add.btn-primary [3] \"In basket\""
+  } ],
+  "screenshot" : "screenshots/heal-034.png"
+}, {
+  "test" : "Release2HealingTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "HeaderComponent#cartCount",
+  "locator" : "By.cssSelector: .cart-count",
+  "healedTo" : "By.cssSelector: span.basket-badge",
+  "score" : 0.8285714285714286,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Cart badge renamed to basket badge: same counter.",
+  "candidates" : [ {
+    "score" : 0.8285714285714286,
+    "element" : "a [1] > span.basket-badge [1] \"2\""
+  } ],
+  "screenshot" : "screenshots/heal-035.png"
+}, {
+  "test" : "Release2HealingTest.tc02_addToCartUpdatesBadge",
+  "pageObject" : "ProductCard#buttonLabel",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(3) > button",
+  "score" : 0.8971885257599543,
+  "runnerUp" : 0.7807050092764379,
+  "decision" : "STOPPED_REJECTED",
+  "reason" : "Rejected in review: Wrong card: article 3 is the spirit level, the torque wrench is article 1. It wins clearly (0.897 vs 0.781) only because after two clicks the spirit level's button is the one still reading 'Add to basket' like the saved reference.",
+  "candidates" : [ {
+    "score" : 0.8971885257599543,
+    "element" : "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.7807050092764379,
+    "element" : "article [1] > button.btn-add.btn-primary [3] \"In basket\""
+  }, {
+    "score" : 0.7807050092764379,
+    "element" : "article [2] > button.btn-add.btn-primary [3] \"In basket\""
+  } ],
+  "screenshot" : "screenshots/heal-036.png"
+}, {
+  "test" : "Release2HealingTest.tc04_lockedAccountIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the email field to #user-email: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-037.png"
+}, {
+  "test" : "Release2HealingTest.tc04_lockedAccountIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the password field to #user-password: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-038.png"
+}, {
+  "test" : "Release2HealingTest.tc04_lockedAccountIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the button and its text (Log in -> Sign in): same submit button.",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-039.png"
+}, {
+  "test" : "Release2HealingTest.tc05_wrongPasswordIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the email field to #user-email: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-040.png"
+}, {
+  "test" : "Release2HealingTest.tc05_wrongPasswordIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the password field to #user-password: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-041.png"
+}, {
+  "test" : "Release2HealingTest.tc05_wrongPasswordIsRefused",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the button and its text (Log in -> Sign in): same submit button.",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-042.png"
+}, {
+  "test" : "Release2HealingTest.tc05_wrongPasswordIsRefused",
+  "pageObject" : "LoginPage#errorText",
+  "locator" : "By.cssSelector: .error-message",
+  "healedTo" : "By.cssSelector: div.card",
+  "score" : 0.8,
+  "runnerUp" : 0.8,
+  "decision" : "STOPPED_REJECTED",
+  "reason" : "Rejected in review: Wrong element: div.card is the new wrapper around the whole form; the error box is now div.form-alert[role=alert]. Fix the locator in LoginPage.",
+  "candidates" : [ {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  }, {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  }, {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  }, {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  }, {
+    "score" : 0.8,
+    "element" : "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+  } ],
+  "screenshot" : "screenshots/heal-043.png"
+}, {
+  "test" : "Release2HealingTest.tc01_signInShowsProducts",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the email field to #user-email: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-044.png"
+}, {
+  "test" : "Release2HealingTest.tc01_signInShowsProducts",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the password field to #user-password: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-045.png"
+}, {
+  "test" : "Release2HealingTest.tc01_signInShowsProducts",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the button and its text (Log in -> Sign in): same submit button.",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-046.png"
+}, {
+  "test" : "Release2HealingTest.tc01_signInShowsProducts",
+  "pageObject" : "HeaderComponent#cartCount",
+  "locator" : "By.cssSelector: .cart-count",
+  "healedTo" : "By.cssSelector: span.basket-badge",
+  "score" : 0.9142857142857143,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Cart badge renamed to basket badge: same counter.",
+  "candidates" : [ {
+    "score" : 0.9142857142857143,
+    "element" : "a [1] > span.basket-badge [1] \"0\""
+  } ],
+  "screenshot" : "screenshots/heal-047.png"
+}, {
+  "test" : "Release2HealingTest.tc01_signInShowsProducts",
+  "pageObject" : "ProductCard#priceLabel",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/p[@class='price']",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(1) > p",
+  "score" : 1.0,
+  "runnerUp" : 0.9142857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Article 1 is the torque wrench, p is its price. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+  "candidates" : [ {
+    "score" : 1.0,
+    "element" : "article [1] > p.price [2] \"€49.00\""
+  }, {
+    "score" : 0.9142857142857143,
+    "element" : "article [2] > p.price [2] \"€35.50\""
+  }, {
+    "score" : 0.9142857142857143,
+    "element" : "article [3] > p.price [2] \"€12.25\""
+  }, {
+    "score" : 0.5142857142857142,
+    "element" : "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+  }, {
+    "score" : 0.5142857142857142,
+    "element" : "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+  } ],
+  "screenshot" : "screenshots/heal-048.png"
+}, {
+  "test" : "Release2HealingTest.tc01_signInShowsProducts",
+  "pageObject" : "ProductCard#priceLabel",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Spirit level']]/p[@class='price']",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(3) > p",
+  "score" : 1.0,
+  "runnerUp" : 0.9142857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Article 3 is the spirit level, p is its price. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+  "candidates" : [ {
+    "score" : 1.0,
+    "element" : "article [3] > p.price [2] \"€12.25\""
+  }, {
+    "score" : 0.9142857142857143,
+    "element" : "article [2] > p.price [2] \"€35.50\""
+  }, {
+    "score" : 0.8285714285714286,
+    "element" : "article [1] > p.price [2] \"€49.00\""
+  }, {
+    "score" : 0.5142857142857142,
+    "element" : "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+  }, {
+    "score" : 0.5142857142857142,
+    "element" : "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+  } ],
+  "screenshot" : "screenshots/heal-049.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the email field to #user-email: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-050.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the password field to #user-password: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-051.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the button and its text (Log in -> Sign in): same submit button.",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-052.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "ProductCard#addToCart",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(1) > button",
+  "score" : 0.8971885257599543,
+  "runnerUp" : 0.8971885257599543,
+  "decision" : "USED",
+  "reason" : "Approved in review: Tie of three look-alike buttons; checked: article 1 is the torque wrench. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+  "candidates" : [ {
+    "score" : 0.8971885257599543,
+    "element" : "article [1] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [2] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+  } ],
+  "screenshot" : "screenshots/heal-053.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "ProductCard#addToCart",
+  "locator" : "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+  "healedTo" : "By.cssSelector: html > body > main > section > div > article:nth-child(2) > button",
+  "score" : 0.8971885257599543,
+  "runnerUp" : 0.8971885257599543,
+  "decision" : "USED",
+  "reason" : "Approved in review: Tie between the two buttons still reading 'Add to basket'; checked: article 2 is the socket set. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+  "candidates" : [ {
+    "score" : 0.8971885257599543,
+    "element" : "article [2] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.8971885257599543,
+    "element" : "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+  }, {
+    "score" : 0.7807050092764379,
+    "element" : "article [1] > button.btn-add.btn-primary [3] \"In basket\""
+  } ],
+  "screenshot" : "screenshots/heal-054.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "HeaderComponent#openCart",
+  "locator" : "By.cssSelector: a.cart-link",
+  "healedTo" : "By.cssSelector: a",
+  "score" : 0.8727272727272727,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Right link (a.basket-link, 'Basket'), but the healed locator is just 'a': it works only while the products page has a single link. Fix the locator in HeaderComponent soon.",
+  "candidates" : [ {
+    "score" : 0.8727272727272727,
+    "element" : "nav [2] > a.basket-link [1] \"Basket 2\""
+  } ],
+  "screenshot" : "screenshots/heal-055.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "CartPage#itemName",
+  "locator" : "By.cssSelector: #cart-items tr.cart-row:nth-of-type(1) td.item-name",
+  "healedTo" : "By.cssSelector: html > body > main > table > tbody > tr:nth-child(1) > td:nth-child(1)",
+  "score" : 0.9619047619047619,
+  "runnerUp" : 0.8761904761904763,
+  "decision" : "USED",
+  "reason" : "Approved in review: Row 1, first cell = td.line-name of the first basket line.",
+  "candidates" : [ {
+    "score" : 0.9619047619047619,
+    "element" : "tr [1] > td.line-name [1] \"Torque wrench\""
+  }, {
+    "score" : 0.8761904761904763,
+    "element" : "tr [2] > td.line-name [1] \"Socket set\""
+  }, {
+    "score" : 0.8,
+    "element" : "tr [1] > td [2] \"€49.00\""
+  }, {
+    "score" : 0.8,
+    "element" : "tr [2] > td [2] \"€35.50\""
+  }, {
+    "score" : 0.6011688311688311,
+    "element" : "tbody [1] > tr.basket-line [1] \"Torque wrench €49.00\""
+  } ],
+  "screenshot" : "screenshots/heal-056.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "CartPage#itemName",
+  "locator" : "By.cssSelector: #cart-items tr.cart-row:nth-of-type(2) td.item-name",
+  "healedTo" : "By.cssSelector: html > body > main > table > tbody > tr:nth-child(2) > td:nth-child(1)",
+  "score" : 0.9619047619047619,
+  "runnerUp" : 0.8,
+  "decision" : "USED",
+  "reason" : "Approved in review: Row 2, first cell = td.line-name of the second basket line.",
+  "candidates" : [ {
+    "score" : 0.9619047619047619,
+    "element" : "tr [2] > td.line-name [1] \"Socket set\""
+  }, {
+    "score" : 0.8,
+    "element" : "tr [1] > td [2] \"€49.00\""
+  }, {
+    "score" : 0.8,
+    "element" : "tr [2] > td [2] \"€35.50\""
+  }, {
+    "score" : 0.7904761904761906,
+    "element" : "tr [1] > td.line-name [1] \"Torque wrench\""
+  }, {
+    "score" : 0.5454545454545454,
+    "element" : "tbody [1] > tr.basket-line [1] \"Torque wrench €49.00\""
+  } ],
+  "screenshot" : "screenshots/heal-057.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "CartPage#total",
+  "locator" : "By.id: cart-total",
+  "healedTo" : "By.cssSelector: strong#basket-total",
+  "score" : 0.9523809523809523,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Cart total renamed to #basket-total: same amount.",
+  "candidates" : [ {
+    "score" : 0.9523809523809523,
+    "element" : "p [1] > strong#basket-total [1] \"€84.50\""
+  } ],
+  "screenshot" : "screenshots/heal-058.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "CartPage#checkout",
+  "locator" : "By.id: checkout",
+  "healedTo" : "By.cssSelector: button#place-order",
+  "score" : 0.6935064935064935,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Checkout renamed to #place-order (Place order): same button. Lowest score of the run (0.694), checked by hand.",
+  "candidates" : [ {
+    "score" : 0.6935064935064935,
+    "element" : "div [3] > button#place-order.btn.btn-primary [2] \"Place order\""
+  } ],
+  "screenshot" : "screenshots/heal-059.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "ConfirmationPage#heading",
+  "locator" : "By.id: order-confirmation",
+  "healedTo" : "By.cssSelector: h1#thank-you",
+  "score" : 0.8571428571428571,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Confirmation heading renamed to #thank-you: same h1.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "main [2] > h1#thank-you [1] \"Thank you for your order\""
+  } ],
+  "screenshot" : "screenshots/heal-060.png"
+}, {
+  "test" : "Release2HealingTest.tc03_checkoutConfirmsOrder",
+  "pageObject" : "ConfirmationPage#orderNumber",
+  "locator" : "By.id: order-number",
+  "healedTo" : "By.cssSelector: strong#order-ref",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7714285714285715,
+  "decision" : "USED",
+  "reason" : "Approved in review: Order number renamed to #order-ref; runner-up was #order-total (0.771), not chosen.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "p [2] > strong#order-ref [1] \"HS-1014\""
+  }, {
+    "score" : 0.7714285714285715,
+    "element" : "p [3] > strong#order-total [1] \"€84.50\""
+  } ],
+  "screenshot" : "screenshots/heal-061.png"
+}, {
+  "test" : "Release2HealingTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the email field to #user-email: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-062.png"
+}, {
+  "test" : "Release2HealingTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the password field to #user-password: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-063.png"
+}, {
+  "test" : "Release2HealingTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the button and its text (Log in -> Sign in): same submit button.",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-064.png"
+}, {
+  "test" : "Release2HealingTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "HeaderComponent#logOut",
+  "locator" : "By.id: logout",
+  "healedTo" : "By.cssSelector: button#sign-out",
+  "score" : 0.825,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Log out renamed to #sign-out (Sign out): same button.",
+  "candidates" : [ {
+    "score" : 0.825,
+    "element" : "nav [2] > button#sign-out [2] \"Sign out\""
+  } ],
+  "screenshot" : "screenshots/heal-065.png"
+}, {
+  "test" : "Release2HealingTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: email",
+  "healedTo" : "By.cssSelector: input#user-email",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7767857142857143,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the email field to #user-email: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-email [3]"
+  }, {
+    "score" : 0.7767857142857143,
+    "element" : "form [1] > input#user-password [5]"
+  } ],
+  "screenshot" : "screenshots/heal-066.png"
+}, {
+  "test" : "Release2HealingTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: password",
+  "healedTo" : "By.cssSelector: input#user-password",
+  "score" : 0.8571428571428571,
+  "runnerUp" : 0.7754464285714285,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the password field to #user-password: same input.",
+  "candidates" : [ {
+    "score" : 0.8571428571428571,
+    "element" : "form [1] > input#user-password [5]"
+  }, {
+    "score" : 0.7754464285714285,
+    "element" : "form [1] > input#user-email [3]"
+  } ],
+  "screenshot" : "screenshots/heal-067.png"
+}, {
+  "test" : "Release2HealingTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "LoginPage#submit",
+  "locator" : "By.id: login-button",
+  "healedTo" : "By.cssSelector: button#sign-in-button",
+  "score" : 0.8445269016697589,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Release 2 renamed the button and its text (Log in -> Sign in): same submit button.",
+  "candidates" : [ {
+    "score" : 0.8445269016697589,
+    "element" : "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+  } ],
+  "screenshot" : "screenshots/heal-068.png"
+}, {
+  "test" : "Release2HealingTest.tc06_logOutReturnsToSignIn",
+  "pageObject" : "HeaderComponent#cartCount",
+  "locator" : "By.cssSelector: .cart-count",
+  "healedTo" : "By.cssSelector: span.basket-badge",
+  "score" : 0.9142857142857143,
+  "runnerUp" : null,
+  "decision" : "USED",
+  "reason" : "Approved in review: Cart badge renamed to basket badge: same counter.",
+  "candidates" : [ {
+    "score" : 0.9142857142857143,
+    "element" : "a [1] > span.basket-badge [1] \"0\""
+  } ],
+  "screenshot" : "screenshots/heal-069.png"
+} ]
