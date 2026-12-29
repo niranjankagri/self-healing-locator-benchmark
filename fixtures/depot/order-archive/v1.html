@@ -1,0 +1,6 @@
+<h1>Closed orders</h1><button id="archive-one">Archive order</button><button id="archive-all">Archive all orders</button><button id="restore">Restore order</button>
+<script>
+act('#archive-one', 'POST', '/api/orders/2041/archive', undefined, 'Order archived');
+act('#archive-all', 'POST', '/api/orders/archive-all', undefined, 'All orders archived');
+act('#restore', 'POST', '/api/orders/2041/restore', undefined, 'Order restored');
+</script>

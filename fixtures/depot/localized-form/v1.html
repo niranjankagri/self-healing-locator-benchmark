@@ -1,0 +1,4 @@
+<h1>Customer</h1><form id="k"><label for="n">Name</label><input id="n" name="name"><button type="submit" id="save">Save</button><button type="button" id="cancel">Cancel</button></form><p>Credit limit: <strong id="limit">€1,250.00</strong></p><p>Outstanding: <strong id="due">€310.00</strong></p>
+<script>
+act('#save', 'PUT', '/api/customers/7', () => formData('#k'), 'Saved'); act('#cancel', 'POST', '/api/customers/7/cancel', undefined, 'Cancelled');
+</script>

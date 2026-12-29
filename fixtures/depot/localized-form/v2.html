@@ -1,0 +1,4 @@
+<h1>Kunde</h1><form id="k"><label for="kn">Name</label><input id="kn" name="name"><button type="submit" id="speichern">Speichern</button><button type="button" id="abbrechen">Abbrechen</button></form><p>Kreditlimit: <strong id="kreditlimit">1.250,00 €</strong></p><p>Offen: <strong id="offen">310,00 €</strong></p>
+<script>
+act('#speichern', 'PUT', '/api/customers/7', () => formData('#k'), 'Gespeichert'); act('#abbrechen', 'POST', '/api/customers/7/cancel', undefined, 'Abgebrochen');
+</script>

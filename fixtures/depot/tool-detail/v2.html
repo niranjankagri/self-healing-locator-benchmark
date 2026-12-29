@@ -1,0 +1,8 @@
+<h1 class="Heading_title__zz71M">Cordless drill</h1>
+<p class="Stock_note__c9Lw0">In stock: 4</p>
+<button class="Button_ghost__m44Tr" type="button">Join waiting list</button>
+<button class="Button_primary__q8Zn2" type="button">Reserve tool</button>
+<script>
+act('.Button_primary__q8Zn2', 'POST', '/api/reservations', { tool: 'drill' }, 'Reserved');
+act('.Button_ghost__m44Tr', 'POST', '/api/waiting-list', { tool: 'drill' }, 'Added to waiting list');
+</script>

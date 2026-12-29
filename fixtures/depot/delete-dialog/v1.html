@@ -1,0 +1,4 @@
+<h1>Tool 88</h1><button class="del">Delete tool</button><dialog id="d" aria-label="Confirm deletion"><p>Delete this tool?</p><button class="yes">Delete</button><button class="nope">Keep</button></dialog>
+<script>
+on('.del', () => $('#d').showModal()); act('.yes', 'DELETE', '/api/tools/88', undefined, 'Tool deleted'); on('.nope', () => $('#d').close());
+</script>

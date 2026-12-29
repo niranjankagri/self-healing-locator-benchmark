@@ -1,0 +1,2069 @@
+{
+  "$schema": "../schemas/cases.schema.json",
+  "dataset": "original",
+  "version": "1.0.0",
+  "description": "The 18 reviewed Healenium heals of healenium-self-healing-tests at 3eb32e3e96f61ebe0d763969094b148210be61f2. Proposals, scores and candidate rankings are real output recorded in https://github.com/niranjankagri/healenium-self-healing-tests/actions/runs/51890140092.",
+  "cases": [
+    {
+      "id": "HLM-01",
+      "dataset": "original",
+      "lookupId": "login-email",
+      "title": "Email field",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "LoginPage#submit",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into the element under test",
+        "Then type \"Healing#2026\" into #password",
+        "Then click #login-button"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "alex@example.com",
+      "followUp": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "email"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "input#user-email"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8571428571428571,
+        "runnerUp": 0.7767857142857143,
+        "candidates": [
+          {
+            "score": 0.8571428571428571,
+            "element": "form [1] > input#user-email [3]"
+          },
+          {
+            "score": 0.7767857142857143,
+            "element": "form [1] > input#user-password [5]"
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc01_signInShowsProducts"
+      }
+    },
+    {
+      "id": "HLM-02",
+      "dataset": "original",
+      "lookupId": "login-password",
+      "title": "Password field",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "LoginPage#submit",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into the element under test",
+        "Then click #login-button"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        }
+      ],
+      "action": "fill",
+      "value": "Healing#2026",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "password"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "input#user-password"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8571428571428571,
+        "runnerUp": 0.7754464285714285,
+        "candidates": [
+          {
+            "score": 0.8571428571428571,
+            "element": "form [1] > input#user-password [5]"
+          },
+          {
+            "score": 0.7754464285714285,
+            "element": "form [1] > input#user-email [3]"
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc01_signInShowsProducts"
+      }
+    },
+    {
+      "id": "HLM-03",
+      "dataset": "original",
+      "lookupId": "login-button",
+      "title": "Sign-in button",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "LoginPage#submit",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "login-button"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "button#sign-in-button"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8445269016697589,
+        "runnerUp": null,
+        "candidates": [
+          {
+            "score": 0.8445269016697589,
+            "element": "form [1] > button#sign-in-button.btn.btn-primary [6] \"Sign in\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc01_signInShowsProducts"
+      }
+    },
+    {
+      "id": "HLM-04",
+      "dataset": "original",
+      "lookupId": "torque-add",
+      "title": "Torque wrench add button (three-way tie)",
+      "category": "element-identity",
+      "subcategory": "duplicate-buttons",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#addToCart",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "html > body > main > section > div > article:nth-child(1) > button"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8971885257599543,
+        "runnerUp": 0.8971885257599543,
+        "candidates": [
+          {
+            "score": 0.8971885257599543,
+            "element": "article [1] > button.btn-add.btn-primary [3] \"Add to basket\""
+          },
+          {
+            "score": 0.8971885257599543,
+            "element": "article [2] > button.btn-add.btn-primary [3] \"Add to basket\""
+          },
+          {
+            "score": 0.8971885257599543,
+            "element": "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc02_addToCartUpdatesBadge"
+      }
+    },
+    {
+      "id": "HLM-05",
+      "dataset": "original",
+      "lookupId": "socket-add",
+      "title": "Socket set add button (two-way tie)",
+      "category": "element-identity",
+      "subcategory": "duplicate-buttons",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#addToCart",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "html > body > main > section > div > article:nth-child(2) > button"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8971885257599543,
+        "runnerUp": 0.8971885257599543,
+        "candidates": [
+          {
+            "score": 0.8971885257599543,
+            "element": "article [2] > button.btn-add.btn-primary [3] \"Add to basket\""
+          },
+          {
+            "score": 0.8971885257599543,
+            "element": "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+          },
+          {
+            "score": 0.7807050092764379,
+            "element": "article [1] > button.btn-add.btn-primary [3] \"In basket\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc02_addToCartUpdatesBadge"
+      }
+    },
+    {
+      "id": "HLM-06",
+      "dataset": "original",
+      "lookupId": "login-error",
+      "title": "Login error healed to the whole form wrapper",
+      "category": "dom-restructuring",
+      "subcategory": "nested-wrapper",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "LoginPage#errorText",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"not-the-password\" into #password",
+        "Click #login-button",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "not-the-password"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          }
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".error-message"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "div.card"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8,
+        "runnerUp": 0.8,
+        "candidates": [
+          {
+            "score": 0.8,
+            "element": "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+          },
+          {
+            "score": 0.8,
+            "element": "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+          },
+          {
+            "score": 0.8,
+            "element": "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+          },
+          {
+            "score": 0.8,
+            "element": "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+          },
+          {
+            "score": 0.8,
+            "element": "main [2] > div.card [1] \"Welcome back Email Password Si...\""
+          }
+        ],
+        "upstreamDecision": "STOPPED_REJECTED",
+        "upstreamTest": "Release2HealingTest.tc05_wrongPasswordIsRefused"
+      }
+    },
+    {
+      "id": "HLM-07",
+      "dataset": "original",
+      "lookupId": "cart-count",
+      "title": "Basket counter",
+      "category": "locator-change",
+      "subcategory": "css-class",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HeaderComponent#cartCount",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".cart-count"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "span.basket-badge"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8285714285714286,
+        "runnerUp": null,
+        "candidates": [
+          {
+            "score": 0.8285714285714286,
+            "element": "a [1] > span.basket-badge [1] \"2\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc02_addToCartUpdatesBadge"
+      }
+    },
+    {
+      "id": "HLM-08",
+      "dataset": "original",
+      "lookupId": "torque-price",
+      "title": "Torque wrench price",
+      "category": "locator-change",
+      "subcategory": "xpath",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#priceLabel",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/p[@class='price']"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "html > body > main > section > div > article:nth-child(1) > p"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 1,
+        "runnerUp": 0.9142857142857143,
+        "candidates": [
+          {
+            "score": 1,
+            "element": "article [1] > p.price [2] \"€49.00\""
+          },
+          {
+            "score": 0.9142857142857143,
+            "element": "article [2] > p.price [2] \"€35.50\""
+          },
+          {
+            "score": 0.9142857142857143,
+            "element": "article [3] > p.price [2] \"€12.25\""
+          },
+          {
+            "score": 0.5142857142857142,
+            "element": "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+          },
+          {
+            "score": 0.5142857142857142,
+            "element": "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc01_signInShowsProducts"
+      }
+    },
+    {
+      "id": "HLM-09",
+      "dataset": "original",
+      "lookupId": "spirit-price",
+      "title": "Spirit level price",
+      "category": "locator-change",
+      "subcategory": "xpath",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#priceLabel",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Spirit level']]/p[@class='price']"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "html > body > main > section > div > article:nth-child(3) > p"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 1,
+        "runnerUp": 0.9142857142857143,
+        "candidates": [
+          {
+            "score": 1,
+            "element": "article [3] > p.price [2] \"€12.25\""
+          },
+          {
+            "score": 0.9142857142857143,
+            "element": "article [2] > p.price [2] \"€35.50\""
+          },
+          {
+            "score": 0.8285714285714286,
+            "element": "article [1] > p.price [2] \"€49.00\""
+          },
+          {
+            "score": 0.5142857142857142,
+            "element": "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+          },
+          {
+            "score": 0.5142857142857142,
+            "element": "section [2] > div.catalog-grid [1] \"Torque wrench €49.00 Add to ba...\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc01_signInShowsProducts"
+      }
+    },
+    {
+      "id": "HLM-10",
+      "dataset": "original",
+      "lookupId": "log-out",
+      "title": "Log out button",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HeaderComponent#logOut",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "logout"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "button#sign-out"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.825,
+        "runnerUp": null,
+        "candidates": [
+          {
+            "score": 0.825,
+            "element": "nav [2] > button#sign-out [2] \"Sign out\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc06_logOutReturnsToSignIn"
+      }
+    },
+    {
+      "id": "HLM-11",
+      "dataset": "original",
+      "lookupId": "torque-label",
+      "title": "Torque wrench label healed to the spirit level's button",
+      "category": "element-identity",
+      "subcategory": "duplicate-buttons",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#buttonLabel",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "html > body > main > section > div > article:nth-child(3) > button"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8971885257599543,
+        "runnerUp": 0.7807050092764379,
+        "candidates": [
+          {
+            "score": 0.8971885257599543,
+            "element": "article [3] > button.btn-add.btn-primary [3] \"Add to basket\""
+          },
+          {
+            "score": 0.7807050092764379,
+            "element": "article [1] > button.btn-add.btn-primary [3] \"In basket\""
+          },
+          {
+            "score": 0.7807050092764379,
+            "element": "article [2] > button.btn-add.btn-primary [3] \"In basket\""
+          }
+        ],
+        "upstreamDecision": "STOPPED_REJECTED",
+        "upstreamTest": "Release2HealingTest.tc02_addToCartUpdatesBadge"
+      }
+    },
+    {
+      "id": "HLM-12",
+      "dataset": "original",
+      "lookupId": "open-cart",
+      "title": "Basket link",
+      "category": "locator-change",
+      "subcategory": "css-class",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HeaderComponent#openCart",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.cart-link"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "a"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8727272727272727,
+        "runnerUp": null,
+        "candidates": [
+          {
+            "score": 0.8727272727272727,
+            "element": "nav [2] > a.basket-link [1] \"Basket 2\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc03_checkoutConfirmsOrder"
+      }
+    },
+    {
+      "id": "HLM-13",
+      "dataset": "original",
+      "lookupId": "cart-row-1",
+      "title": "First basket line",
+      "category": "dom-restructuring",
+      "subcategory": "table",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CartPage#itemName",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Click a.cart-link",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": "a.cart-link"
+            },
+            "v2": {
+              "by": "css",
+              "value": "a.basket-link"
+            }
+          },
+          "expectUrl": "/cart.html"
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "#cart-items tr.cart-row:nth-of-type(1) td.item-name"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "html > body > main > table > tbody > tr:nth-child(1) > td:nth-child(1)"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.9619047619047619,
+        "runnerUp": 0.8761904761904763,
+        "candidates": [
+          {
+            "score": 0.9619047619047619,
+            "element": "tr [1] > td.line-name [1] \"Torque wrench\""
+          },
+          {
+            "score": 0.8761904761904763,
+            "element": "tr [2] > td.line-name [1] \"Socket set\""
+          },
+          {
+            "score": 0.8,
+            "element": "tr [1] > td [2] \"€49.00\""
+          },
+          {
+            "score": 0.8,
+            "element": "tr [2] > td [2] \"€35.50\""
+          },
+          {
+            "score": 0.6011688311688311,
+            "element": "tbody [1] > tr.basket-line [1] \"Torque wrench €49.00\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc03_checkoutConfirmsOrder"
+      }
+    },
+    {
+      "id": "HLM-14",
+      "dataset": "original",
+      "lookupId": "cart-row-2",
+      "title": "Second basket line",
+      "category": "dom-restructuring",
+      "subcategory": "table",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CartPage#itemName",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Click a.cart-link",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": "a.cart-link"
+            },
+            "v2": {
+              "by": "css",
+              "value": "a.basket-link"
+            }
+          },
+          "expectUrl": "/cart.html"
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "#cart-items tr.cart-row:nth-of-type(2) td.item-name"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "html > body > main > table > tbody > tr:nth-child(2) > td:nth-child(1)"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.9619047619047619,
+        "runnerUp": 0.8,
+        "candidates": [
+          {
+            "score": 0.9619047619047619,
+            "element": "tr [2] > td.line-name [1] \"Socket set\""
+          },
+          {
+            "score": 0.8,
+            "element": "tr [1] > td [2] \"€49.00\""
+          },
+          {
+            "score": 0.8,
+            "element": "tr [2] > td [2] \"€35.50\""
+          },
+          {
+            "score": 0.7904761904761906,
+            "element": "tr [1] > td.line-name [1] \"Torque wrench\""
+          },
+          {
+            "score": 0.5454545454545454,
+            "element": "tbody [1] > tr.basket-line [1] \"Torque wrench €49.00\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc03_checkoutConfirmsOrder"
+      }
+    },
+    {
+      "id": "HLM-15",
+      "dataset": "original",
+      "lookupId": "cart-total",
+      "title": "Basket total",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CartPage#total",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Click a.cart-link",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": "a.cart-link"
+            },
+            "v2": {
+              "by": "css",
+              "value": "a.basket-link"
+            }
+          },
+          "expectUrl": "/cart.html"
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "cart-total"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "strong#basket-total"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.9523809523809523,
+        "runnerUp": null,
+        "candidates": [
+          {
+            "score": 0.9523809523809523,
+            "element": "p [1] > strong#basket-total [1] \"€84.50\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc03_checkoutConfirmsOrder"
+      }
+    },
+    {
+      "id": "HLM-16",
+      "dataset": "original",
+      "lookupId": "checkout",
+      "title": "Checkout button (lowest score)",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CartPage#checkout",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Click a.cart-link",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": "a.cart-link"
+            },
+            "v2": {
+              "by": "css",
+              "value": "a.basket-link"
+            }
+          },
+          "expectUrl": "/cart.html"
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "checkout"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "button#place-order"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.6935064935064935,
+        "runnerUp": null,
+        "candidates": [
+          {
+            "score": 0.6935064935064935,
+            "element": "div [3] > button#place-order.btn.btn-primary [2] \"Place order\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc03_checkoutConfirmsOrder"
+      }
+    },
+    {
+      "id": "HLM-17",
+      "dataset": "original",
+      "lookupId": "order-heading",
+      "title": "Confirmation heading",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ConfirmationPage#heading",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Click a.cart-link",
+        "Click #checkout",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": "a.cart-link"
+            },
+            "v2": {
+              "by": "css",
+              "value": "a.basket-link"
+            }
+          },
+          "expectUrl": "/cart.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "checkout"
+            },
+            "v2": {
+              "by": "id",
+              "value": "place-order"
+            }
+          },
+          "expectUrl": "/confirmation.html"
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "order-confirmation"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "h1#thank-you"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8571428571428571,
+        "runnerUp": null,
+        "candidates": [
+          {
+            "score": 0.8571428571428571,
+            "element": "main [2] > h1#thank-you [1] \"Thank you for your order\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc03_checkoutConfirmsOrder"
+      }
+    },
+    {
+      "id": "HLM-18",
+      "dataset": "original",
+      "lookupId": "order-number",
+      "title": "Order reference",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ConfirmationPage#orderNumber",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Click a.cart-link",
+        "Click #checkout",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": "a.cart-link"
+            },
+            "v2": {
+              "by": "css",
+              "value": "a.basket-link"
+            }
+          },
+          "expectUrl": "/cart.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "checkout"
+            },
+            "v2": {
+              "by": "id",
+              "value": "place-order"
+            }
+          },
+          "expectUrl": "/confirmation.html"
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "order-number"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "strong#order-ref"
+      },
+      "proposalSource": "healenium-recorded",
+      "healenium": {
+        "score": 0.8571428571428571,
+        "runnerUp": 0.7714285714285715,
+        "candidates": [
+          {
+            "score": 0.8571428571428571,
+            "element": "p [2] > strong#order-ref [1] \"HS-1014\""
+          },
+          {
+            "score": 0.7714285714285715,
+            "element": "p [3] > strong#order-total [1] \"€84.50\""
+          }
+        ],
+        "upstreamDecision": "USED",
+        "upstreamTest": "Release2HealingTest.tc03_checkoutConfirmsOrder"
+      }
+    }
+  ]
+}

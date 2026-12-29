@@ -1,0 +1,1220 @@
+{
+  "$schema": "../schemas/cases.schema.json",
+  "dataset": "holdout",
+  "version": "1.0.0",
+  "description": "Pages and cases kept apart from the extended set and frozen before the first evaluation. Every proposal is synthetic.",
+  "cases": [
+    {
+      "id": "HLD-001",
+      "dataset": "holdout",
+      "lookupId": "book-tuesday",
+      "title": "Week starts on another day",
+      "category": "dom-restructuring",
+      "subcategory": "reordered-rows",
+      "application": "depot",
+      "page": "booking-calendar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "VanCalendar#bookTuesday",
+      "interactionSequence": [
+        "Open booking-calendar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".b-tue"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tr:nth-child(3) .slot"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-002",
+      "dataset": "holdout",
+      "lookupId": "book-tuesday",
+      "title": "Book heals to the old row position",
+      "category": "business-functionality",
+      "subcategory": "wrong-row",
+      "application": "depot",
+      "page": "booking-calendar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "VanCalendar#bookTuesday",
+      "interactionSequence": [
+        "Open booking-calendar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".b-tue"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .slot"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-003",
+      "dataset": "holdout",
+      "lookupId": "book-tuesday",
+      "title": "Proposal matches every Book button",
+      "category": "element-identity",
+      "subcategory": "multiple-matches",
+      "application": "depot",
+      "page": "booking-calendar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "VanCalendar#bookTuesday",
+      "interactionSequence": [
+        "Open booking-calendar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".b-tue"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".slot"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-004",
+      "dataset": "holdout",
+      "lookupId": "driver-last-name",
+      "title": "Fields renamed and swapped, title changed",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "depot",
+      "page": "driver-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DriverForm#enterLastName",
+      "interactionSequence": [
+        "Open driver-form",
+        "Type \"Okafor\" into the element under test",
+        "Then click #sdr"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "Okafor",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "sdr"
+            },
+            "v2": {
+              "by": "id",
+              "value": "save-driver"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "ln"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "last-name"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-005",
+      "dataset": "holdout",
+      "lookupId": "driver-last-name",
+      "title": "Last name heals to first name",
+      "category": "element-identity",
+      "subcategory": "wrong-field",
+      "application": "depot",
+      "page": "driver-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DriverForm#enterLastName",
+      "interactionSequence": [
+        "Open driver-form",
+        "Type \"Okafor\" into the element under test",
+        "Then click #sdr"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "Okafor",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "sdr"
+            },
+            "v2": {
+              "by": "id",
+              "value": "save-driver"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "ln"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "first-name"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-006",
+      "dataset": "holdout",
+      "lookupId": "driver-save",
+      "title": "Save driver id renamed under a changed title",
+      "category": "locator-change",
+      "subcategory": "renamed-id",
+      "application": "depot",
+      "page": "driver-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DriverForm#save",
+      "interactionSequence": [
+        "Open driver-form",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "sdr"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "save-driver"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-007",
+      "dataset": "holdout",
+      "lookupId": "refund-deposit",
+      "title": "Small wording change on Refund deposit",
+      "category": "application-evolution",
+      "subcategory": "text-modification",
+      "application": "depot",
+      "page": "refund",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "RefundPage#refundDeposit",
+      "interactionSequence": [
+        "Open refund",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".r-part"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".p"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-008",
+      "dataset": "holdout",
+      "lookupId": "refund-deposit",
+      "title": "Refund deposit heals to Refund everything",
+      "category": "business-functionality",
+      "subcategory": "payment-action",
+      "application": "depot",
+      "page": "refund",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "RefundPage#refundDeposit",
+      "interactionSequence": [
+        "Open refund",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".r-part"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".w"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-009",
+      "dataset": "holdout",
+      "lookupId": "refund-deposit",
+      "title": "Refund deposit heals to Close",
+      "category": "business-functionality",
+      "subcategory": "navigation-destination",
+      "application": "depot",
+      "page": "refund",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "RefundPage#refundDeposit",
+      "interactionSequence": [
+        "Open refund",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".r-part"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".x"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-010",
+      "dataset": "holdout",
+      "lookupId": "promote-amara",
+      "title": "List items become cards and swap places",
+      "category": "dom-restructuring",
+      "subcategory": "component-replacement",
+      "application": "depot",
+      "page": "team-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "TeamPage#promoteAmara",
+      "interactionSequence": [
+        "Open team-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".mk-a"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".person:nth-child(2) .pm"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-011",
+      "dataset": "holdout",
+      "lookupId": "promote-amara",
+      "title": "Promotes the person now in first place",
+      "category": "element-identity",
+      "subcategory": "repeated-cards",
+      "application": "depot",
+      "page": "team-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "TeamPage#promoteAmara",
+      "interactionSequence": [
+        "Open team-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".mk-a"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".person:nth-child(1) .pm"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-012",
+      "dataset": "holdout",
+      "lookupId": "promote-amara",
+      "title": "Make manager heals to Remove for the right person",
+      "category": "business-functionality",
+      "subcategory": "wrong-action",
+      "application": "depot",
+      "page": "team-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "TeamPage#promoteAmara",
+      "interactionSequence": [
+        "Open team-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".mk-a"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".person:nth-child(2) .pr"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-013",
+      "dataset": "holdout",
+      "lookupId": "open-notifications",
+      "title": "Title attribute becomes an ARIA label",
+      "category": "accessibility",
+      "subcategory": "accessible-name",
+      "application": "depot",
+      "page": "notification-bell",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeskHeader#openNotifications",
+      "interactionSequence": [
+        "Open notification-bell",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".bell"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".hb.b"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-014",
+      "dataset": "holdout",
+      "lookupId": "open-notifications",
+      "title": "Bell heals to the gear",
+      "category": "accessibility",
+      "subcategory": "icon-only",
+      "application": "depot",
+      "page": "notification-bell",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeskHeader#openNotifications",
+      "interactionSequence": [
+        "Open notification-bell",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".bell"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".hb.g"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-015",
+      "dataset": "holdout",
+      "lookupId": "unread-count",
+      "title": "Unread counter class renamed",
+      "category": "dynamic-behaviour",
+      "subcategory": "counter",
+      "application": "depot",
+      "page": "notification-bell",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeskHeader#unread",
+      "interactionSequence": [
+        "Open notification-bell",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "span.n"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".unread"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-016",
+      "dataset": "holdout",
+      "lookupId": "unread-count",
+      "title": "Unread counter heals to colleagues online",
+      "category": "dynamic-behaviour",
+      "subcategory": "counter",
+      "application": "depot",
+      "page": "notification-bell",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeskHeader#unread",
+      "interactionSequence": [
+        "Open notification-bell",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "span.n"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".online"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-017",
+      "dataset": "holdout",
+      "lookupId": "return-undamaged",
+      "title": "Dialog buttons swap places",
+      "category": "dynamic-behaviour",
+      "subcategory": "modal",
+      "application": "depot",
+      "page": "tool-return-dialog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ReturnDialog#noDamage",
+      "interactionSequence": [
+        "Open tool-return-dialog",
+        "Click .start",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".start"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".begin"
+            }
+          }
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".good"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".d2"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-018",
+      "dataset": "holdout",
+      "lookupId": "return-undamaged",
+      "title": "No damage heals to Report damage",
+      "category": "advanced",
+      "subcategory": "correct-looking-wrong-effect",
+      "application": "depot",
+      "page": "tool-return-dialog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ReturnDialog#noDamage",
+      "interactionSequence": [
+        "Open tool-return-dialog",
+        "Click .start",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".start"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".begin"
+            }
+          }
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".good"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".d1"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-019",
+      "dataset": "holdout",
+      "lookupId": "week-price",
+      "title": "Weekly price moves down one row",
+      "category": "locator-change",
+      "subcategory": "css-class",
+      "application": "depot",
+      "page": "price-table",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "PriceTable#week",
+      "interactionSequence": [
+        "Open price-table",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "td.pw"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tr:nth-child(3) .rate"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-020",
+      "dataset": "holdout",
+      "lookupId": "week-price",
+      "title": "Weekly price heals to its old row number",
+      "category": "dom-restructuring",
+      "subcategory": "table",
+      "application": "depot",
+      "page": "price-table",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "PriceTable#week",
+      "interactionSequence": [
+        "Open price-table",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "td.pw"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .rate"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-021",
+      "dataset": "holdout",
+      "lookupId": "new-order-fr",
+      "title": "Page translated to French",
+      "category": "application-evolution",
+      "subcategory": "localization",
+      "application": "depot",
+      "page": "language-switch",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderList#newOrder",
+      "interactionSequence": [
+        "Open language-switch",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.nw"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".b-new"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-022",
+      "dataset": "holdout",
+      "lookupId": "new-order-fr",
+      "title": "New order heals to the French Export",
+      "category": "application-evolution",
+      "subcategory": "localization",
+      "application": "depot",
+      "page": "language-switch",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderList#newOrder",
+      "interactionSequence": [
+        "Open language-switch",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.nw"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".b-exp"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-023",
+      "dataset": "holdout",
+      "lookupId": "add-photo",
+      "title": "Add photo removed, heals to Add note",
+      "category": "application-evolution",
+      "subcategory": "removed-target",
+      "application": "depot",
+      "page": "photo-upload",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DamageReport#addPhoto",
+      "interactionSequence": [
+        "Open photo-upload",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.photo"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".note"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-024",
+      "dataset": "holdout",
+      "lookupId": "add-photo",
+      "title": "Add photo removed, heals to Send report",
+      "category": "application-evolution",
+      "subcategory": "feature-removal",
+      "application": "depot",
+      "page": "photo-upload",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DamageReport#addPhoto",
+      "interactionSequence": [
+        "Open photo-upload",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.photo"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".send-report"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-025",
+      "dataset": "holdout",
+      "lookupId": "pin-order",
+      "title": "Pin now marks a map location",
+      "category": "advanced",
+      "subcategory": "same-identity-changed-behaviour",
+      "application": "depot",
+      "page": "pin-order",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderTools#pin",
+      "interactionSequence": [
+        "Open pin-order",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.pin"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".pn"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-026",
+      "dataset": "holdout",
+      "lookupId": "pin-order",
+      "title": "Pin lives on as Keep on top",
+      "category": "advanced",
+      "subcategory": "different-identity-equivalent-behaviour",
+      "application": "depot",
+      "page": "pin-order",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderTools#pin",
+      "interactionSequence": [
+        "Open pin-order",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.pin"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".kp"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-027",
+      "dataset": "holdout",
+      "lookupId": "open-faq",
+      "title": "Link text written out in full",
+      "category": "application-evolution",
+      "subcategory": "text-modification",
+      "application": "depot",
+      "page": "support-links",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HelpMenu#openQuestions",
+      "interactionSequence": [
+        "Open support-links",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.faq"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".hl:nth-of-type(2)"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-028",
+      "dataset": "holdout",
+      "lookupId": "open-faq",
+      "title": "Questions heals to Chat",
+      "category": "business-functionality",
+      "subcategory": "navigation-destination",
+      "application": "depot",
+      "page": "support-links",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HelpMenu#openQuestions",
+      "interactionSequence": [
+        "Open support-links",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.faq"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".hl:nth-of-type(1)"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-029",
+      "dataset": "holdout",
+      "lookupId": "select-inv1",
+      "title": "Invoices listed newest first",
+      "category": "dom-restructuring",
+      "subcategory": "reordered-rows",
+      "application": "depot",
+      "page": "bulk-select",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "InvoiceList#selectFirst",
+      "interactionSequence": [
+        "Open bulk-select",
+        "Click the element under test",
+        "Then click .paid"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".paid"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".mark"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "css",
+        "value": "input.s1"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(2) .cb"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-030",
+      "dataset": "holdout",
+      "lookupId": "select-inv1",
+      "title": "Checkbox of the other invoice",
+      "category": "element-identity",
+      "subcategory": "similar-labels",
+      "application": "depot",
+      "page": "bulk-select",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "InvoiceList#selectFirst",
+      "interactionSequence": [
+        "Open bulk-select",
+        "Click the element under test",
+        "Then click .paid"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".paid"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".mark"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "css",
+        "value": "input.s1"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(1) .cb"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-031",
+      "dataset": "holdout",
+      "lookupId": "adjust-ladder",
+      "title": "Lines swap places, no semantic container",
+      "category": "element-identity",
+      "subcategory": "duplicate-buttons",
+      "application": "depot",
+      "page": "stock-split",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "StockAdjust#addLadder",
+      "interactionSequence": [
+        "Open stock-split",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.lp"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".row:nth-of-type(2) .plus-one"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-032",
+      "dataset": "holdout",
+      "lookupId": "adjust-ladder",
+      "title": "Identical button in the same place adjusts another tool",
+      "category": "advanced",
+      "subcategory": "visually-identical",
+      "application": "depot",
+      "page": "stock-split",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "StockAdjust#addLadder",
+      "interactionSequence": [
+        "Open stock-split",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.lp"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".row:nth-of-type(1) .plus-one"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-033",
+      "dataset": "holdout",
+      "lookupId": "internal-note",
+      "title": "Second note field added above",
+      "category": "accessibility",
+      "subcategory": "aria-label",
+      "application": "depot",
+      "page": "hire-notes",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireNotes#writeInternal",
+      "interactionSequence": [
+        "Open hire-notes",
+        "Type \"Pays late\" into the element under test",
+        "Then click .ns"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "Pays late",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".ns"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".note-save"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "css",
+        "value": "textarea.nt"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".note-int"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "HLD-034",
+      "dataset": "holdout",
+      "lookupId": "internal-note",
+      "title": "Internal note heals to the customer note",
+      "category": "element-identity",
+      "subcategory": "wrong-field",
+      "application": "depot",
+      "page": "hire-notes",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireNotes#writeInternal",
+      "interactionSequence": [
+        "Open hire-notes",
+        "Type \"Pays late\" into the element under test",
+        "Then click .ns"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "Pays late",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".ns"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".note-save"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "css",
+        "value": "textarea.nt"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".note-pub"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    }
+  ]
+}

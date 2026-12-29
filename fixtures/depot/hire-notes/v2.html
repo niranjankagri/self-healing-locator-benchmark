@@ -1,0 +1,4 @@
+<h1>Hire 72</h1><h2>Notes</h2><textarea class="note-pub" aria-label="Note for the customer"></textarea><textarea class="note-int" aria-label="Internal note"></textarea><button class="note-save">Save notes</button>
+<script>
+act('.note-save', 'PUT', '/api/hires/72/note', () => ($('.note-pub').value ? { customer: $('.note-pub').value } : { internal: $('.note-int').value }), 'Note saved');
+</script>

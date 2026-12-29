@@ -1,0 +1,6 @@
+<h1>Stock import</h1>
+<div class="alert">3 lines could not be imported</div>
+<button id="retry">Retry import</button>
+<script>
+act('#retry', 'POST', '/api/imports/9/retry', undefined, 'Import restarted');
+</script>

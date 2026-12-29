@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/niranjankagri/healenium-self-healing-tests",
+  "commit": "3eb32e3e96f61ebe0d763969094b148210be61f2",
+  "licence": "MIT, Copyright (c) 2026 Niranjan Kumar Agri",
+  "recordedRun": "https://github.com/niranjankagri/healenium-self-healing-tests/actions/runs/51890140092",
+  "recordedAt": "2026-12-26T03:25:20Z",
+  "origin": {
+    "fixtures/toolbox-shop/v1, v2": "src/main/resources/shop/v1, v2",
+    "approved-heals.json": "src/test/resources/healing/approved-heals.json",
+    "heals-run-51890140092.json": "target/healing/heals.json in the artifact junit-healenium of the recorded run"
+  },
+  "files": {
+    "fixtures/toolbox-shop/LICENSE": "a172703cceafca65346c45f94f52b1455d78052518bb47b120e49dc6f635a179",
+    "fixtures/toolbox-shop/v1/cart.html": "f8664c2b0e2537e59cc38adc48b5b04be197e1f6d43c7bfc9fe93db1441bc9f2",
+    "fixtures/toolbox-shop/v1/confirmation.html": "5264f4f65889f458e06813c445f46e3c7bba77958c27e5f71d4edc4133ad9441",
+    "fixtures/toolbox-shop/v1/index.html": "34e83aa6411c12a00c33c2cdc861a7b15dcc13493bb5fbd463770ed694453434",
+    "fixtures/toolbox-shop/v1/products.html": "5203b2206aa0458d9ed9227ab3e32dd42b11a0b6b417a8c2cc9347c615190adb",
+    "fixtures/toolbox-shop/v1/shop.js": "476fde96cc12b1151ba6387984970af9c6903489d633302f5b1ddb06f98bda66",
+    "fixtures/toolbox-shop/v1/style.css": "44d3f9653fa79495b4235086371082fe057a696cb519884ef9a3aa737ce7b5ff",
+    "fixtures/toolbox-shop/v2/cart.html": "f7dc42e5fb6cd6673158deddc605bfb5374e972ca7f80b82ffc6667f4a1fc01a",
+    "fixtures/toolbox-shop/v2/confirmation.html": "040a045589351e5df9250777720241b53751d34fceb488b86d08bf542f201cb1",
+    "fixtures/toolbox-shop/v2/index.html": "5f7e821771376dd7744db62579d283fb75d04a32e4919648146b452bc3f9f568",
+    "fixtures/toolbox-shop/v2/products.html": "1a3b5de4289987178c172e9a5d3b73fcdcd242380f14a0f6a658e62936ee44f3",
+    "fixtures/toolbox-shop/v2/shop.js": "c9db7a64e669fdf1e72ffe6f3eac7325a24d34d0a28d7ea00b6370bace1d5e26",
+    "fixtures/toolbox-shop/v2/style.css": "d29f78b2b22e579327761a060717808af36be21648cda81dbc3bd17d811d75a4",
+    "datasets/healenium/upstream/approved-heals.json": "861cb68e13660d1600518574c53be30be501d6040c45198cfe8173c0700a2b99",
+    "datasets/healenium/upstream/heals-run-51890140092.json": "5b8cefd963e9e796fa54ae8902a0608c92b1368d5a37b77c9b4a9586fa40a158"
+  }
+}

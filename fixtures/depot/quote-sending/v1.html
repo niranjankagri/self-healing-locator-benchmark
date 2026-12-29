@@ -1,0 +1,4 @@
+<h1>Quote Q-90</h1><button class="fax">Send quote by fax</button><button class="pdf">Download quote</button>
+<script>
+act('.fax', 'POST', '/api/quotes/90/fax', undefined, 'Quote sent'); act('.pdf', 'GET', '/api/quotes/90/pdf', undefined, 'Quote downloaded');
+</script>

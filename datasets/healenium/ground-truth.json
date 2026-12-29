@@ -1,0 +1,320 @@
+{
+  "$schema": "../schemas/ground-truth.schema.json",
+  "dataset": "original",
+  "version": "1.0.0",
+  "truths": [
+    {
+      "caseId": "HLM-01",
+      "classification": "correct",
+      "businessTarget": "The email field of the sign-in form",
+      "expectedTarget": {
+        "by": "id",
+        "value": "user-email"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Release 2 renamed the email field to #user-email: same input.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/products.html"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-02",
+      "classification": "correct",
+      "businessTarget": "The password field of the sign-in form",
+      "expectedTarget": {
+        "by": "id",
+        "value": "user-password"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Release 2 renamed the password field to #user-password: same input.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/products.html"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-03",
+      "classification": "correct",
+      "businessTarget": "The button that signs the customer in",
+      "expectedTarget": {
+        "by": "id",
+        "value": "sign-in-button"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Release 2 renamed the button and its text (Log in -> Sign in): same submit button.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/products.html"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-04",
+      "classification": "correct",
+      "businessTarget": "Add button of the torque wrench",
+      "expectedTarget": {
+        "by": "css",
+        "value": "article[data-sku=\"torque-wrench\"] > button"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Tie of three look-alike buttons; checked: article 1 is the torque wrench. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+      "basis": "executable",
+      "assertion": {
+        "type": "state",
+        "key": "cart",
+        "equals": [
+          "torque-wrench"
+        ]
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-05",
+      "classification": "correct",
+      "businessTarget": "Add button of the socket set",
+      "expectedTarget": {
+        "by": "css",
+        "value": "article[data-sku=\"socket-set\"] > button"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Tie between the two buttons still reading 'Add to basket'; checked: article 2 is the socket set. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+      "basis": "executable",
+      "assertion": {
+        "type": "state",
+        "key": "cart",
+        "equals": [
+          "torque-wrench",
+          "socket-set"
+        ]
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-06",
+      "classification": "incorrect",
+      "businessTarget": "The error message under the sign-in form",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".form-alert"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Wrong element: div.card is the new wrapper around the whole form; the error box is now div.form-alert[role=alert]. Fix the locator in LoginPage.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^Email or password is wrong\\.$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (rejected), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-07",
+      "classification": "correct",
+      "businessTarget": "The number of items in the basket",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".basket-badge"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Cart badge renamed to basket badge: same counter.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^2$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-08",
+      "classification": "correct",
+      "businessTarget": "The price of the torque wrench",
+      "expectedTarget": {
+        "by": "css",
+        "value": "article[data-sku=\"torque-wrench\"] > p"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Article 1 is the torque wrench, p is its price. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^€49\\.00$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-09",
+      "classification": "correct",
+      "businessTarget": "The price of the spirit level",
+      "expectedTarget": {
+        "by": "css",
+        "value": "article[data-sku=\"spirit-level\"] > p"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Article 3 is the spirit level, p is its price. Positional: right while the catalog lists torque wrench, socket set, spirit level in that order. Ask for a data-testid per product.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^€12\\.25$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-10",
+      "classification": "correct",
+      "businessTarget": "The button that signs the customer out",
+      "expectedTarget": {
+        "by": "id",
+        "value": "sign-out"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Log out renamed to #sign-out (Sign out): same button.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/index.html"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-11",
+      "classification": "incorrect",
+      "businessTarget": "Button of the torque wrench card, after the torque wrench and the socket set were added",
+      "expectedTarget": {
+        "by": "css",
+        "value": "article[data-sku=\"torque-wrench\"] > button"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Wrong card: article 3 is the spirit level, the torque wrench is article 1. It wins clearly (0.897 vs 0.781) only because after two clicks the spirit level's button is the one still reading 'Add to basket' like the saved reference.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^In "
+      },
+      "source": "Reviewed by a person in approved-heals.json (rejected), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-12",
+      "classification": "correct",
+      "businessTarget": "The link to the basket",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".basket-link"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Right link (a.basket-link, 'Basket'), but the healed locator is just 'a': it works only while the products page has a single link. Fix the locator in HeaderComponent soon.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/cart.html"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-13",
+      "classification": "correct",
+      "businessTarget": "Product name in the first basket line",
+      "expectedTarget": {
+        "by": "css",
+        "value": "tr:nth-child(1) .line-name"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Row 1, first cell = td.line-name of the first basket line.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^Torque wrench$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-14",
+      "classification": "correct",
+      "businessTarget": "Product name in the second basket line",
+      "expectedTarget": {
+        "by": "css",
+        "value": "tr:nth-child(2) .line-name"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Row 2, first cell = td.line-name of the second basket line.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^Socket set$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-15",
+      "classification": "correct",
+      "businessTarget": "The basket total",
+      "expectedTarget": {
+        "by": "id",
+        "value": "basket-total"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Cart total renamed to #basket-total: same amount.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^€84\\.50$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-16",
+      "classification": "correct",
+      "businessTarget": "The button that places the order",
+      "expectedTarget": {
+        "by": "id",
+        "value": "place-order"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Checkout renamed to #place-order (Place order): same button. Lowest score of the run (0.694), checked by hand.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/confirmation.html"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-17",
+      "classification": "correct",
+      "businessTarget": "The confirmation heading",
+      "expectedTarget": {
+        "by": "id",
+        "value": "thank-you"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Confirmation heading renamed to #thank-you: same h1.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^Thank you for your order$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    },
+    {
+      "caseId": "HLM-18",
+      "classification": "correct",
+      "businessTarget": "The order number",
+      "expectedTarget": {
+        "by": "id",
+        "value": "order-ref"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Order number renamed to #order-ref; runner-up was #order-total (0.771), not chosen.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^HS-1014$"
+      },
+      "source": "Reviewed by a person in approved-heals.json (approved), healenium-self-healing-tests 3eb32e3"
+    }
+  ]
+}

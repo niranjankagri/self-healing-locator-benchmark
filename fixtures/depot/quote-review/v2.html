@@ -1,0 +1,9 @@
+<h1>Quote Q-88</h1>
+<button data-cmd="approve">Approve quote</button>
+<button data-cmd="approve-invoice">Approve quote and invoice</button>
+<button data-cmd="reject">Reject quote</button>
+<script>
+act('[data-cmd=approve]', 'POST', '/api/quotes/88/approve', undefined, 'Quote approved');
+act('[data-cmd=approve-invoice]', 'POST', '/api/quotes/88/approve-and-invoice', undefined, 'Quote approved and invoiced');
+act('[data-cmd=reject]', 'POST', '/api/quotes/88/reject', undefined, 'Quote rejected');
+</script>

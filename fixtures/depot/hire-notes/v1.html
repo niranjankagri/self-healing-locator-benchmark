@@ -1,0 +1,4 @@
+<h1>Hire 72</h1><h2>Notes</h2><textarea class="nt" aria-label="Internal note"></textarea><button class="ns">Save note</button>
+<script>
+act('.ns', 'PUT', '/api/hires/72/note', () => ({ internal: $('.nt').value }), 'Note saved');
+</script>

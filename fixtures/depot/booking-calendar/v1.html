@@ -1,0 +1,4 @@
+<h1>Van bookings</h1><table class="cal"><tbody><tr><td>Monday</td><td><button class="b-mon" data-d="mon">Book</button></td></tr><tr><td>Tuesday</td><td><button class="b-tue" data-d="tue">Book</button></td></tr><tr><td>Friday</td><td><button class="b-fri" data-d="fri">Book</button></td></tr></tbody></table>
+<script>
+act('.cal button', 'POST', '/api/vans/book', e => ({ day: e.dataset.d }), 'Van booked');
+</script>

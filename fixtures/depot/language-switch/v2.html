@@ -1,0 +1,4 @@
+<h1>Commandes</h1><button class="b-exp">Exporter</button><button class="b-new">Nouvelle commande</button>
+<script>
+on('.b-new', () => go('/orders/new')); act('.b-exp', 'POST', '/api/exports', undefined, 'Exporté');
+</script>

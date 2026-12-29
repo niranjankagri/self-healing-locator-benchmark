@@ -1,0 +1,4 @@
+<h1>Email to customer</h1><form id="e" aria-label="Message"><label for="su">Subject</label><input id="su" name="subject"><button type="button" class="sv">Save</button><button type="button" class="cn">Cancel</button></form>
+<script>
+act('.sv', 'PUT', '/api/drafts/5', () => formData('#e'), 'Draft saved'); on('.cn', () => { if (confirm('Discard this draft?')) send('DELETE', '/api/drafts/5'); });
+</script>

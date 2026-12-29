@@ -1,0 +1,4 @@
+<h1>Shipment 55</h1><button class="sh1">Print invoice</button><button class="sh2">Email label</button>
+<script>
+act('.sh1', 'POST', '/api/shipments/55/invoice', undefined, 'Invoice printed'); act('.sh2', 'POST', '/api/shipments/55/email', undefined, 'Label emailed');
+</script>

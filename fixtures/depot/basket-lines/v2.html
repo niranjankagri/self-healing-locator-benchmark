@@ -1,0 +1,4 @@
+<h1>Basket</h1><ul class="lines"><li>Ladder <button class="line-remove" data-id="ladder">Remove</button></li><li>Work light <button class="line-remove" data-id="light">Remove</button></li></ul>
+<script>
+act('.line-remove', 'DELETE', e => '/api/basket/' + e.dataset.id, undefined, 'Removed');
+</script>

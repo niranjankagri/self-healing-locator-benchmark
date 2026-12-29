@@ -1,0 +1,4 @@
+<h1>Basket</h1><ul class="basket"><li>Ladder <button class="rm" data-id="ladder">Remove</button></li><li>Work light <button class="rm" data-id="light">Remove</button></li></ul>
+<script>
+act('.rm', 'DELETE', e => '/api/basket/' + e.dataset.id, undefined, 'Removed');
+</script>

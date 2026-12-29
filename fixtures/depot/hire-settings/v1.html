@@ -1,0 +1,8 @@
+<h1>Hire settings</h1>
+<a class="btn new-hire" href="/hires/new">New hire</a> <a class="btn import-hire" href="/hires/import">Import hires</a>
+<form id="s"><label><input type="checkbox" id="opt-sms" name="sms"> Text message reminders</label>
+<label><input type="checkbox" id="opt-mail" name="mail"> Email reminders</label></form>
+<script>
+on('#opt-sms', e => send('PATCH', '/api/settings', { sms: e.checked }), 'change');
+on('#opt-mail', e => send('PATCH', '/api/settings', { mail: e.checked }), 'change');
+</script>

@@ -1,0 +1,9 @@
+<h1>Hire settings</h1>
+<button class="primary nh" type="button">New hire</button> <button class="primary ih" type="button">Import hires</button>
+<div class="toggles"><button role="switch" aria-checked="false" class="sw-sms" type="button">Text message reminders</button>
+<button role="switch" aria-checked="false" class="sw-mail" type="button">Email reminders</button></div>
+<script>
+on('.nh', () => go('/hires/new')); on('.ih', () => go('/hires/import'));
+on('.sw-sms', e => { toggle(e); send('PATCH', '/api/settings', { sms: true }); });
+on('.sw-mail', e => { toggle(e); send('PATCH', '/api/settings', { mail: true }); });
+</script>

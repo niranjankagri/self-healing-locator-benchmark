@@ -1,0 +1,4 @@
+<h1>Review order</h1><button class="submit-order">Submit order</button><button class="discard-order">Discard order</button>
+<script>
+act('.submit-order', 'POST', '/api/orders', undefined, 'Order placed'); act('.discard-order', 'DELETE', '/api/orders/draft', undefined, 'Order discarded');
+</script>

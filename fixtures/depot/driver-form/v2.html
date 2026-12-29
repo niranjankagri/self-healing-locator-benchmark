@@ -1,0 +1,4 @@
+<h1>Driver details</h1><form id="dr2"><label for="last-name">Last name</label><input id="last-name" name="last"><label for="first-name">First name</label><input id="first-name" name="first"><label for="licence-no">Licence number</label><input id="licence-no" name="licence"><button id="save-driver">Save driver</button></form>
+<script>
+act('#save-driver', 'POST', '/api/drivers', () => formData('#dr2'), 'Driver saved');
+</script>

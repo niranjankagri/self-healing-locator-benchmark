@@ -1,0 +1,4 @@
+<h1>Orders</h1><button class="nw">New order</button><button class="ex">Export</button>
+<script>
+on('.nw', () => go('/orders/new')); act('.ex', 'POST', '/api/exports', undefined, 'Exported');
+</script>

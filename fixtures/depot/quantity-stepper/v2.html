@@ -1,0 +1,4 @@
+<h1>Ladder</h1><div class="stepper"><button class="st dec">-</button> <output class="st-val">2</output> <button class="st inc">+</button></div> <button class="link-remove">Remove</button>
+<script>
+act('.st.inc', 'PATCH', '/api/basket/ladder', { quantity: 3 }, 'Quantity 3'); act('.st.dec', 'PATCH', '/api/basket/ladder', { quantity: 1 }, 'Quantity 1'); act('.link-remove', 'DELETE', '/api/basket/ladder', undefined, 'Removed');
+</script>

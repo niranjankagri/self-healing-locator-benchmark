@@ -1,0 +1,4 @@
+<h1>Tools</h1><table><tbody><tr><td>Tile saw</td><td><button class="bk" data-id="saw">Book</button></td></tr><tr><td>Heat gun</td><td><button class="bk" data-id="gun">Book</button></td></tr></tbody></table>
+<script>
+act('.bk', 'POST', '/api/bookings', e => ({ tool: e.dataset.id }), 'Booked');
+</script>

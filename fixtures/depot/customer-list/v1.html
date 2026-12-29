@@ -1,0 +1,8 @@
+<h1>Customers</h1><table class="customers"><tbody>
+<tr><td>Atlas Homes</td><td>Gold</td><td><button class="edit" data-id="1">Edit</button><button class="del" data-id="1">Delete</button></td></tr>
+<tr><td>Birch and Co</td><td>Silver</td><td><button class="edit" data-id="2">Edit</button><button class="del" data-id="2">Delete</button></td></tr>
+<tr><td>Cedar Works</td><td>Gold</td><td><button class="edit" data-id="3">Edit</button><button class="del" data-id="3">Delete</button></td></tr></tbody></table>
+<script>
+act('.edit', 'POST', e => '/api/customers/' + e.dataset.id + '/lock', undefined, 'Customer opened for editing');
+act('.del', 'DELETE', e => '/api/customers/' + e.dataset.id, undefined, 'Customer deleted');
+</script>

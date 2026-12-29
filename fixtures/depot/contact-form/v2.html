@@ -1,0 +1,4 @@
+<h1>Contact</h1><form id="c"><label for="ph">Phone</label><input id="phone-input" name="phone"><label for="fx">Fax</label><input id="fax-input" name="fax"><button id="save-contact">Save contact</button></form>
+<script>
+act('#save-contact', 'PUT', '/api/contact', () => formData('#c'), 'Contact saved');
+</script>

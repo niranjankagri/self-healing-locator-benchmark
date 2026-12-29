@@ -1,0 +1,4 @@
+<h1>Invoices</h1><ul><li><input type="checkbox" class="s1" aria-label="Select INV-1" value="1"> INV-1</li><li><input type="checkbox" class="s2" aria-label="Select INV-2" value="2"> INV-2</li></ul><button class="paid">Mark as paid</button>
+<script>
+act('.paid', 'POST', '/api/invoices/paid', () => ({ ids: $$('input:checked').map(c => c.value) }), 'Marked');
+</script>

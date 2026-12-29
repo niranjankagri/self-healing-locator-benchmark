@@ -1,0 +1,4 @@
+<h1>Hires</h1><button class="chip c1">Due today (3)</button><button class="chip c2">Overdue (5)</button><button class="chip c3">Sort by customer</button><button class="chip c4">Sort by date</button>
+<script>
+act('.c2', 'GET', '/api/hires?filter=overdue', undefined, 'Overdue'); act('.c1', 'GET', '/api/hires?filter=today', undefined, 'Due today'); act('.c4', 'GET', '/api/hires?sort=date', undefined, 'By date'); act('.c3', 'GET', '/api/hires?sort=customer', undefined, 'By customer');
+</script>

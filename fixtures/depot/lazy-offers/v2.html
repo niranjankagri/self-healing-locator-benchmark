@@ -1,0 +1,5 @@
+<h1>Offers</h1><button class="skeleton" type="button">Loading</button><div id="offers"></div>
+<script>
+act('.skeleton', 'GET', '/api/offers', undefined, '');
+setTimeout(() => { $('#offers').innerHTML = '<p>Weekend deal <button class="claim">Claim offer</button></p><p>Trade deal <button class="claim-trade">Claim trade offer</button></p>'; act('.claim', 'POST', '/api/offers/weekend', undefined, 'Offer claimed'); act('.claim-trade', 'POST', '/api/offers/trade', undefined, 'Offer claimed'); }, 250);
+</script>

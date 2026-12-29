@@ -1,0 +1,4 @@
+<h1>Pay order 2041</h1><button class="pay p-full">Pay full amount</button><button class="pay p-dep">Pay deposit</button><button class="pay p-later">Pay on collection</button>
+<script>
+act('.p-dep', 'POST', '/api/payments', { order: 2041, amount: 50 }, 'Payment received'); act('.p-full', 'POST', '/api/payments', { order: 2041, amount: 420 }, 'Payment received'); act('.p-later', 'POST', '/api/payments', { order: 2041, amount: 0 }, 'Payment received');
+</script>

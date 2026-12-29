@@ -1,0 +1,4 @@
+<h1>Quote Q-90</h1><button class="q-mail">Send quote by email</button><button class="q-pdf">Download quote</button>
+<script>
+act('.q-mail', 'POST', '/api/quotes/90/email', undefined, 'Quote sent'); act('.q-pdf', 'GET', '/api/quotes/90/pdf', undefined, 'Quote downloaded');
+</script>

@@ -1,0 +1,4 @@
+<h1>Return ladder</h1><button class="start">Start return</button><dialog id="q" aria-label="Condition"><button class="good">No damage</button><button class="bad">Report damage</button></dialog>
+<script>
+on('.start', () => $('#q').showModal()); act('.good', 'POST', '/api/returns', { damaged: false }, 'Returned'); act('.bad', 'POST', '/api/returns', { damaged: true }, 'Returned');
+</script>
