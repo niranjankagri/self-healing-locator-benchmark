@@ -1,0 +1,35 @@
+{
+  "description": "Lookups of the upstream suite that Healenium must not or need not heal. They are not part of the 18 reviewed heals and never enter the metrics; tests/integration/controls.test.ts runs them.",
+  "controls": [
+    {
+      "id": "CTL-01",
+      "method": "LoginPage#isErrorShown",
+      "title": "Absence check with healing disabled, before the failed login",
+      "why": "The method carries @DisableHealing. Healing a check that something is absent would report another element as the error.",
+      "page": "index.html",
+      "locator": { "by": "css", "value": ".error-message" },
+      "afterFailedLogin": false,
+      "expected": { "v1": "present but hidden", "v2": "no element" }
+    },
+    {
+      "id": "CTL-02",
+      "method": "LoginPage#isErrorShown",
+      "title": "Absence check with healing disabled, after the failed login",
+      "why": "On the modified release the error has a new class, so the method answers false although an error is visible. This is the cost of disabling healing there.",
+      "page": "index.html",
+      "locator": { "by": "css", "value": ".error-message" },
+      "afterFailedLogin": true,
+      "expected": { "v1": "visible", "v2": "no element" }
+    },
+    {
+      "id": "CTL-03",
+      "method": "ConfirmationPage#total",
+      "title": "Locator that still works on the modified release",
+      "why": "#order-total did not change, so nothing is healed and HealGuard's check of the element must say same.",
+      "page": "confirmation.html",
+      "locator": { "by": "id", "value": "order-total" },
+      "afterFailedLogin": false,
+      "expected": { "v1": "visible", "v2": "visible" }
+    }
+  ]
+}
