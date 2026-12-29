@@ -1,0 +1,18 @@
+name: Propose a scenario
+description: A change between two releases that the datasets do not cover
+labels: [scenario]
+body:
+  - type: textarea
+    id: change
+    attributes: { label: The page before and after the release }
+    validations: { required: true }
+  - type: textarea
+    id: repair
+    attributes: { label: 'The proposed repair, and whether it is right' }
+    validations: { required: true }
+  - type: checkboxes
+    id: real
+    attributes:
+      label: Origin
+      options:
+        - label: The proposal comes from a real healing tool (name the tool and its version above)

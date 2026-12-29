@@ -1,0 +1,17 @@
+name: A result or label looks wrong
+description: Question a label, a verdict or a metric
+labels: [result]
+body:
+  - type: input
+    id: case
+    attributes: { label: Case id, placeholder: HLM-11 }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: What is wrong, and what would be right?
+      description: For a label, say which element the test means and how the business result shows it.
+    validations: { required: true }
+  - type: textarea
+    id: run
+    attributes: { label: 'Output of: npm run benchmark -- --scenario <id>', render: text }

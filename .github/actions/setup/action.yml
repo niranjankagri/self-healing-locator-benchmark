@@ -1,0 +1,25 @@
+name: Set up the benchmark
+description: Node, the locked dependencies and the browsers of the pinned Playwright
+inputs:
+  browsers:
+    description: Browsers to install, separated by spaces; empty for none
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - if: inputs.browsers != ''
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ inputs.browsers }}
+    - if: inputs.browsers != ''
+      run: npm run setup -- $BROWSERS
+      shell: bash
+      env:
+        BROWSERS: ${{ inputs.browsers }}
