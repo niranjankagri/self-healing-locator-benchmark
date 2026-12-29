@@ -25,7 +25,15 @@ export const MIN_MARGIN = 0.05;
 
 /** Upstream's window size: element positions are part of what the tools compare. */
 export const VIEWPORT = { width: 1280, height: 900 };
-export const ACTION_TIMEOUT_MS = 2_000;
+/** Generous on purpose: a slow machine must not turn into a failed check. */
+export const ACTION_TIMEOUT_MS = 5_000;
+
+/**
+ * Contexts of one Firefox process slow each other down: with four workers the same scenarios took as long in total
+ * as with one, but every single action took five times longer and some ran into the time limit.
+ */
+export const maxWorkers = (browser: BrowserName, wanted: number): number =>
+  browser === 'firefox' ? 1 : wanted;
 export const NAVIGATION_TIMEOUT_MS = 10_000;
 
 export const DATASET_DIRS: Record<Exclude<DatasetName, 'healenium-extended'>, string> = {

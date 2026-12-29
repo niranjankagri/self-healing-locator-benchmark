@@ -1,0 +1,93 @@
+import type { Locator, Page } from '@playwright/test';
+import { captureEffect, compareEffects, FalseHealError, HealGuard } from 'healguard';
+import type { CheckResult, Effect, HealDecision } from 'healguard';
+import type { EffectResult, IdentityResult } from '../../models/types.ts';
+
+/**
+ * Thin wrapper around the published healguard package. It only calls the public API and copies the answers; no
+ * verdict is changed, retried or interpreted here.
+ */
+export class HealGuardVerifier {
+  private readonly guard: HealGuard;
+
+  /** Modes are passed explicitly, so HEALGUARD_MODE and HEALGUARD_STRICT in the environment cannot change a run. */
+  constructor(options: { baselineFile: string; reportFile: string; mode: 'record' | 'verify' }) {
+    this.guard = new HealGuard({ ...options, failOnUncertain: false });
+  }
+
+  async record(key: string, locator: Locator): Promise<void> {
+    await this.guard.check(key, locator);
+  }
+
+  /** Writes the recorded fingerprints. Never called in verify mode, so an evaluation cannot touch its baseline. */
+  save(): void {
+    this.guard.flush();
+  }
+
+  /** HealGuard's check of an element some other tool proposed. */
+  async check(key: string, locator: Locator): Promise<IdentityResult> {
+    try {
+      return this.toIdentity(await this.guard.check(key, locator, true), false);
+    } catch (error) {
+      if (error instanceof FalseHealError) return this.toIdentity(error.result, true);
+      throw error;
+    }
+  }
+
+  /** HealGuard's own healing: its default proposers, its verification, no LLM. */
+  async heal(page: Page, key: string, oldSelector: string): Promise<HealDecision> {
+    return this.guard.heal(page, key, { oldSelector, ledgerFile: null });
+  }
+
+  private toIdentity(result: CheckResult, threw: boolean): IdentityResult {
+    if (!result.baseline) throw new Error(`HealGuard compared "${result.key}" without a baseline`);
+    return {
+      verdict: result.verdict,
+      kind: result.kind ?? null,
+      reasons: result.reasons,
+      score: result.score,
+      threw,
+      baseline: result.baseline,
+      actual: result.actual,
+    };
+  }
+}
+
+/** Runs an action under HealGuard's effect capture and compares it with the recorded effect. */
+export async function verifyEffect(
+  page: Page,
+  baseline: Effect | null,
+  action: () => Promise<void>,
+): Promise<EffectResult> {
+  if (!baseline) return notApplicable();
+  try {
+    const actual = await captureEffect(page, action);
+    const { verdict, reasons } = compareEffects(baseline, actual);
+    return { status: 'compared', verdict, reasons, baseline, actual, error: null };
+  } catch (error) {
+    const message = firstLine(error);
+    return {
+      status: 'action-failed',
+      verdict: null,
+      reasons: [message],
+      baseline,
+      actual: null,
+      error: message,
+    };
+  }
+}
+
+export const recordEffect = (page: Page, action: () => Promise<void>): Promise<Effect> =>
+  captureEffect(page, action);
+
+export const notApplicable = (): EffectResult => ({
+  status: 'not-applicable',
+  verdict: null,
+  reasons: ['the lookup only reads text, so there is no action to compare'],
+  baseline: null,
+  actual: null,
+  error: null,
+});
+
+export const firstLine = (error: unknown): string =>
+  String((error as Error)?.message ?? error).split('\n')[0] ?? 'unknown error';
