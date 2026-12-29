@@ -1,0 +1,153 @@
+import { parseArgs } from 'node:util';
+import { maxWorkers, RECORDED_DATASETS, settingsFromEnv, type Settings } from './configuration/config.ts';
+import {
+  BROWSERS,
+  DATASETS,
+  STRATEGIES,
+  type BrowserName,
+  type DatasetName,
+  type StrategyId,
+} from './models/types.ts';
+
+export const COMMANDS = [
+  'validate',
+  'record',
+  'benchmark',
+  'live',
+  'performance',
+  'report',
+  'serve',
+  'clean',
+] as const;
+export type Command = (typeof COMMANDS)[number];
+
+export const USAGE = `Usage: node src/cli.ts <command> [options]
+
+Commands
+  validate      check datasets, ground truth, checksums and fixtures (no browser)
+  record        record HealGuard fingerprints and behaviour on the original release
+  benchmark     evaluate the recorded proposals
+  live          start Healenium, collect fresh proposals and evaluate them (needs Docker, Java 21+ and Chrome)
+  performance   measure how long each stage takes, one lookup at a time
+  report        build the dashboard and the exports from the results in the output folder
+  serve         serve the built dashboard on http://localhost:5190
+  clean         delete the generated folders (output, site, coverage)
+
+Options
+  --scenario <id>        one case, for example HLM-11
+  --dataset <name>       original | extended | holdout | healenium-extended (default: all)
+  --category <name>      for example business-functionality
+  --strategy <A-F>       print and run only what this strategy needs
+  --browser <name>       chromium | firefox | webkit
+  --mode <name>          recorded | live (benchmark only)
+  --repeat <n>           run every case n times
+  --workers <n>          parallel workers (Firefox always uses one)
+  --output <folder>      where results go (default: output)
+  --headed               show the browser
+  --headless <bool>      true | false
+  --no-screenshots       skip the annotated screenshots (Chromium only)
+  --fresh-baseline       record new baselines for this run (always on for Firefox and WebKit)
+  --check                record: compare with the committed baselines instead of replacing them
+  --accept               benchmark: store the verdicts as reviewed; live: store the proposals as recorded;
+                         report: also write docs/BENCHMARK_RESULTS.md
+  --port <n>             serve: port of the dashboard (default 5190)
+  --keep-backend         live: leave the Healenium containers running
+`;
+
+export interface CliOptions extends Settings {
+  command: Command;
+  scenario: string | null;
+  datasets: DatasetName[];
+  /** True when every recorded dataset runs unfiltered, so the results may be published and gated. */
+  complete: boolean;
+  category: string | null;
+  strategy: StrategyId | null;
+  mode: 'recorded' | 'live';
+  repeats: number;
+  screenshots: boolean;
+  freshBaseline: boolean;
+  check: boolean;
+  accept: boolean;
+  keepBackend: boolean;
+  port: number;
+}
+
+export class UsageError extends Error {}
+
+function oneOf<T extends string>(name: string, value: string, allowed: readonly T[]): T {
+  if ((allowed as readonly string[]).includes(value)) return value as T;
+  throw new UsageError(`--${name} must be one of ${allowed.join(', ')}, not "${value}"`);
+}
+
+function positive(name: string, value: string): number {
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 1)
+    throw new UsageError(`--${name} must be a whole number above 0, not "${value}"`);
+  return n;
+}
+
+export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): CliOptions {
+  const defaults = settingsFromEnv(env);
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args: argv,
+      allowPositionals: true,
+      strict: true,
+      options: {
+        scenario: { type: 'string' },
+        dataset: { type: 'string' },
+        category: { type: 'string' },
+        strategy: { type: 'string' },
+        browser: { type: 'string', default: defaults.browser },
+        mode: { type: 'string', default: 'recorded' },
+        repeat: { type: 'string' },
+        workers: { type: 'string', default: String(defaults.workers) },
+        output: { type: 'string', default: defaults.output },
+        port: { type: 'string', default: '5190' },
+        headed: { type: 'boolean', default: false },
+        headless: { type: 'string', default: String(defaults.headless) },
+        'no-screenshots': { type: 'boolean', default: false },
+        'fresh-baseline': { type: 'boolean', default: false },
+        check: { type: 'boolean', default: false },
+        accept: { type: 'boolean', default: false },
+        'keep-backend': { type: 'boolean', default: false },
+      },
+    });
+  } catch (error) {
+    throw new UsageError((error as Error).message, { cause: error });
+  }
+  const { values, positionals } = parsed;
+  if (positionals.length !== 1) throw new UsageError('Give exactly one command');
+  const command = oneOf('command', positionals[0] ?? '', COMMANDS);
+  const browser: BrowserName = oneOf('browser', values.browser, BROWSERS);
+  const dataset = values.dataset === undefined ? null : oneOf('dataset', values.dataset, DATASETS);
+  const strategy = values.strategy === undefined ? null : oneOf('strategy', values.strategy, STRATEGIES);
+  const complete = !dataset && !values.scenario && !values.category && !strategy;
+  if (values.accept && command === 'benchmark' && !complete) {
+    throw new UsageError('--accept needs a complete run: leave out scenario, dataset, category and strategy');
+  }
+  return {
+    ...defaults,
+    command,
+    browser,
+    scenario: values.scenario ?? null,
+    datasets: dataset ? [dataset] : RECORDED_DATASETS,
+    complete,
+    category: values.category ?? null,
+    strategy,
+    mode: oneOf('mode', values.mode, ['recorded', 'live'] as const),
+    repeats:
+      values.repeat === undefined ? (command === 'performance' ? 10 : 1) : positive('repeat', values.repeat),
+    workers: maxWorkers(browser, positive('workers', values.workers)),
+    output: values.output,
+    headless: !values.headed && oneOf('headless', values.headless, ['true', 'false'] as const) === 'true',
+    // The evidence pictures come from Chromium; another browser would overwrite them
+    screenshots: !values['no-screenshots'] && browser === 'chromium',
+    freshBaseline: values['fresh-baseline'] || browser !== 'chromium',
+    check: values.check,
+    accept: values.accept,
+    keepBackend: values['keep-backend'],
+    port: positive('port', values.port),
+  };
+}
