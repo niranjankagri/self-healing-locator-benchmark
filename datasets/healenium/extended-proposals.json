@@ -1,0 +1,1671 @@
+{
+  "$schema": "../schemas/healenium-proposals.schema.json",
+  "version": "1.0.0",
+  "provenance": {
+    "recordedAt": "2026-12-29T05:22:19.122Z",
+    "healeniumWeb": "3.7.0",
+    "hlmBackend": "4.0.0",
+    "selectorImitator": "1.6",
+    "browser": "chrome 159.0.8154.113",
+    "scoreCap": 0.5,
+    "recoveryTries": 1
+  },
+  "proposals": [
+    {
+      "lookupId": "invoice-save",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button#ember733",
+      "score": 0.9464285714285714,
+      "runnerUp": 0.7892857142857143,
+      "candidates": [
+        {
+          "score": 0.9464285714285714,
+          "element": "form [2] > button#ember733 [5] \"Save invoice\""
+        },
+        {
+          "score": 0.7892857142857143,
+          "element": "form [2] > button#ember734 [6] \"Cancel\""
+        },
+        {
+          "score": 0.5071428571428571,
+          "element": "form [2] > input#ember732 [4]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(5)",
+      "error": null
+    },
+    {
+      "lookupId": "invoice-customer",
+      "status": "healed",
+      "healedTo": "By.cssSelector: input#ember731",
+      "score": 0.9464285714285714,
+      "runnerUp": 0.8607142857142858,
+      "candidates": [
+        {
+          "score": 0.9464285714285714,
+          "element": "form [2] > input#ember731 [2]"
+        },
+        {
+          "score": 0.8607142857142858,
+          "element": "form [2] > input#ember732 [4]"
+        },
+        {
+          "score": 0.5071428571428571,
+          "element": "main [1] > form#ember730 [2] \"Customer Reference Save invoic...\""
+        },
+        {
+          "score": 0.5071428571428571,
+          "element": "main [1] > form#ember730 [2] \"Customer Reference Save invoic...\""
+        },
+        {
+          "score": 0.5071428571428571,
+          "element": "main [1] > form#ember730 [2] \"Customer Reference Save invoic...\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > input:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "order-print",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.tb-btn.tb-btn--print",
+      "score": 0.926530612244898,
+      "runnerUp": 0.8122448979591836,
+      "candidates": [
+        {
+          "score": 0.926530612244898,
+          "element": "div [2] > button.tb-btn.tb-btn--print [1] \"Print picking list\""
+        },
+        {
+          "score": 0.8122448979591836,
+          "element": "div [2] > button.tb-btn.tb-btn--export [2] \"Export order\""
+        },
+        {
+          "score": 0.8122448979591836,
+          "element": "div [2] > button.tb-btn.tb-btn--hold [3] \"Put on hold\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(2) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "order-status",
+      "status": "healed",
+      "healedTo": "By.cssSelector: span.badge.badge-ok",
+      "score": 0.8952380952380952,
+      "runnerUp": 0.8142857142857143,
+      "candidates": [
+        {
+          "score": 0.8952380952380952,
+          "element": "p [3] > span.badge.badge-ok [1] \"Ready to pick\""
+        },
+        {
+          "score": 0.8142857142857143,
+          "element": "p [3] > span.badge.badge-muted [2] \"2 days old\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > p:nth-child(3) > span:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "tool-reserve",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.Button_primary__q8Zn2",
+      "score": 0.9727891156462585,
+      "runnerUp": 0.8489795918367348,
+      "candidates": [
+        {
+          "score": 0.9727891156462585,
+          "element": "main [1] > button.Button_primary__q8Zn2 [4] \"Reserve tool\""
+        },
+        {
+          "score": 0.8489795918367348,
+          "element": "main [1] > button.Button_ghost__m44Tr [3] \"Join waiting list\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(4)",
+      "error": null
+    },
+    {
+      "lookupId": "hire-return",
+      "status": "healed",
+      "healedTo": "By.cssSelector: td > button.rtn[data-id='72']",
+      "score": 0.9238095238095237,
+      "runnerUp": 0.8809523809523809,
+      "candidates": [
+        {
+          "score": 0.9238095238095237,
+          "element": "td [4] > button.rtn [2] \"Return\""
+        },
+        {
+          "score": 0.8809523809523809,
+          "element": "td [4] > button.rtn [2] \"Return\""
+        },
+        {
+          "score": 0.8809523809523809,
+          "element": "td [4] > button.rtn [2] \"Return\""
+        },
+        {
+          "score": 0.838095238095238,
+          "element": "td [4] > button.ext [1] \"Extend\""
+        },
+        {
+          "score": 0.7952380952380952,
+          "element": "td [4] > button.ext [1] \"Extend\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(2) > table:nth-child(1) > tbody:nth-child(2) > tr:nth-child(2) > td:nth-child(4) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "quote-approve",
+      "status": "healed",
+      "healedTo": "By.cssSelector: main > button:nth-child(2)",
+      "score": 0.9142857142857143,
+      "runnerUp": 0.8285714285714286,
+      "candidates": [
+        {
+          "score": 0.9142857142857143,
+          "element": "main [1] > button [2] \"Approve quote\""
+        },
+        {
+          "score": 0.8285714285714286,
+          "element": "main [1] > button [3] \"Approve quote and invoice\""
+        },
+        {
+          "score": 0.8285714285714286,
+          "element": "main [1] > button [4] \"Reject quote\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "address-postcode",
+      "status": "healed",
+      "healedTo": "By.cssSelector: input#pc2",
+      "score": 0.9095238095238095,
+      "runnerUp": 0.7767857142857143,
+      "candidates": [
+        {
+          "score": 0.9095238095238095,
+          "element": "form [2] > input#pc2 [2]"
+        },
+        {
+          "score": 0.7767857142857143,
+          "element": "form [2] > input#ct2 [4]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > input:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "address-find",
+      "status": "healed",
+      "healedTo": "By.cssSelector: form#addr > button:nth-child(5)",
+      "score": 0.9571428571428572,
+      "runnerUp": 0.8928571428571429,
+      "candidates": [
+        {
+          "score": 0.9571428571428572,
+          "element": "form [2] > button [5] \"Find address\""
+        },
+        {
+          "score": 0.8928571428571429,
+          "element": "form [2] > button [6] \"Save address\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(5)",
+      "error": null
+    },
+    {
+      "lookupId": "import-error",
+      "status": "healed",
+      "healedTo": "By.cssSelector: div.notice-error.notice",
+      "score": 0.8952380952380952,
+      "runnerUp": 0.8228571428571428,
+      "candidates": [
+        {
+          "score": 0.8952380952380952,
+          "element": "div [1] > div.notice.notice-error [2] \"3 lines could not be imported\""
+        },
+        {
+          "score": 0.8228571428571428,
+          "element": "main [1] > div.panel [1] \"Stock import 3 lines could not...\""
+        },
+        {
+          "score": 0.8228571428571428,
+          "element": "div [1] > div.panel-body [1] \"Stock import 3 lines could not...\""
+        },
+        {
+          "score": 0.8228571428571428,
+          "element": "main [1] > div.panel [1] \"Stock import 3 lines could not...\""
+        },
+        {
+          "score": 0.8228571428571428,
+          "element": "div [1] > div.panel-body [1] \"Stock import 3 lines could not...\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "import-retry",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button#import-retry",
+      "score": 0.8571428571428571,
+      "runnerUp": 0.7714285714285715,
+      "candidates": [
+        {
+          "score": 0.8571428571428571,
+          "element": "div [3] > button#import-retry [1] \"Retry import\""
+        },
+        {
+          "score": 0.7714285714285715,
+          "element": "div [3] > button#import-discard [2] \"Discard import\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "shipping-street",
+      "status": "healed",
+      "healedTo": "By.cssSelector: input#s-street",
+      "score": 0.8571428571428571,
+      "runnerUp": 0.8259740259740259,
+      "candidates": [
+        {
+          "score": 0.8571428571428571,
+          "element": "form [2] > input#s-street [7]"
+        },
+        {
+          "score": 0.8259740259740259,
+          "element": "form [2] > input#b-street [3]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > input:nth-child(7)",
+      "error": null
+    },
+    {
+      "lookupId": "shipping-saved",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.saved-shipping",
+      "score": 0.910204081632653,
+      "runnerUp": 0.8857142857142857,
+      "candidates": [
+        {
+          "score": 0.910204081632653,
+          "element": "form [2] > button.saved-shipping [8] \"Use saved address\""
+        },
+        {
+          "score": 0.8857142857142857,
+          "element": "form [2] > button.saved-billing [4] \"Use saved address\""
+        },
+        {
+          "score": 0.5285714285714286,
+          "element": "form [2] > button#continue [9] \"Continue\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(8)",
+      "error": null
+    },
+    {
+      "lookupId": "stock-reorder",
+      "status": "healed",
+      "healedTo": "By.cssSelector: li > button.btn-reorder[data-sku='AG4']",
+      "score": 0.9584415584415584,
+      "runnerUp": 0.8727272727272727,
+      "candidates": [
+        {
+          "score": 0.9584415584415584,
+          "element": "li [2] > button.btn-reorder [4] \"Reorder\""
+        },
+        {
+          "score": 0.8727272727272727,
+          "element": "li [1] > button.btn-reorder [4] \"Reorder\""
+        },
+        {
+          "score": 0.8727272727272727,
+          "element": "li [3] > button.btn-reorder [4] \"Reorder\""
+        },
+        {
+          "score": 0.8207792207792207,
+          "element": "li [2] > button.btn-details [3] \"Details\""
+        },
+        {
+          "score": 0.735064935064935,
+          "element": "li [1] > button.btn-details [3] \"Details\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > button:nth-child(4)",
+      "error": null
+    },
+    {
+      "lookupId": "customer-edit",
+      "status": "healed",
+      "healedTo": "By.cssSelector: td > button.row-edit[data-id='2']",
+      "score": 0.9428571428571428,
+      "runnerUp": 0.8571428571428571,
+      "candidates": [
+        {
+          "score": 0.9428571428571428,
+          "element": "td [3] > button.row-edit [1] \"Edit\""
+        },
+        {
+          "score": 0.8571428571428571,
+          "element": "td [3] > button.row-edit [1] \"Edit\""
+        },
+        {
+          "score": 0.8571428571428571,
+          "element": "td [3] > button.row-edit [1] \"Edit\""
+        },
+        {
+          "score": 0.8163265306122449,
+          "element": "td [3] > button.row-del [2] \"Delete\""
+        },
+        {
+          "score": 0.7306122448979592,
+          "element": "td [3] > button.row-del [2] \"Delete\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > table:nth-child(2) > tbody:nth-child(1) > tr:nth-child(3) > td:nth-child(3) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "open-deliveries",
+      "status": "healed",
+      "healedTo": "By.cssSelector: section.tile > a.tile-link[href='/deliveries']",
+      "score": 0.9085714285714286,
+      "runnerUp": 0.8540259740259741,
+      "candidates": [
+        {
+          "score": 0.9085714285714286,
+          "element": "section [4] > a.tile-link [3] \"Open\""
+        },
+        {
+          "score": 0.8540259740259741,
+          "element": "section [2] > a.tile-link [3] \"Open\""
+        },
+        {
+          "score": 0.8514285714285714,
+          "element": "section [3] > a.tile-link [3] \"Open\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > section:nth-child(4) > a:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "collections-count",
+      "status": "healed",
+      "healedTo": "By.cssSelector: html > body > main > section:nth-child(3) > p",
+      "score": 1,
+      "runnerUp": 0.9904761904761905,
+      "candidates": [
+        {
+          "score": 1,
+          "element": "section [3] > p [2] \"3 planned\""
+        },
+        {
+          "score": 0.9904761904761905,
+          "element": "section [4] > p [2] \"8 planned\""
+        },
+        {
+          "score": 0.9142857142857143,
+          "element": "section [2] > p [2] \"2 waiting\""
+        },
+        {
+          "score": 0.5714285714285714,
+          "element": "section [2] > h2 [1] \"Repairs\""
+        },
+        {
+          "score": 0.5714285714285714,
+          "element": "section [3] > h2 [1] \"Collections\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > section:nth-child(3) > p:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "new-hire",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.nh.primary",
+      "score": 0.525,
+      "runnerUp": null,
+      "candidates": [
+        {
+          "score": 0.525,
+          "element": "main [1] > button.nh.primary [2] \"New hire\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "sms-toggle",
+      "status": "not-healed",
+      "healedTo": null,
+      "score": null,
+      "runnerUp": null,
+      "candidates": [],
+      "elementPath": null,
+      "error": null
+    },
+    {
+      "lookupId": "add-ladder",
+      "status": "healed",
+      "healedTo": "By.cssSelector: article.card > button.card-add[data-id='ladder']",
+      "score": 0.9285714285714286,
+      "runnerUp": 0.8571428571428571,
+      "candidates": [
+        {
+          "score": 0.9285714285714286,
+          "element": "article [4] > button.card-add [3] \"Add\""
+        },
+        {
+          "score": 0.8571428571428571,
+          "element": "article [3] > button.card-add [3] \"Add\""
+        },
+        {
+          "score": 0.8535714285714285,
+          "element": "article [2] > button.card-add [3] \"Add\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "light-price",
+      "status": "healed",
+      "healedTo": "By.cssSelector: html > body > main > article:nth-child(3) > p",
+      "score": 1,
+      "runnerUp": 0.9657142857142857,
+      "candidates": [
+        {
+          "score": 1,
+          "element": "article [3] > p [2] \"6.00\""
+        },
+        {
+          "score": 0.9657142857142857,
+          "element": "article [2] > p [2] \"80.00\""
+        },
+        {
+          "score": 0.9657142857142857,
+          "element": "article [4] > p [2] \"12.00\""
+        },
+        {
+          "score": 0.5571428571428572,
+          "element": "body [2] > main [1] \"Catalog Scaffold tower 80.00 A...\""
+        },
+        {
+          "score": 0.5571428571428572,
+          "element": "main [1] > h1 [1] \"Catalog\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > p:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "profile-save",
+      "status": "healed",
+      "healedTo": "By.cssSelector: form#rules-form > button.btn",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8857142857142857,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "form [2] > button.btn [3] \"Save\""
+        },
+        {
+          "score": 0.8857142857142857,
+          "element": "form [3] > button.btn [3] \"Save\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "archive-order",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.a2.act",
+      "score": 0.7428571428571429,
+      "runnerUp": 0.719047619047619,
+      "candidates": [
+        {
+          "score": 0.7428571428571429,
+          "element": "main [1] > button.a2.act [3] \"Archive order\""
+        },
+        {
+          "score": 0.719047619047619,
+          "element": "main [1] > button.a1.act [2] \"Archive all orders\""
+        },
+        {
+          "score": 0.6571428571428571,
+          "element": "main [1] > button.a3.act [4] \"Restore order\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "nav-support",
+      "status": "healed",
+      "healedTo": "By.cssSelector: li > a.nav-link[href='/support']",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8326530612244898,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "li [2] > a.nav-link [1] \"Support\""
+        },
+        {
+          "score": 0.8326530612244898,
+          "element": "nav [3] > a.foot-link [2] \"Support\""
+        },
+        {
+          "score": 0.725,
+          "element": "nav [3] > a.foot-link [1] \"Legal\""
+        },
+        {
+          "score": 0.725,
+          "element": "li [1] > a.nav-link [1] \"Hires\""
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "ul [1] > li [2] \"Support\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(2) > a:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "edit-price-icon",
+      "status": "healed",
+      "healedTo": "By.cssSelector: html > body > main > ul > li:nth-child(1) > button",
+      "score": 0.9,
+      "runnerUp": 0.9,
+      "candidates": [
+        {
+          "score": 0.9,
+          "element": "li [1] > button.icon-btn [1]"
+        },
+        {
+          "score": 0.9,
+          "element": "li [2] > button.icon-btn [1]"
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "button [1] > svg [1]"
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "svg [1] > use [1]"
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "button [1] > svg [1]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > ul:nth-child(3) > li:nth-child(1) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "remove-ladder",
+      "status": "healed",
+      "healedTo": "By.cssSelector: li > button.line-remove[data-id='ladder']",
+      "score": 0.9064935064935065,
+      "runnerUp": 0.835064935064935,
+      "candidates": [
+        {
+          "score": 0.9064935064935065,
+          "element": "li [1] > button.line-remove [1] \"Remove\""
+        },
+        {
+          "score": 0.835064935064935,
+          "element": "li [2] > button.line-remove [1] \"Remove\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "remove-light",
+      "status": "healed",
+      "healedTo": "By.cssSelector: li > button.line-remove[data-id='light']",
+      "score": 0.9064935064935065,
+      "runnerUp": 0.835064935064935,
+      "candidates": [
+        {
+          "score": 0.9064935064935065,
+          "element": "li [2] > button.line-remove [1] \"Remove\""
+        },
+        {
+          "score": 0.835064935064935,
+          "element": "li [1] > button.line-remove [1] \"Remove\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "search-orders",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.k2",
+      "score": 0.8395604395604396,
+      "runnerUp": 0.8321428571428572,
+      "candidates": [
+        {
+          "score": 0.8395604395604396,
+          "element": "div [2] > button.k2 [2]"
+        },
+        {
+          "score": 0.8321428571428572,
+          "element": "div [2] > button.k1 [1]"
+        },
+        {
+          "score": 0.8285714285714286,
+          "element": "div [2] > button.k3 [3]"
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "button [1] > i.icon-magnifier [1]"
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "button [2] > i.icon-magnifier [1]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(2) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "tab-utilisation",
+      "status": "not-healed",
+      "healedTo": null,
+      "score": null,
+      "runnerUp": null,
+      "candidates": [],
+      "elementPath": null,
+      "error": null
+    },
+    {
+      "lookupId": "refresh-list",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.r.ib",
+      "score": 0.6571428571428571,
+      "runnerUp": 0.6571428571428571,
+      "candidates": [
+        {
+          "score": 0.6571428571428571,
+          "element": "form [2] > button.ib.r [1]"
+        },
+        {
+          "score": 0.6571428571428571,
+          "element": "form [2] > button.f.ib [2]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "phone-field",
+      "status": "healed",
+      "healedTo": "By.cssSelector: input#phone-input",
+      "score": 0.8571428571428571,
+      "runnerUp": 0.7714285714285715,
+      "candidates": [
+        {
+          "score": 0.8571428571428571,
+          "element": "form [2] > input#phone-input [2]"
+        },
+        {
+          "score": 0.7714285714285715,
+          "element": "form [2] > input#fax-input [4]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > input:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "search-field",
+      "status": "healed",
+      "healedTo": "By.cssSelector: input.search-input",
+      "score": 0.8514285714285714,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8514285714285714,
+          "element": "main [1] > input.search-input [2]"
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > input.news-input [5]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > input:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "delete-inv7",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.x7",
+      "score": 0.8571428571428571,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8571428571428571,
+          "element": "div [2] > button.x7 [2] \"Delete invoice INV-7\""
+        },
+        {
+          "score": 0.8,
+          "element": "div [3] > button.x8 [2] \"Delete invoice INV-8\""
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "button [2] > span.vh [1] \"invoice INV-7\""
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "button [2] > span.vh [1] \"invoice INV-8\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(2) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "quantity-up",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.st.inc",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "div [2] > button.inc.st [3] \"+\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.link-remove [3] \"Remove\""
+        },
+        {
+          "score": 0.8,
+          "element": "div [2] > button.dec.st [1] \"-\""
+        },
+        {
+          "score": 0.5306122448979592,
+          "element": "main [1] > div.stepper [2] \"- 2 +\""
+        },
+        {
+          "score": 0.5306122448979592,
+          "element": "main [1] > div.stepper [2] \"- 2 +\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(2) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "claim-approve",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.b-ok.btn",
+      "score": 0.9142857142857143,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.9142857142857143,
+          "element": "main [1] > button.b-ok.btn [4] \"Approve\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.b-no.btn [3] \"Reject\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(4)",
+      "error": null
+    },
+    {
+      "lookupId": "draft-save",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.a-save",
+      "score": 0.9238095238095237,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.9238095238095237,
+          "element": "form [2] > button.a-save [4] \"Save\""
+        },
+        {
+          "score": 0.8,
+          "element": "form [2] > button.a-cancel [3] \"Cancel\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(4)",
+      "error": null
+    },
+    {
+      "lookupId": "pay-deposit",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.p-dep.pay",
+      "score": 0.7428571428571429,
+      "runnerUp": 0.6571428571428571,
+      "candidates": [
+        {
+          "score": 0.7428571428571429,
+          "element": "main [1] > button.p-dep.pay [3] \"Pay deposit\""
+        },
+        {
+          "score": 0.6571428571428571,
+          "element": "main [1] > button.p-full.pay [2] \"Pay full amount\""
+        },
+        {
+          "score": 0.6571428571428571,
+          "element": "main [1] > button.p-later.pay [4] \"Pay on collection\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "view-invoice",
+      "status": "healed",
+      "healedTo": "By.cssSelector: a.b.lnk",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8795918367346938,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "p [3] > a.b.lnk [1] \"View invoice\""
+        },
+        {
+          "score": 0.8795918367346938,
+          "element": "p [2] > a.a.lnk [1] \"View invoice\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > p:nth-child(3) > a:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "hire-quantity",
+      "status": "healed",
+      "healedTo": "By.cssSelector: input#quantity",
+      "score": 0.8571428571428571,
+      "runnerUp": 0.8196428571428571,
+      "candidates": [
+        {
+          "score": 0.8571428571428571,
+          "element": "form [2] > input#quantity [4]"
+        },
+        {
+          "score": 0.8196428571428571,
+          "element": "form [2] > input#days [2]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > input:nth-child(4)",
+      "error": null
+    },
+    {
+      "lookupId": "claim-offer",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.claim",
+      "score": 0.9085714285714286,
+      "runnerUp": 0.8866310160427809,
+      "candidates": [
+        {
+          "score": 0.9085714285714286,
+          "element": "p [1] > button.claim [1] \"Claim offer\""
+        },
+        {
+          "score": 0.8866310160427809,
+          "element": "p [2] > button.claim-trade [1] \"Claim trade offer\""
+        },
+        {
+          "score": 0.6714285714285714,
+          "element": "main [1] > button.skeleton [2] \"Loading\""
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "div [3] > p [1] \"Weekend deal Claim offer\""
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "div [3] > p [2] \"Trade deal Claim trade offer\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > p:nth-child(1) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "confirm-delete",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.m-del",
+      "score": 0.9085714285714286,
+      "runnerUp": 0.8190476190476191,
+      "candidates": [
+        {
+          "score": 0.9085714285714286,
+          "element": "div [3] > button.m-del [3] \"Delete\""
+        },
+        {
+          "score": 0.8190476190476191,
+          "element": "div [3] > button.m-keep [2] \"Keep\""
+        },
+        {
+          "score": 0.8142857142857143,
+          "element": "main [1] > button.open-del [2] \"Delete tool\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "checkout-button",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.d-checkout",
+      "score": 0.9085714285714286,
+      "runnerUp": 0.9085714285714286,
+      "candidates": [
+        {
+          "score": 0.9085714285714286,
+          "element": "main [1] > button.d-checkout [3] \"Checkout\""
+        },
+        {
+          "score": 0.9085714285714286,
+          "element": "div [2] > button.m-checkout [1] \"Checkout\""
+        },
+        {
+          "score": 0.7371428571428571,
+          "element": "main [1] > button.promo [4] \"Apply voucher\""
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "main [1] > div.mobile-bar [2] \"Checkout\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "next-page",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.next.pg",
+      "score": 0.9142857142857143,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.9142857142857143,
+          "element": "nav [2] > button.next.pg [3] \"Next\""
+        },
+        {
+          "score": 0.8,
+          "element": "nav [2] > button.first.pg [1] \"First\""
+        },
+        {
+          "score": 0.8,
+          "element": "nav [2] > button.pg.prev [2] \"Previous\""
+        },
+        {
+          "score": 0.8,
+          "element": "nav [2] > button.last.pg [4] \"Last\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > nav:nth-child(2) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "filter-overdue",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.chip.c2",
+      "score": 0.8779220779220779,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8779220779220779,
+          "element": "main [1] > button.c2.chip [3] \"Overdue (5)\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.c1.chip [2] \"Due today (3)\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.c3.chip [4] \"Sort by customer\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.c4.chip [5] \"Sort by date\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "sort-date",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.c4.chip",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "main [1] > button.c4.chip [5] \"Sort by date\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.c1.chip [2] \"Due today (3)\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.c2.chip [3] \"Overdue (5)\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.c3.chip [4] \"Sort by customer\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(5)",
+      "error": null
+    },
+    {
+      "lookupId": "localized-save",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button#speichern",
+      "score": 0.7714285714285715,
+      "runnerUp": 0.7,
+      "candidates": [
+        {
+          "score": 0.7714285714285715,
+          "element": "form [2] > button#speichern [3] \"Speichern\""
+        },
+        {
+          "score": 0.7,
+          "element": "form [2] > button#abbrechen [4] \"Abbrechen\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "credit-limit",
+      "status": "healed",
+      "healedTo": "By.cssSelector: strong#kreditlimit",
+      "score": 0.7714285714285715,
+      "runnerUp": 0.7714285714285715,
+      "candidates": [
+        {
+          "score": 0.7714285714285715,
+          "element": "p [3] > strong#kreditlimit [1] \"1.250,00 €\""
+        },
+        {
+          "score": 0.7714285714285715,
+          "element": "p [4] > strong#offen [1] \"310,00 €\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > p:nth-child(3) > strong:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "submit-order",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.cta-secondary",
+      "score": 0.8263736263736263,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8263736263736263,
+          "element": "main [1] > button.cta-secondary [3] \"Discard order\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.cta [2] \"Place order\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "print-label",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.sh1",
+      "score": 0.8,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8,
+          "element": "main [1] > button.sh1 [2] \"Print invoice\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.sh2 [3] \"Email label\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "send-fax",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.q-mail",
+      "score": 0.8867167919799499,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8867167919799499,
+          "element": "main [1] > button.q-mail [2] \"Send quote by email\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.q-pdf [3] \"Download quote\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "extend-hire",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.x-extend",
+      "score": 0.7428571428571429,
+      "runnerUp": 0.7194805194805195,
+      "candidates": [
+        {
+          "score": 0.7428571428571429,
+          "element": "footer [3] > button.x-extend [2] \"Extend hire\""
+        },
+        {
+          "score": 0.7194805194805195,
+          "element": "footer [3] > button.x-end [1] \"End hire\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > footer:nth-child(3) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "hire-deposit",
+      "status": "healed",
+      "healedTo": "By.cssSelector: dd.v2",
+      "score": 0.6,
+      "runnerUp": 0.5428571428571428,
+      "candidates": [
+        {
+          "score": 0.6,
+          "element": "dl [2] > dd.v2 [4] \"50.00\""
+        },
+        {
+          "score": 0.5428571428571428,
+          "element": "main [1] > section.hero [1] \"Hire Floor sander\""
+        },
+        {
+          "score": 0.5428571428571428,
+          "element": "main [1] > section.hero [1] \"Hire Floor sander\""
+        },
+        {
+          "score": 0.5371428571428571,
+          "element": "footer [3] > button.x-end [1] \"End hire\""
+        },
+        {
+          "score": 0.5306122448979592,
+          "element": "section [1] > p.eyebrow [1] \"Hire\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > dl:nth-child(2) > dd:nth-child(4)",
+      "error": null
+    },
+    {
+      "lookupId": "menu-hires",
+      "status": "healed",
+      "healedTo": "By.cssSelector: nav > a.mi:nth-child(2)",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.7523809523809524,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "nav [2] > a.mi [2] \"Hires\""
+        },
+        {
+          "score": 0.7523809523809524,
+          "element": "nav [2] > a.mi [1] \"Invoices\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > details:nth-child(1) > nav:nth-child(2) > a:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "submit-request",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.r-submit",
+      "score": 0.9285714285714286,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.9285714285714286,
+          "element": "form [2] > button.r-submit [3] \"Submit\""
+        },
+        {
+          "score": 0.8,
+          "element": "form [2] > button.r-draft [4] \"Store as draft\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "confirm-cash",
+      "status": "healed",
+      "healedTo": "By.cssSelector: html > body > main > div:nth-child(2) > button",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8857142857142857,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "div [2] > button.z [2] \"Confirm\""
+        },
+        {
+          "score": 0.8857142857142857,
+          "element": "div [3] > button.z [2] \"Confirm\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(2) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "sign-out",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.u1",
+      "score": 0.8,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8,
+          "element": "nav [1] > button.u1 [1] \"Switch user\""
+        },
+        {
+          "score": 0.8,
+          "element": "nav [1] > button.u2 [2] \"Exit\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > nav:nth-child(1) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "book-saw",
+      "status": "healed",
+      "healedTo": "By.cssSelector: article > button.b[data-id='saw']",
+      "score": 0.8571428571428571,
+      "runnerUp": 0.7714285714285715,
+      "candidates": [
+        {
+          "score": 0.8571428571428571,
+          "element": "article [2] > button.b [2] \"Book now\""
+        },
+        {
+          "score": 0.7714285714285715,
+          "element": "article [1] > button.b [2] \"Book now\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > section:nth-child(2) > article:nth-child(2) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "activate-spring",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button",
+      "score": 0.8857142857142857,
+      "runnerUp": null,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "li [1] > button.tg [1] \"Activate\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > ul:nth-child(2) > li:nth-child(1) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "book-tuesday",
+      "status": "healed",
+      "healedTo": "By.cssSelector: td > button.slot[data-d='tue']",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "td [2] > button.slot [1] \"Book\""
+        },
+        {
+          "score": 0.8,
+          "element": "td [2] > button.slot [1] \"Book\""
+        },
+        {
+          "score": 0.8,
+          "element": "td [2] > button.slot [1] \"Book\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > table:nth-child(2) > tbody:nth-child(1) > tr:nth-child(3) > td:nth-child(2) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "driver-last-name",
+      "status": "healed",
+      "healedTo": "By.cssSelector: input#last-name",
+      "score": 0.8571428571428571,
+      "runnerUp": 0.8057142857142857,
+      "candidates": [
+        {
+          "score": 0.8571428571428571,
+          "element": "form [2] > input#last-name [2]"
+        },
+        {
+          "score": 0.8057142857142857,
+          "element": "form [2] > input#first-name [4]"
+        },
+        {
+          "score": 0.7836734693877551,
+          "element": "form [2] > input#licence-no [6]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > input:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "driver-save",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button#save-driver",
+      "score": 0.8571428571428571,
+      "runnerUp": null,
+      "candidates": [
+        {
+          "score": 0.8571428571428571,
+          "element": "form [2] > button#save-driver [7] \"Save driver\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(7)",
+      "error": null
+    },
+    {
+      "lookupId": "refund-deposit",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.p.btn",
+      "score": 0.8761904761904761,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8761904761904761,
+          "element": "main [1] > button.btn.p [3] \"Refund the deposit\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.btn.w [2] \"Refund everything\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.btn.x [4] \"Close\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "promote-amara",
+      "status": "healed",
+      "healedTo": "By.cssSelector: html > body > main > div > div:nth-child(1) > button:nth-child(2)",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8857142857142857,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "div [1] > button.pm [2] \"Make manager\""
+        },
+        {
+          "score": 0.8857142857142857,
+          "element": "div [2] > button.pm [2] \"Make manager\""
+        },
+        {
+          "score": 0.8,
+          "element": "div [1] > button.pr [3] \"Remove\""
+        },
+        {
+          "score": 0.8,
+          "element": "div [2] > button.pr [3] \"Remove\""
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "main [1] > div.people [2] \"Jonas Make manager Remove Amar...\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(2) > div:nth-child(1) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "open-notifications",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.b.hb",
+      "score": 0.8142857142857143,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8142857142857143,
+          "element": "main [1] > button.b.hb [3]"
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.g.hb [2]"
+        },
+        {
+          "score": 0.5650793650793651,
+          "element": "button [3] > i.icon-bell [1]"
+        },
+        {
+          "score": 0.5142857142857142,
+          "element": "button [2] > i.icon-gear [1]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "unread-count",
+      "status": "healed",
+      "healedTo": "By.cssSelector: span.unread",
+      "score": 0.9047619047619048,
+      "runnerUp": 0.8190476190476191,
+      "candidates": [
+        {
+          "score": 0.9047619047619048,
+          "element": "main [1] > span.unread [4] \"4\""
+        },
+        {
+          "score": 0.8190476190476191,
+          "element": "main [1] > span.online [5] \"12\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > span:nth-child(4)",
+      "error": null
+    },
+    {
+      "lookupId": "return-undamaged",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.d2",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "dialog [3] > button.d2 [2] \"No damage\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.begin [2] \"Start return\""
+        },
+        {
+          "score": 0.8,
+          "element": "dialog [3] > button.d1 [1] \"Report damage\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > dialog:nth-child(3) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "week-price",
+      "status": "healed",
+      "healedTo": "By.cssSelector: html > body > main > table > tbody > tr:nth-child(3) > td:nth-child(2)",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8514285714285714,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "tr [3] > td.rate [2] \"55.00\""
+        },
+        {
+          "score": 0.8514285714285714,
+          "element": "tr [1] > td.rate [2] \"7.00\""
+        },
+        {
+          "score": 0.8514285714285714,
+          "element": "tr [2] > td.rate [2] \"12.00\""
+        },
+        {
+          "score": 0.8,
+          "element": "tr [1] > td [1] \"Half day\""
+        },
+        {
+          "score": 0.8,
+          "element": "tr [2] > td [1] \"Day\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > table:nth-child(2) > tbody:nth-child(1) > tr:nth-child(3) > td:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "new-order-fr",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.b-new",
+      "score": 0.8457142857142858,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.8457142857142858,
+          "element": "main [1] > button.b-new [3] \"Nouvelle commande\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.b-exp [2] \"Exporter\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(3)",
+      "error": null
+    },
+    {
+      "lookupId": "add-photo",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.note",
+      "score": 0.9028571428571428,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.9028571428571428,
+          "element": "main [1] > button.note [2] \"Add note\""
+        },
+        {
+          "score": 0.8,
+          "element": "main [1] > button.send-report [3] \"Send report\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "pin-order",
+      "status": "healed",
+      "healedTo": "By.cssSelector: button.pn",
+      "score": 0.9619047619047619,
+      "runnerUp": 0.8,
+      "candidates": [
+        {
+          "score": 0.9619047619047619,
+          "element": "form [2] > button.pn [1] \"Pin\""
+        },
+        {
+          "score": 0.8,
+          "element": "form [2] > button.kp [2] \"Keep on top\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > form:nth-child(2) > button:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "open-faq",
+      "status": "healed",
+      "healedTo": "By.cssSelector: nav > a.hl:nth-child(2)",
+      "score": 0.8,
+      "runnerUp": 0.7742857142857142,
+      "candidates": [
+        {
+          "score": 0.8,
+          "element": "nav [2] > a.hl [2] \"Frequently asked questions\""
+        },
+        {
+          "score": 0.7742857142857142,
+          "element": "nav [2] > a.hl [1] \"Chat\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > nav:nth-child(2) > a:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "select-inv1",
+      "status": "healed",
+      "healedTo": "By.cssSelector: li > input.cb[type='checkbox'][value='1'][aria-label='Select INV-1']",
+      "score": 0.8857142857142857,
+      "runnerUp": 0.8547619047619048,
+      "candidates": [
+        {
+          "score": 0.8857142857142857,
+          "element": "li [2] > input.cb [1]"
+        },
+        {
+          "score": 0.8547619047619048,
+          "element": "li [1] > input.cb [1]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > ul:nth-child(2) > li:nth-child(2) > input:nth-child(1)",
+      "error": null
+    },
+    {
+      "lookupId": "adjust-ladder",
+      "status": "healed",
+      "healedTo": "By.cssSelector: div.row > button.plus-one[data-t='ladder']",
+      "score": 0.9,
+      "runnerUp": 0.8142857142857143,
+      "candidates": [
+        {
+          "score": 0.9,
+          "element": "div [3] > button.plus-one [2] \"Add one\""
+        },
+        {
+          "score": 0.8142857142857143,
+          "element": "div [2] > button.plus-one [2] \"Add one\""
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > button:nth-child(2)",
+      "error": null
+    },
+    {
+      "lookupId": "internal-note",
+      "status": "healed",
+      "healedTo": "By.cssSelector: textarea.note-int",
+      "score": 0.9142857142857143,
+      "runnerUp": 0.8530612244897958,
+      "candidates": [
+        {
+          "score": 0.9142857142857143,
+          "element": "main [1] > textarea.note-int [4]"
+        },
+        {
+          "score": 0.8530612244897958,
+          "element": "main [1] > textarea.note-pub [3]"
+        }
+      ],
+      "elementPath": "html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > textarea:nth-child(4)",
+      "error": null
+    }
+  ]
+}

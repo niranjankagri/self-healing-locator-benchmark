@@ -1,0 +1,6 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Healenium proposals on the benchmark pages">
+    <test name="Learn on the original release, heal on the modified one">
+        <classes><class name="com.niranjankagri.benchmark.HealeniumProposalsTest"/></classes>
+    </test>
+</suite>
