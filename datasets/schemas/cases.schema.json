@@ -1,0 +1,334 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Benchmark cases: what the engine and the verifiers may see. Expected results are not allowed here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset",
+    "version",
+    "description",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "dataset": {
+      "enum": [
+        "original",
+        "extended",
+        "holdout"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "dataset",
+          "lookupId",
+          "title",
+          "category",
+          "subcategory",
+          "application",
+          "page",
+          "releases",
+          "pageObjectMethod",
+          "interactionSequence",
+          "setup",
+          "action",
+          "followUp",
+          "originalLocator",
+          "proposedLocator",
+          "proposalSource",
+          "healenium"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(HLM-\\d{2}|EXT-\\d{3}|HLD-\\d{3})$"
+          },
+          "dataset": {
+            "enum": [
+              "original",
+              "extended",
+              "holdout"
+            ]
+          },
+          "lookupId": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "locator-change",
+              "dom-restructuring",
+              "element-identity",
+              "accessibility",
+              "business-functionality",
+              "dynamic-behaviour",
+              "application-evolution",
+              "advanced"
+            ]
+          },
+          "subcategory": {
+            "type": "string",
+            "pattern": "^[a-z-]+$"
+          },
+          "application": {
+            "enum": [
+              "toolbox-shop",
+              "depot"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "minLength": 1
+          },
+          "releases": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "original",
+              "modified"
+            ],
+            "properties": {
+              "original": {
+                "const": "v1"
+              },
+              "modified": {
+                "const": "v2"
+              }
+            }
+          },
+          "pageObjectMethod": {
+            "type": "string",
+            "pattern": "^[A-Za-z]+#[A-Za-z0-9]+$"
+          },
+          "interactionSequence": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "setup": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/step"
+            }
+          },
+          "ready": {
+            "$ref": "#/$defs/perRelease"
+          },
+          "action": {
+            "enum": [
+              "click",
+              "fill",
+              "read"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "followUp": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/step"
+            }
+          },
+          "originalLocator": {
+            "$ref": "#/$defs/locator"
+          },
+          "proposedLocator": {
+            "$ref": "#/$defs/locator"
+          },
+          "proposalSource": {
+            "enum": [
+              "healenium-recorded",
+              "synthetic"
+            ]
+          },
+          "healenium": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "score",
+              "runnerUp",
+              "candidates"
+            ],
+            "properties": {
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "runnerUp": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "candidates": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "score",
+                    "element"
+                  ],
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "element": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "upstreamDecision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "upstreamTest": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "fill"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "value"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "proposalSource": {
+                  "const": "synthetic"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "healenium": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "healenium": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "value"
+      ],
+      "properties": {
+        "by": {
+          "enum": [
+            "id",
+            "css",
+            "xpath"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "perRelease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v1",
+        "v2"
+      ],
+      "properties": {
+        "v1": {
+          "$ref": "#/$defs/locator"
+        },
+        "v2": {
+          "$ref": "#/$defs/locator"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "target"
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "click",
+            "fill"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/perRelease"
+        },
+        "value": {
+          "type": "string"
+        },
+        "expectUrl": {
+          "type": "string",
+          "pattern": "^/"
+        }
+      }
+    }
+  }
+}

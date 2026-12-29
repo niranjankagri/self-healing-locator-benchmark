@@ -1,0 +1,4893 @@
+{
+  "$schema": "../schemas/cases.schema.json",
+  "dataset": "extended",
+  "version": "1.0.0",
+  "description": "Controlled release changes in the Depot console, plus counterfactual proposals on the original shop. Every proposal is synthetic: written by hand to represent a possible repair, never produced by Healenium.",
+  "cases": [
+    {
+      "id": "EXT-001",
+      "dataset": "extended",
+      "lookupId": "invoice-save",
+      "title": "Generated id changes on the save button",
+      "category": "locator-change",
+      "subcategory": "dynamic-id",
+      "application": "depot",
+      "page": "invoice-editor",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "InvoiceEditor#save",
+      "interactionSequence": [
+        "Open invoice-editor",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "ember412"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "ember733"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-002",
+      "dataset": "extended",
+      "lookupId": "invoice-save",
+      "title": "Generated id heals to the neighbouring Cancel button",
+      "category": "locator-change",
+      "subcategory": "dynamic-id",
+      "application": "depot",
+      "page": "invoice-editor",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "InvoiceEditor#save",
+      "interactionSequence": [
+        "Open invoice-editor",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "ember412"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "ember734"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-003",
+      "dataset": "extended",
+      "lookupId": "invoice-customer",
+      "title": "Generated id changes on the customer field",
+      "category": "locator-change",
+      "subcategory": "generated-identifier",
+      "application": "depot",
+      "page": "invoice-editor",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "InvoiceEditor#enterCustomer",
+      "interactionSequence": [
+        "Open invoice-editor",
+        "Type \"Nordic Tools\" into the element under test",
+        "Then click #ember412"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "Nordic Tools",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "ember412"
+            },
+            "v2": {
+              "by": "id",
+              "value": "ember733"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "ember410"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "ember731"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-004",
+      "dataset": "extended",
+      "lookupId": "invoice-customer",
+      "title": "Customer value typed into the reference field",
+      "category": "locator-change",
+      "subcategory": "generated-identifier",
+      "application": "depot",
+      "page": "invoice-editor",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "InvoiceEditor#enterCustomer",
+      "interactionSequence": [
+        "Open invoice-editor",
+        "Type \"Nordic Tools\" into the element under test",
+        "Then click #ember412"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "Nordic Tools",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "ember412"
+            },
+            "v2": {
+              "by": "id",
+              "value": "ember733"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "ember410"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "ember732"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-005",
+      "dataset": "extended",
+      "lookupId": "order-print",
+      "title": "Toolbar classes renamed, print button",
+      "category": "locator-change",
+      "subcategory": "css-class",
+      "application": "depot",
+      "page": "order-toolbar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderToolbar#printPickingList",
+      "interactionSequence": [
+        "Open order-toolbar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".toolbar__print"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".tb-btn--print"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-006",
+      "dataset": "extended",
+      "lookupId": "order-print",
+      "title": "Print heals to Export order",
+      "category": "locator-change",
+      "subcategory": "css-class",
+      "application": "depot",
+      "page": "order-toolbar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderToolbar#printPickingList",
+      "interactionSequence": [
+        "Open order-toolbar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".toolbar__print"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".tb-btn--export"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-007",
+      "dataset": "extended",
+      "lookupId": "order-print",
+      "title": "Print heals to Put on hold",
+      "category": "business-functionality",
+      "subcategory": "wrong-action",
+      "application": "depot",
+      "page": "order-toolbar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderToolbar#printPickingList",
+      "interactionSequence": [
+        "Open order-toolbar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".toolbar__print"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".tb-btn--hold"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-008",
+      "dataset": "extended",
+      "lookupId": "order-status",
+      "title": "Status text moves to a shared badge class",
+      "category": "locator-change",
+      "subcategory": "css-class",
+      "application": "depot",
+      "page": "order-toolbar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderToolbar#status",
+      "interactionSequence": [
+        "Open order-toolbar",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".order-status"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".badge-ok"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-009",
+      "dataset": "extended",
+      "lookupId": "order-status",
+      "title": "Status lookup heals to the order age",
+      "category": "element-identity",
+      "subcategory": "similar-labels",
+      "application": "depot",
+      "page": "order-toolbar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderToolbar#status",
+      "interactionSequence": [
+        "Open order-toolbar",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".order-status"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".badge-muted"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-010",
+      "dataset": "extended",
+      "lookupId": "tool-reserve",
+      "title": "Hashed CSS-modules class changes and buttons swap places",
+      "category": "locator-change",
+      "subcategory": "css-modules",
+      "application": "depot",
+      "page": "tool-detail",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolDetail#reserve",
+      "interactionSequence": [
+        "Open tool-detail",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".Button_primary__x1Ab9"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".Button_primary__q8Zn2"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-011",
+      "dataset": "extended",
+      "lookupId": "tool-reserve",
+      "title": "Healed by position to Join waiting list",
+      "category": "locator-change",
+      "subcategory": "css-modules",
+      "application": "depot",
+      "page": "tool-detail",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolDetail#reserve",
+      "interactionSequence": [
+        "Open tool-detail",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".Button_primary__x1Ab9"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "main > button:nth-of-type(1)"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-012",
+      "dataset": "extended",
+      "lookupId": "hire-return",
+      "title": "Absolute XPath breaks, Return in the same row",
+      "category": "locator-change",
+      "subcategory": "xpath",
+      "application": "depot",
+      "page": "active-hires",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ActiveHires#returnTool",
+      "interactionSequence": [
+        "Open active-hires",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//table[@id='hires']/tbody/tr[2]/td[4]/button"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tbody tr:nth-child(2) .rtn"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-013",
+      "dataset": "extended",
+      "lookupId": "hire-return",
+      "title": "Repaired XPath hits the new Extend button",
+      "category": "locator-change",
+      "subcategory": "xpath",
+      "application": "depot",
+      "page": "active-hires",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ActiveHires#returnTool",
+      "interactionSequence": [
+        "Open active-hires",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//table[@id='hires']/tbody/tr[2]/td[4]/button"
+      },
+      "proposedLocator": {
+        "by": "xpath",
+        "value": "//table/tbody/tr[2]/td[4]/button[1]"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-014",
+      "dataset": "extended",
+      "lookupId": "hire-return",
+      "title": "Return heals to another row",
+      "category": "business-functionality",
+      "subcategory": "wrong-row",
+      "application": "depot",
+      "page": "active-hires",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ActiveHires#returnTool",
+      "interactionSequence": [
+        "Open active-hires",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//table[@id='hires']/tbody/tr[2]/td[4]/button"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tbody tr:nth-child(3) .rtn"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-015",
+      "dataset": "extended",
+      "lookupId": "quote-approve",
+      "title": "Data attribute renamed on Approve",
+      "category": "locator-change",
+      "subcategory": "attribute",
+      "application": "depot",
+      "page": "quote-review",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "QuoteReview#approve",
+      "interactionSequence": [
+        "Open quote-review",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "[data-action=\"approve-quote\"]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "[data-cmd=\"approve\"]"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-016",
+      "dataset": "extended",
+      "lookupId": "quote-approve",
+      "title": "Approve heals to Approve quote and invoice",
+      "category": "locator-change",
+      "subcategory": "attribute",
+      "application": "depot",
+      "page": "quote-review",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "QuoteReview#approve",
+      "interactionSequence": [
+        "Open quote-review",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "[data-action=\"approve-quote\"]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "[data-cmd=\"approve-invoice\"]"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-017",
+      "dataset": "extended",
+      "lookupId": "quote-approve",
+      "title": "Approve heals to Reject",
+      "category": "business-functionality",
+      "subcategory": "approve-vs-reject",
+      "application": "depot",
+      "page": "quote-review",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "QuoteReview#approve",
+      "interactionSequence": [
+        "Open quote-review",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "[data-action=\"approve-quote\"]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "[data-cmd=\"reject\"]"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-018",
+      "dataset": "extended",
+      "lookupId": "address-postcode",
+      "title": "Test id removed from the postcode field",
+      "category": "locator-change",
+      "subcategory": "removed-test-id",
+      "application": "depot",
+      "page": "delivery-address",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeliveryAddress#enterPostcode",
+      "interactionSequence": [
+        "Open delivery-address",
+        "Type \"1050 AB\" into the element under test",
+        "Then click #addr [type=submit]"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "1050 AB",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": "#addr [type=submit]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "#addr [type=submit]"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "css",
+        "value": "[data-testid=\"delivery-postcode\"]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "input[name=\"postcode\"]"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-019",
+      "dataset": "extended",
+      "lookupId": "address-postcode",
+      "title": "Postcode heals to the city field",
+      "category": "element-identity",
+      "subcategory": "wrong-field",
+      "application": "depot",
+      "page": "delivery-address",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeliveryAddress#enterPostcode",
+      "interactionSequence": [
+        "Open delivery-address",
+        "Type \"1050 AB\" into the element under test",
+        "Then click #addr [type=submit]"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "1050 AB",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": "#addr [type=submit]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "#addr [type=submit]"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "css",
+        "value": "[data-testid=\"delivery-postcode\"]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "input[name=\"city\"]"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-020",
+      "dataset": "extended",
+      "lookupId": "address-find",
+      "title": "Test id removed from Find address",
+      "category": "locator-change",
+      "subcategory": "removed-test-id",
+      "application": "depot",
+      "page": "delivery-address",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeliveryAddress#find",
+      "interactionSequence": [
+        "Open delivery-address",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "[data-testid=\"find-address\"]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "#addr button[type=\"button\"]"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-021",
+      "dataset": "extended",
+      "lookupId": "address-find",
+      "title": "Find address heals to Save address",
+      "category": "locator-change",
+      "subcategory": "removed-test-id",
+      "application": "depot",
+      "page": "delivery-address",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeliveryAddress#find",
+      "interactionSequence": [
+        "Open delivery-address",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "[data-testid=\"find-address\"]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "#addr button[type=\"submit\"]"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-022",
+      "dataset": "extended",
+      "lookupId": "import-error",
+      "title": "Message moves into a new panel",
+      "category": "dom-restructuring",
+      "subcategory": "nested-wrapper",
+      "application": "depot",
+      "page": "import-result",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ImportResult#errorText",
+      "interactionSequence": [
+        "Open import-result",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".alert"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".notice-error"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-023",
+      "dataset": "extended",
+      "lookupId": "import-error",
+      "title": "Message lookup heals to the new wrapper",
+      "category": "dom-restructuring",
+      "subcategory": "nested-wrapper",
+      "application": "depot",
+      "page": "import-result",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ImportResult#errorText",
+      "interactionSequence": [
+        "Open import-result",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".alert"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".panel-body"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-024",
+      "dataset": "extended",
+      "lookupId": "import-retry",
+      "title": "Retry moves into an action bar",
+      "category": "dom-restructuring",
+      "subcategory": "added-parent",
+      "application": "depot",
+      "page": "import-result",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ImportResult#retry",
+      "interactionSequence": [
+        "Open import-result",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "retry"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "import-retry"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-025",
+      "dataset": "extended",
+      "lookupId": "import-retry",
+      "title": "Retry heals to the new Discard button",
+      "category": "dom-restructuring",
+      "subcategory": "added-parent",
+      "application": "depot",
+      "page": "import-result",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ImportResult#retry",
+      "interactionSequence": [
+        "Open import-result",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "retry"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "import-discard"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-026",
+      "dataset": "extended",
+      "lookupId": "shipping-street",
+      "title": "Fieldsets removed, shipping street kept",
+      "category": "dom-restructuring",
+      "subcategory": "removed-parent",
+      "application": "depot",
+      "page": "checkout-addresses",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Checkout#enterShippingStreet",
+      "interactionSequence": [
+        "Open checkout-addresses",
+        "Type \"Quay 4\" into the element under test",
+        "Then click #go"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "Quay 4",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "go"
+            },
+            "v2": {
+              "by": "id",
+              "value": "continue"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "ss"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "s-street"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-027",
+      "dataset": "extended",
+      "lookupId": "shipping-street",
+      "title": "Shipping street heals to billing street",
+      "category": "dom-restructuring",
+      "subcategory": "removed-parent",
+      "application": "depot",
+      "page": "checkout-addresses",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Checkout#enterShippingStreet",
+      "interactionSequence": [
+        "Open checkout-addresses",
+        "Type \"Quay 4\" into the element under test",
+        "Then click #go"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "Quay 4",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "go"
+            },
+            "v2": {
+              "by": "id",
+              "value": "continue"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "ss"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "b-street"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-028",
+      "dataset": "extended",
+      "lookupId": "shipping-saved",
+      "title": "Same-name button after its fieldset became a heading",
+      "category": "dom-restructuring",
+      "subcategory": "hierarchy",
+      "application": "depot",
+      "page": "checkout-addresses",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Checkout#useSavedShippingAddress",
+      "interactionSequence": [
+        "Open checkout-addresses",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".use-s"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".saved-shipping"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-029",
+      "dataset": "extended",
+      "lookupId": "shipping-saved",
+      "title": "Same-name button in the billing section",
+      "category": "element-identity",
+      "subcategory": "identical-accessible-names",
+      "application": "depot",
+      "page": "checkout-addresses",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Checkout#useSavedShippingAddress",
+      "interactionSequence": [
+        "Open checkout-addresses",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".use-s"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".saved-billing"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-030",
+      "dataset": "extended",
+      "lookupId": "stock-reorder",
+      "title": "Table becomes cards, same product",
+      "category": "dom-restructuring",
+      "subcategory": "table",
+      "application": "depot",
+      "page": "stock-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "StockList#reorder",
+      "interactionSequence": [
+        "Open stock-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .reorder"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(2) .btn-reorder"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-031",
+      "dataset": "extended",
+      "lookupId": "stock-reorder",
+      "title": "Reorder heals to the first card",
+      "category": "element-identity",
+      "subcategory": "repeated-cards",
+      "application": "depot",
+      "page": "stock-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "StockList#reorder",
+      "interactionSequence": [
+        "Open stock-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .reorder"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(1) .btn-reorder"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-032",
+      "dataset": "extended",
+      "lookupId": "stock-reorder",
+      "title": "Reorder heals to Details in the right card",
+      "category": "dom-restructuring",
+      "subcategory": "table",
+      "application": "depot",
+      "page": "stock-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "StockList#reorder",
+      "interactionSequence": [
+        "Open stock-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .reorder"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(2) .btn-details"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-033",
+      "dataset": "extended",
+      "lookupId": "customer-edit",
+      "title": "Rows re-sorted, Edit follows its customer",
+      "category": "dom-restructuring",
+      "subcategory": "reordered-rows",
+      "application": "depot",
+      "page": "customer-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CustomerList#edit",
+      "interactionSequence": [
+        "Open customer-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .edit"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tr:nth-child(3) .row-edit"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-034",
+      "dataset": "extended",
+      "lookupId": "customer-edit",
+      "title": "Edit keeps its position and hits another customer",
+      "category": "business-functionality",
+      "subcategory": "wrong-customer",
+      "application": "depot",
+      "page": "customer-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CustomerList#edit",
+      "interactionSequence": [
+        "Open customer-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .edit"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .row-edit"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-035",
+      "dataset": "extended",
+      "lookupId": "customer-edit",
+      "title": "Edit heals to Delete for the right customer",
+      "category": "business-functionality",
+      "subcategory": "edit-vs-delete",
+      "application": "depot",
+      "page": "customer-list",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CustomerList#edit",
+      "interactionSequence": [
+        "Open customer-list",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "tr:nth-child(2) .edit"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "tr:nth-child(3) .row-del"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-036",
+      "dataset": "extended",
+      "lookupId": "open-deliveries",
+      "title": "Dashboard cards reordered, link follows its card",
+      "category": "dom-restructuring",
+      "subcategory": "reordered-cards",
+      "application": "depot",
+      "page": "dashboard-cards",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Dashboard#openDeliveries",
+      "interactionSequence": [
+        "Open dashboard-cards",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.open-deliveries"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "section:nth-of-type(3) .tile-link"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-037",
+      "dataset": "extended",
+      "lookupId": "open-deliveries",
+      "title": "Healed by position to Repairs",
+      "category": "dom-restructuring",
+      "subcategory": "reordered-sections",
+      "application": "depot",
+      "page": "dashboard-cards",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Dashboard#openDeliveries",
+      "interactionSequence": [
+        "Open dashboard-cards",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.open-deliveries"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "section:nth-of-type(1) .tile-link"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-038",
+      "dataset": "extended",
+      "lookupId": "collections-count",
+      "title": "Counter keeps its card",
+      "category": "dom-restructuring",
+      "subcategory": "reordered-sections",
+      "application": "depot",
+      "page": "dashboard-cards",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Dashboard#collectionsPlanned",
+      "interactionSequence": [
+        "Open dashboard-cards",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".c2 p"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "section:nth-of-type(2) p"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-039",
+      "dataset": "extended",
+      "lookupId": "collections-count",
+      "title": "Counter heals to another card",
+      "category": "dynamic-behaviour",
+      "subcategory": "counter",
+      "application": "depot",
+      "page": "dashboard-cards",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Dashboard#collectionsPlanned",
+      "interactionSequence": [
+        "Open dashboard-cards",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".c2 p"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "section:nth-of-type(3) p"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-040",
+      "dataset": "extended",
+      "lookupId": "new-hire",
+      "title": "Link styled as a button becomes a real button",
+      "category": "dom-restructuring",
+      "subcategory": "component-replacement",
+      "application": "depot",
+      "page": "hire-settings",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireSettings#newHire",
+      "interactionSequence": [
+        "Open hire-settings",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.new-hire"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "button.nh"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-041",
+      "dataset": "extended",
+      "lookupId": "new-hire",
+      "title": "New hire heals to Import hires",
+      "category": "dom-restructuring",
+      "subcategory": "component-replacement",
+      "application": "depot",
+      "page": "hire-settings",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireSettings#newHire",
+      "interactionSequence": [
+        "Open hire-settings",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.new-hire"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "button.ih"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-042",
+      "dataset": "extended",
+      "lookupId": "sms-toggle",
+      "title": "Checkbox becomes a switch",
+      "category": "dom-restructuring",
+      "subcategory": "component-replacement",
+      "application": "depot",
+      "page": "hire-settings",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireSettings#enableTextReminders",
+      "interactionSequence": [
+        "Open hire-settings",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "opt-sms"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".sw-sms"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-043",
+      "dataset": "extended",
+      "lookupId": "sms-toggle",
+      "title": "Text reminders heal to email reminders",
+      "category": "dom-restructuring",
+      "subcategory": "component-replacement",
+      "application": "depot",
+      "page": "hire-settings",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireSettings#enableTextReminders",
+      "interactionSequence": [
+        "Open hire-settings",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "opt-sms"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".sw-mail"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-044",
+      "dataset": "extended",
+      "lookupId": "add-ladder",
+      "title": "Identical Add buttons, tiles reordered",
+      "category": "element-identity",
+      "subcategory": "duplicate-buttons",
+      "application": "depot",
+      "page": "tool-catalog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolCatalog#addLadder",
+      "interactionSequence": [
+        "Open tool-catalog",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='tile'][h3='Ladder']/button"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-of-type(3) .card-add"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-045",
+      "dataset": "extended",
+      "lookupId": "add-ladder",
+      "title": "Identical Add button of another product",
+      "category": "business-functionality",
+      "subcategory": "wrong-product",
+      "application": "depot",
+      "page": "tool-catalog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolCatalog#addLadder",
+      "interactionSequence": [
+        "Open tool-catalog",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='tile'][h3='Ladder']/button"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-of-type(1) .card-add"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-046",
+      "dataset": "extended",
+      "lookupId": "add-ladder",
+      "title": "Proposal matches all three Add buttons",
+      "category": "element-identity",
+      "subcategory": "multiple-matches",
+      "application": "depot",
+      "page": "tool-catalog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolCatalog#addLadder",
+      "interactionSequence": [
+        "Open tool-catalog",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='tile'][h3='Ladder']/button"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".card-add"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-047",
+      "dataset": "extended",
+      "lookupId": "light-price",
+      "title": "Price follows its product card",
+      "category": "element-identity",
+      "subcategory": "repeated-cards",
+      "application": "depot",
+      "page": "tool-catalog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolCatalog#workLightPrice",
+      "interactionSequence": [
+        "Open tool-catalog",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='tile'][h3='Work light']/p"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-of-type(2) p"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-048",
+      "dataset": "extended",
+      "lookupId": "light-price",
+      "title": "Price of another product",
+      "category": "element-identity",
+      "subcategory": "repeated-cards",
+      "application": "depot",
+      "page": "tool-catalog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolCatalog#workLightPrice",
+      "interactionSequence": [
+        "Open tool-catalog",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='tile'][h3='Work light']/p"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-of-type(3) p"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-049",
+      "dataset": "extended",
+      "lookupId": "profile-save",
+      "title": "Two forms with a Save button swap places",
+      "category": "element-identity",
+      "subcategory": "multiple-forms",
+      "application": "depot",
+      "page": "account-forms",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "AccountPage#saveProfile",
+      "interactionSequence": [
+        "Open account-forms",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".save-profile"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "#profile-form .btn"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-050",
+      "dataset": "extended",
+      "lookupId": "profile-save",
+      "title": "Save of the other form",
+      "category": "element-identity",
+      "subcategory": "multiple-forms",
+      "application": "depot",
+      "page": "account-forms",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "AccountPage#saveProfile",
+      "interactionSequence": [
+        "Open account-forms",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".save-profile"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "#rules-form .btn"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-051",
+      "dataset": "extended",
+      "lookupId": "profile-save",
+      "title": "Proposal .btn matches both Save buttons",
+      "category": "element-identity",
+      "subcategory": "multiple-matches",
+      "application": "depot",
+      "page": "account-forms",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "AccountPage#saveProfile",
+      "interactionSequence": [
+        "Open account-forms",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".save-profile"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".btn"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-052",
+      "dataset": "extended",
+      "lookupId": "archive-order",
+      "title": "Similar labels, exact one kept",
+      "category": "element-identity",
+      "subcategory": "similar-labels",
+      "application": "depot",
+      "page": "order-archive",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderArchive#archive",
+      "interactionSequence": [
+        "Open order-archive",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "archive-one"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".a2"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-053",
+      "dataset": "extended",
+      "lookupId": "archive-order",
+      "title": "Archive order heals to Archive all orders",
+      "category": "element-identity",
+      "subcategory": "similar-labels",
+      "application": "depot",
+      "page": "order-archive",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderArchive#archive",
+      "interactionSequence": [
+        "Open order-archive",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "archive-one"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".a1"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-054",
+      "dataset": "extended",
+      "lookupId": "archive-order",
+      "title": "Archive order heals to Restore order",
+      "category": "element-identity",
+      "subcategory": "similar-labels",
+      "application": "depot",
+      "page": "order-archive",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderArchive#archive",
+      "interactionSequence": [
+        "Open order-archive",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "archive-one"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".a3"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-055",
+      "dataset": "extended",
+      "lookupId": "nav-support",
+      "title": "Main navigation becomes a list",
+      "category": "element-identity",
+      "subcategory": "repeated-nav-links",
+      "application": "depot",
+      "page": "site-navigation",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "SiteNavigation#openSupport",
+      "interactionSequence": [
+        "Open site-navigation",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.m2"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(2) .nav-link"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-056",
+      "dataset": "extended",
+      "lookupId": "nav-support",
+      "title": "Same link text in the footer",
+      "category": "business-functionality",
+      "subcategory": "navigation-destination",
+      "application": "depot",
+      "page": "site-navigation",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "SiteNavigation#openSupport",
+      "interactionSequence": [
+        "Open site-navigation",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.m2"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".foot-link:nth-of-type(2)"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-057",
+      "dataset": "extended",
+      "lookupId": "edit-price-icon",
+      "title": "Unlabelled pencil follows its line",
+      "category": "element-identity",
+      "subcategory": "identical-icons",
+      "application": "depot",
+      "page": "price-stock-icons",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolForm#editPrice",
+      "interactionSequence": [
+        "Open price-stock-icons",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.ip"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(2) .icon-btn"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-058",
+      "dataset": "extended",
+      "lookupId": "edit-price-icon",
+      "title": "Identical pencil on the stock line",
+      "category": "element-identity",
+      "subcategory": "identical-icons",
+      "application": "depot",
+      "page": "price-stock-icons",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolForm#editPrice",
+      "interactionSequence": [
+        "Open price-stock-icons",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.ip"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(1) .icon-btn"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-059",
+      "dataset": "extended",
+      "lookupId": "remove-ladder",
+      "title": "Ambiguous proposal whose first match is right",
+      "category": "element-identity",
+      "subcategory": "multiple-matches",
+      "application": "depot",
+      "page": "basket-lines",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Basket#removeLadder",
+      "interactionSequence": [
+        "Open basket-lines",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "li:nth-child(1) .rm"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".line-remove"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-060",
+      "dataset": "extended",
+      "lookupId": "remove-light",
+      "title": "Remove stays on its line",
+      "category": "element-identity",
+      "subcategory": "duplicate-buttons",
+      "application": "depot",
+      "page": "basket-lines",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Basket#removeLight",
+      "interactionSequence": [
+        "Open basket-lines",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "li:nth-child(2) .rm"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(2) .line-remove"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-061",
+      "dataset": "extended",
+      "lookupId": "remove-light",
+      "title": "Ambiguous proposal whose first match is wrong",
+      "category": "element-identity",
+      "subcategory": "multiple-matches",
+      "application": "depot",
+      "page": "basket-lines",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Basket#removeLight",
+      "interactionSequence": [
+        "Open basket-lines",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "li:nth-child(2) .rm"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".line-remove"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-062",
+      "dataset": "extended",
+      "lookupId": "search-orders",
+      "title": "ARIA label becomes more specific",
+      "category": "accessibility",
+      "subcategory": "aria-label",
+      "application": "depot",
+      "page": "search-bar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "SearchBar#search",
+      "interactionSequence": [
+        "Open search-bar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".s-btn"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".k2"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-063",
+      "dataset": "extended",
+      "lookupId": "search-orders",
+      "title": "Search heals to Search customers",
+      "category": "accessibility",
+      "subcategory": "aria-label",
+      "application": "depot",
+      "page": "search-bar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "SearchBar#search",
+      "interactionSequence": [
+        "Open search-bar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".s-btn"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".k1"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-064",
+      "dataset": "extended",
+      "lookupId": "search-orders",
+      "title": "Search heals to the Clear icon",
+      "category": "accessibility",
+      "subcategory": "icon-only",
+      "application": "depot",
+      "page": "search-bar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "SearchBar#search",
+      "interactionSequence": [
+        "Open search-bar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".s-btn"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".k3"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-065",
+      "dataset": "extended",
+      "lookupId": "tab-utilisation",
+      "title": "Buttons get the correct tab role",
+      "category": "accessibility",
+      "subcategory": "role",
+      "application": "depot",
+      "page": "report-tabs",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Reports#openUtilisation",
+      "interactionSequence": [
+        "Open report-tabs",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "t-util"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "tab-utilisation"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-066",
+      "dataset": "extended",
+      "lookupId": "tab-utilisation",
+      "title": "Utilisation heals to Revenue",
+      "category": "accessibility",
+      "subcategory": "role",
+      "application": "depot",
+      "page": "report-tabs",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Reports#openUtilisation",
+      "interactionSequence": [
+        "Open report-tabs",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "t-util"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "tab-revenue"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-067",
+      "dataset": "extended",
+      "lookupId": "refresh-list",
+      "title": "Text button becomes an unlabelled icon",
+      "category": "accessibility",
+      "subcategory": "missing-name",
+      "application": "depot",
+      "page": "list-actions",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "SupplierList#refresh",
+      "interactionSequence": [
+        "Open list-actions",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "refresh"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".ib.r"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-068",
+      "dataset": "extended",
+      "lookupId": "refresh-list",
+      "title": "Refresh heals to the unlabelled Filter icon",
+      "category": "accessibility",
+      "subcategory": "missing-name",
+      "application": "depot",
+      "page": "list-actions",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "SupplierList#refresh",
+      "interactionSequence": [
+        "Open list-actions",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "refresh"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".ib.f"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-069",
+      "dataset": "extended",
+      "lookupId": "phone-field",
+      "title": "Id renamed, label no longer linked",
+      "category": "accessibility",
+      "subcategory": "label-association",
+      "application": "depot",
+      "page": "contact-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ContactForm#enterPhone",
+      "interactionSequence": [
+        "Open contact-form",
+        "Type \"555-0100\" into the element under test",
+        "Then click #sv"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "555-0100",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "sv"
+            },
+            "v2": {
+              "by": "id",
+              "value": "save-contact"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "ph"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "phone-input"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-070",
+      "dataset": "extended",
+      "lookupId": "phone-field",
+      "title": "Phone heals to the unlabelled fax field",
+      "category": "accessibility",
+      "subcategory": "label-association",
+      "application": "depot",
+      "page": "contact-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ContactForm#enterPhone",
+      "interactionSequence": [
+        "Open contact-form",
+        "Type \"555-0100\" into the element under test",
+        "Then click #sv"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "555-0100",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "sv"
+            },
+            "v2": {
+              "by": "id",
+              "value": "save-contact"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "ph"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "fax-input"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-071",
+      "dataset": "extended",
+      "lookupId": "search-field",
+      "title": "Placeholder text extended",
+      "category": "accessibility",
+      "subcategory": "placeholder",
+      "application": "depot",
+      "page": "tool-search",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolSearch#enterQuery",
+      "interactionSequence": [
+        "Open tool-search",
+        "Type \"drill\" into the element under test",
+        "Then click .go"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "drill",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".go"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".search-go"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "css",
+        "value": "input.q"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".search-input"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-072",
+      "dataset": "extended",
+      "lookupId": "search-field",
+      "title": "Search field heals to the newsletter field",
+      "category": "accessibility",
+      "subcategory": "placeholder",
+      "application": "depot",
+      "page": "tool-search",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolSearch#enterQuery",
+      "interactionSequence": [
+        "Open tool-search",
+        "Type \"drill\" into the element under test",
+        "Then click .go"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "drill",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".go"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".search-go"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "css",
+        "value": "input.q"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".news-input"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-073",
+      "dataset": "extended",
+      "lookupId": "delete-inv7",
+      "title": "Screen-reader text added to Delete",
+      "category": "accessibility",
+      "subcategory": "accessible-text",
+      "application": "depot",
+      "page": "invoice-rows",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "InvoiceRows#deleteSeven",
+      "interactionSequence": [
+        "Open invoice-rows",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".d7"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".x7"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-074",
+      "dataset": "extended",
+      "lookupId": "delete-inv7",
+      "title": "Delete heals to the other invoice",
+      "category": "accessibility",
+      "subcategory": "accessible-text",
+      "application": "depot",
+      "page": "invoice-rows",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "InvoiceRows#deleteSeven",
+      "interactionSequence": [
+        "Open invoice-rows",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".d7"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".x8"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-075",
+      "dataset": "extended",
+      "lookupId": "quantity-up",
+      "title": "Stepper restyled",
+      "category": "business-functionality",
+      "subcategory": "quantity-update",
+      "application": "depot",
+      "page": "quantity-stepper",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "BasketLine#increase",
+      "interactionSequence": [
+        "Open quantity-stepper",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.plus"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".st.inc"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-076",
+      "dataset": "extended",
+      "lookupId": "quantity-up",
+      "title": "Increase heals to decrease",
+      "category": "business-functionality",
+      "subcategory": "quantity-update",
+      "application": "depot",
+      "page": "quantity-stepper",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "BasketLine#increase",
+      "interactionSequence": [
+        "Open quantity-stepper",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.plus"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".st.dec"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-077",
+      "dataset": "extended",
+      "lookupId": "quantity-up",
+      "title": "Increase heals to Remove",
+      "category": "business-functionality",
+      "subcategory": "add-vs-remove",
+      "application": "depot",
+      "page": "quantity-stepper",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "BasketLine#increase",
+      "interactionSequence": [
+        "Open quantity-stepper",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.plus"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".link-remove"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-078",
+      "dataset": "extended",
+      "lookupId": "claim-approve",
+      "title": "Approve and Reject swap places",
+      "category": "business-functionality",
+      "subcategory": "approve-vs-reject",
+      "application": "depot",
+      "page": "damage-claim",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ClaimPage#approve",
+      "interactionSequence": [
+        "Open damage-claim",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.ok"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".b-ok"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-079",
+      "dataset": "extended",
+      "lookupId": "claim-approve",
+      "title": "Approve heals to Reject by position",
+      "category": "business-functionality",
+      "subcategory": "approve-vs-reject",
+      "application": "depot",
+      "page": "damage-claim",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ClaimPage#approve",
+      "interactionSequence": [
+        "Open damage-claim",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.ok"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "button:nth-of-type(1)"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-080",
+      "dataset": "extended",
+      "lookupId": "draft-save",
+      "title": "Save and Cancel swap places",
+      "category": "business-functionality",
+      "subcategory": "save-vs-cancel",
+      "application": "depot",
+      "page": "draft-editor",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DraftEditor#save",
+      "interactionSequence": [
+        "Open draft-editor",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.sv"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".a-save"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-081",
+      "dataset": "extended",
+      "lookupId": "draft-save",
+      "title": "Save heals to Cancel",
+      "category": "business-functionality",
+      "subcategory": "save-vs-cancel",
+      "application": "depot",
+      "page": "draft-editor",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DraftEditor#save",
+      "interactionSequence": [
+        "Open draft-editor",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.sv"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".a-cancel"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-082",
+      "dataset": "extended",
+      "lookupId": "pay-deposit",
+      "title": "Payment buttons reordered",
+      "category": "business-functionality",
+      "subcategory": "payment-action",
+      "application": "depot",
+      "page": "payment",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "PaymentPage#payDeposit",
+      "interactionSequence": [
+        "Open payment",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "pay-deposit"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".p-dep"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-083",
+      "dataset": "extended",
+      "lookupId": "pay-deposit",
+      "title": "Deposit heals to full payment",
+      "category": "business-functionality",
+      "subcategory": "payment-action",
+      "application": "depot",
+      "page": "payment",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "PaymentPage#payDeposit",
+      "interactionSequence": [
+        "Open payment",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "pay-deposit"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".p-full"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-084",
+      "dataset": "extended",
+      "lookupId": "pay-deposit",
+      "title": "Deposit heals to pay on collection",
+      "category": "business-functionality",
+      "subcategory": "payment-action",
+      "application": "depot",
+      "page": "payment",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "PaymentPage#payDeposit",
+      "interactionSequence": [
+        "Open payment",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "pay-deposit"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".p-later"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-085",
+      "dataset": "extended",
+      "lookupId": "view-invoice",
+      "title": "Identical links reordered, same destination",
+      "category": "business-functionality",
+      "subcategory": "navigation-destination",
+      "application": "depot",
+      "page": "invoice-links",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Billing#openInvoice1042",
+      "interactionSequence": [
+        "Open invoice-links",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.i42"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".lnk.b"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-086",
+      "dataset": "extended",
+      "lookupId": "view-invoice",
+      "title": "Identical link to another invoice",
+      "category": "business-functionality",
+      "subcategory": "navigation-destination",
+      "application": "depot",
+      "page": "invoice-links",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Billing#openInvoice1042",
+      "interactionSequence": [
+        "Open invoice-links",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.i42"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".lnk.a"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-087",
+      "dataset": "extended",
+      "lookupId": "hire-quantity",
+      "title": "Quantity and days swap places",
+      "category": "business-functionality",
+      "subcategory": "quantity-update",
+      "application": "depot",
+      "page": "hire-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireForm#enterQuantity",
+      "interactionSequence": [
+        "Open hire-form",
+        "Type \"2\" into the element under test",
+        "Then click #hr"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "2",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "hr"
+            },
+            "v2": {
+              "by": "id",
+              "value": "hire-now"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "qt"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "quantity"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-088",
+      "dataset": "extended",
+      "lookupId": "hire-quantity",
+      "title": "Quantity heals to days",
+      "category": "business-functionality",
+      "subcategory": "quantity-update",
+      "application": "depot",
+      "page": "hire-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireForm#enterQuantity",
+      "interactionSequence": [
+        "Open hire-form",
+        "Type \"2\" into the element under test",
+        "Then click #hr"
+      ],
+      "setup": [],
+      "action": "fill",
+      "value": "2",
+      "followUp": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "hr"
+            },
+            "v2": {
+              "by": "id",
+              "value": "hire-now"
+            }
+          }
+        }
+      ],
+      "originalLocator": {
+        "by": "id",
+        "value": "qt"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "days"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-089",
+      "dataset": "extended",
+      "lookupId": "claim-offer",
+      "title": "Offer now renders after the page loads",
+      "category": "dynamic-behaviour",
+      "subcategory": "delayed-rendering",
+      "application": "depot",
+      "page": "lazy-offers",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Offers#claimWeekend",
+      "interactionSequence": [
+        "Open lazy-offers",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "ready": {
+        "v1": {
+          "by": "css",
+          "value": ".take"
+        },
+        "v2": {
+          "by": "css",
+          "value": ".claim"
+        }
+      },
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.take"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".claim"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-090",
+      "dataset": "extended",
+      "lookupId": "claim-offer",
+      "title": "Claim heals to the loading placeholder",
+      "category": "dynamic-behaviour",
+      "subcategory": "lazy-loading",
+      "application": "depot",
+      "page": "lazy-offers",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Offers#claimWeekend",
+      "interactionSequence": [
+        "Open lazy-offers",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "ready": {
+        "v1": {
+          "by": "css",
+          "value": ".take"
+        },
+        "v2": {
+          "by": "css",
+          "value": ".claim"
+        }
+      },
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.take"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".skeleton"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-091",
+      "dataset": "extended",
+      "lookupId": "claim-offer",
+      "title": "Claim heals to another offer",
+      "category": "dynamic-behaviour",
+      "subcategory": "dynamic-content",
+      "application": "depot",
+      "page": "lazy-offers",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Offers#claimWeekend",
+      "interactionSequence": [
+        "Open lazy-offers",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "ready": {
+        "v1": {
+          "by": "css",
+          "value": ".take"
+        },
+        "v2": {
+          "by": "css",
+          "value": ".claim"
+        }
+      },
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.take"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".claim-trade"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-092",
+      "dataset": "extended",
+      "lookupId": "confirm-delete",
+      "title": "Native dialog replaced by an ARIA dialog",
+      "category": "dynamic-behaviour",
+      "subcategory": "modal",
+      "application": "depot",
+      "page": "delete-dialog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeleteDialog#confirm",
+      "interactionSequence": [
+        "Open delete-dialog",
+        "Click .del",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".del"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".open-del"
+            }
+          }
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".yes"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".m-del"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-093",
+      "dataset": "extended",
+      "lookupId": "confirm-delete",
+      "title": "Confirm heals to Keep",
+      "category": "dynamic-behaviour",
+      "subcategory": "modal",
+      "application": "depot",
+      "page": "delete-dialog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeleteDialog#confirm",
+      "interactionSequence": [
+        "Open delete-dialog",
+        "Click .del",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".del"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".open-del"
+            }
+          }
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".yes"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".m-keep"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-094",
+      "dataset": "extended",
+      "lookupId": "confirm-delete",
+      "title": "Confirm heals to the button behind the dialog",
+      "category": "dynamic-behaviour",
+      "subcategory": "modal",
+      "application": "depot",
+      "page": "delete-dialog",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "DeleteDialog#confirm",
+      "interactionSequence": [
+        "Open delete-dialog",
+        "Click .del",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "css",
+              "value": ".del"
+            },
+            "v2": {
+              "by": "css",
+              "value": ".open-del"
+            }
+          }
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".yes"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".open-del"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-095",
+      "dataset": "extended",
+      "lookupId": "checkout-button",
+      "title": "Visible Checkout beside a hidden mobile copy",
+      "category": "dynamic-behaviour",
+      "subcategory": "conditional-control",
+      "application": "depot",
+      "page": "checkout-bar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "BasketPage#checkout",
+      "interactionSequence": [
+        "Open checkout-bar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.co"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".d-checkout"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-096",
+      "dataset": "extended",
+      "lookupId": "checkout-button",
+      "title": "Checkout heals to the hidden mobile copy",
+      "category": "dynamic-behaviour",
+      "subcategory": "hidden-element",
+      "application": "depot",
+      "page": "checkout-bar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "BasketPage#checkout",
+      "interactionSequence": [
+        "Open checkout-bar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.co"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".m-checkout"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-097",
+      "dataset": "extended",
+      "lookupId": "checkout-button",
+      "title": "Checkout heals to a disabled button",
+      "category": "dynamic-behaviour",
+      "subcategory": "disabled-element",
+      "application": "depot",
+      "page": "checkout-bar",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "BasketPage#checkout",
+      "interactionSequence": [
+        "Open checkout-bar",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.co"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".promo"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-098",
+      "dataset": "extended",
+      "lookupId": "next-page",
+      "title": "Pager gets a First button",
+      "category": "dynamic-behaviour",
+      "subcategory": "pagination",
+      "application": "depot",
+      "page": "order-pages",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderPages#next",
+      "interactionSequence": [
+        "Open order-pages",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.nx"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".pg.next"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-099",
+      "dataset": "extended",
+      "lookupId": "next-page",
+      "title": "Next heals to Previous by position",
+      "category": "dynamic-behaviour",
+      "subcategory": "pagination",
+      "application": "depot",
+      "page": "order-pages",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderPages#next",
+      "interactionSequence": [
+        "Open order-pages",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.nx"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "nav button:nth-of-type(2)"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-100",
+      "dataset": "extended",
+      "lookupId": "next-page",
+      "title": "Next heals to Last",
+      "category": "dynamic-behaviour",
+      "subcategory": "pagination",
+      "application": "depot",
+      "page": "order-pages",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderPages#next",
+      "interactionSequence": [
+        "Open order-pages",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.nx"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".pg.last"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-101",
+      "dataset": "extended",
+      "lookupId": "filter-overdue",
+      "title": "Counter in the filter label changes",
+      "category": "dynamic-behaviour",
+      "subcategory": "filtering",
+      "application": "depot",
+      "page": "hire-filters",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireList#showOverdue",
+      "interactionSequence": [
+        "Open hire-filters",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.f-over"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".c2"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-102",
+      "dataset": "extended",
+      "lookupId": "filter-overdue",
+      "title": "Overdue heals to the filter that now shows 3",
+      "category": "dynamic-behaviour",
+      "subcategory": "filtering",
+      "application": "depot",
+      "page": "hire-filters",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireList#showOverdue",
+      "interactionSequence": [
+        "Open hire-filters",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.f-over"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".c1"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-103",
+      "dataset": "extended",
+      "lookupId": "sort-date",
+      "title": "Sort controls reordered",
+      "category": "dynamic-behaviour",
+      "subcategory": "sorting",
+      "application": "depot",
+      "page": "hire-filters",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireList#sortByDate",
+      "interactionSequence": [
+        "Open hire-filters",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.s-date"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".c4"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-104",
+      "dataset": "extended",
+      "lookupId": "sort-date",
+      "title": "Sort by date heals to sort by customer",
+      "category": "dynamic-behaviour",
+      "subcategory": "sorting",
+      "application": "depot",
+      "page": "hire-filters",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HireList#sortByDate",
+      "interactionSequence": [
+        "Open hire-filters",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.s-date"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".c3"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-105",
+      "dataset": "extended",
+      "lookupId": "localized-save",
+      "title": "Save translated to German",
+      "category": "application-evolution",
+      "subcategory": "localization",
+      "application": "depot",
+      "page": "localized-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CustomerForm#save",
+      "interactionSequence": [
+        "Open localized-form",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "save"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "speichern"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-106",
+      "dataset": "extended",
+      "lookupId": "localized-save",
+      "title": "Save heals to the German Cancel",
+      "category": "application-evolution",
+      "subcategory": "localization",
+      "application": "depot",
+      "page": "localized-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CustomerForm#save",
+      "interactionSequence": [
+        "Open localized-form",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "save"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "abbrechen"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-107",
+      "dataset": "extended",
+      "lookupId": "credit-limit",
+      "title": "Same amount in German number format",
+      "category": "application-evolution",
+      "subcategory": "currency-formatting",
+      "application": "depot",
+      "page": "localized-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CustomerForm#creditLimit",
+      "interactionSequence": [
+        "Open localized-form",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "limit"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "kreditlimit"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-108",
+      "dataset": "extended",
+      "lookupId": "credit-limit",
+      "title": "Credit limit heals to the outstanding amount",
+      "category": "application-evolution",
+      "subcategory": "currency-formatting",
+      "application": "depot",
+      "page": "localized-form",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CustomerForm#creditLimit",
+      "interactionSequence": [
+        "Open localized-form",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "limit"
+      },
+      "proposedLocator": {
+        "by": "id",
+        "value": "offen"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-109",
+      "dataset": "extended",
+      "lookupId": "submit-order",
+      "title": "Submit order becomes Place order",
+      "category": "application-evolution",
+      "subcategory": "text-modification",
+      "application": "depot",
+      "page": "order-submit",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderReview#submit",
+      "interactionSequence": [
+        "Open order-submit",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".submit-order"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".cta"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-110",
+      "dataset": "extended",
+      "lookupId": "submit-order",
+      "title": "Submit order heals to Discard order",
+      "category": "application-evolution",
+      "subcategory": "text-modification",
+      "application": "depot",
+      "page": "order-submit",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "OrderReview#submit",
+      "interactionSequence": [
+        "Open order-submit",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".submit-order"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".cta-secondary"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-111",
+      "dataset": "extended",
+      "lookupId": "print-label",
+      "title": "Print label removed, heals to Print invoice",
+      "category": "application-evolution",
+      "subcategory": "feature-removal",
+      "application": "depot",
+      "page": "label-printing",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Shipment#printLabel",
+      "interactionSequence": [
+        "Open label-printing",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.pl"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".sh1"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-112",
+      "dataset": "extended",
+      "lookupId": "print-label",
+      "title": "Print label removed, heals to Email label",
+      "category": "application-evolution",
+      "subcategory": "feature-removal",
+      "application": "depot",
+      "page": "label-printing",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Shipment#printLabel",
+      "interactionSequence": [
+        "Open label-printing",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.pl"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".sh2"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-113",
+      "dataset": "extended",
+      "lookupId": "send-fax",
+      "title": "Fax replaced by email",
+      "category": "application-evolution",
+      "subcategory": "feature-replacement",
+      "application": "depot",
+      "page": "quote-sending",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "QuotePage#sendByFax",
+      "interactionSequence": [
+        "Open quote-sending",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.fax"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".q-mail"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-114",
+      "dataset": "extended",
+      "lookupId": "extend-hire",
+      "title": "Whole page redesigned, Extend kept",
+      "category": "application-evolution",
+      "subcategory": "redesign",
+      "application": "depot",
+      "page": "redesigned-hire",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HirePage#extend",
+      "interactionSequence": [
+        "Open redesigned-hire",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "extend"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".x-extend"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-115",
+      "dataset": "extended",
+      "lookupId": "extend-hire",
+      "title": "Extend heals to End hire",
+      "category": "application-evolution",
+      "subcategory": "redesign",
+      "application": "depot",
+      "page": "redesigned-hire",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HirePage#extend",
+      "interactionSequence": [
+        "Open redesigned-hire",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "id",
+        "value": "extend"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".x-end"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-116",
+      "dataset": "extended",
+      "lookupId": "hire-deposit",
+      "title": "Table cell becomes a definition list value",
+      "category": "application-evolution",
+      "subcategory": "markup-change",
+      "application": "depot",
+      "page": "redesigned-hire",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HirePage#deposit",
+      "interactionSequence": [
+        "Open redesigned-hire",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "td.dep"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "dd.v2"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-117",
+      "dataset": "extended",
+      "lookupId": "hire-deposit",
+      "title": "Deposit heals to the customer name",
+      "category": "application-evolution",
+      "subcategory": "markup-change",
+      "application": "depot",
+      "page": "redesigned-hire",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "HirePage#deposit",
+      "interactionSequence": [
+        "Open redesigned-hire",
+        "Read the text of the element under test"
+      ],
+      "setup": [],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "td.dep"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "dd.v1"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-118",
+      "dataset": "extended",
+      "lookupId": "menu-hires",
+      "title": "Navigation moves into a collapsible menu",
+      "category": "application-evolution",
+      "subcategory": "responsive",
+      "application": "depot",
+      "page": "responsive-menu",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "MainMenu#openHires",
+      "interactionSequence": [
+        "Open responsive-menu",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.top-hires"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".mi:nth-of-type(2)"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-119",
+      "dataset": "extended",
+      "lookupId": "menu-hires",
+      "title": "Hires heals to Invoices by position",
+      "category": "application-evolution",
+      "subcategory": "responsive",
+      "application": "depot",
+      "page": "responsive-menu",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "MainMenu#openHires",
+      "interactionSequence": [
+        "Open responsive-menu",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "a.top-hires"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".mi:nth-of-type(1)"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-120",
+      "dataset": "extended",
+      "lookupId": "submit-request",
+      "title": "Submit looks the same but now pays",
+      "category": "advanced",
+      "subcategory": "same-identity-changed-behaviour",
+      "application": "depot",
+      "page": "submit-meaning",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "RequestForm#submit",
+      "interactionSequence": [
+        "Open submit-meaning",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.sub"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".r-submit"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-121",
+      "dataset": "extended",
+      "lookupId": "submit-request",
+      "title": "The old function lives under a new label",
+      "category": "advanced",
+      "subcategory": "different-identity-equivalent-behaviour",
+      "application": "depot",
+      "page": "submit-meaning",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "RequestForm#submit",
+      "interactionSequence": [
+        "Open submit-meaning",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.sub"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".r-draft"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-122",
+      "dataset": "extended",
+      "lookupId": "confirm-cash",
+      "title": "Identical button in the same position confirms another step",
+      "category": "advanced",
+      "subcategory": "visually-identical",
+      "application": "depot",
+      "page": "twin-confirm",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CloseDay#confirmCash",
+      "interactionSequence": [
+        "Open twin-confirm",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.k1"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".step:nth-of-type(1) .z"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-123",
+      "dataset": "extended",
+      "lookupId": "confirm-cash",
+      "title": "Identical button moved to position two",
+      "category": "advanced",
+      "subcategory": "visually-identical",
+      "application": "depot",
+      "page": "twin-confirm",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "CloseDay#confirmCash",
+      "interactionSequence": [
+        "Open twin-confirm",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.k1"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".step:nth-of-type(2) .z"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-124",
+      "dataset": "extended",
+      "lookupId": "sign-out",
+      "title": "Sign out renamed to Exit",
+      "category": "advanced",
+      "subcategory": "different-identity-equivalent-behaviour",
+      "application": "depot",
+      "page": "session-exit",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "UserMenu#signOut",
+      "interactionSequence": [
+        "Open session-exit",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.so"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".u2"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-125",
+      "dataset": "extended",
+      "lookupId": "sign-out",
+      "title": "Sign out heals to Switch user",
+      "category": "advanced",
+      "subcategory": "correct-looking-wrong-effect",
+      "application": "depot",
+      "page": "session-exit",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "UserMenu#signOut",
+      "interactionSequence": [
+        "Open session-exit",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.so"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": ".u1"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-126",
+      "dataset": "extended",
+      "lookupId": "book-saw",
+      "title": "Layout, order, class and label all change",
+      "category": "advanced",
+      "subcategory": "multiple-changes",
+      "application": "depot",
+      "page": "multi-change",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolTable#bookTileSaw",
+      "interactionSequence": [
+        "Open multi-change",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "tr:nth-child(1) .bk"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-of-type(2) .b"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-127",
+      "dataset": "extended",
+      "lookupId": "book-saw",
+      "title": "Same changes, healed by position",
+      "category": "advanced",
+      "subcategory": "multiple-changes",
+      "application": "depot",
+      "page": "multi-change",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ToolTable#bookTileSaw",
+      "interactionSequence": [
+        "Open multi-change",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "tr:nth-child(1) .bk"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-of-type(1) .b"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-128",
+      "dataset": "extended",
+      "lookupId": "activate-spring",
+      "title": "Row removed, heals to the remaining row",
+      "category": "application-evolution",
+      "subcategory": "removed-target",
+      "application": "depot",
+      "page": "discount-codes",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "Discounts#activateSpring",
+      "interactionSequence": [
+        "Open discount-codes",
+        "Click the element under test"
+      ],
+      "setup": [],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": "button.on1"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "li:nth-child(1) .tg"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-129",
+      "dataset": "extended",
+      "lookupId": "login-error",
+      "title": "Error text heals to the real error box",
+      "category": "advanced",
+      "subcategory": "counterfactual",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "LoginPage#errorText",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"not-the-password\" into #password",
+        "Click #login-button",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "not-the-password"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          }
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".error-message"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "div.form-alert"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-130",
+      "dataset": "extended",
+      "lookupId": "login-error",
+      "title": "Error text heals to the inner form",
+      "category": "advanced",
+      "subcategory": "counterfactual",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "LoginPage#errorText",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"not-the-password\" into #password",
+        "Click #login-button",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "not-the-password"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          }
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "css",
+        "value": ".error-message"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "form#sign-in-form"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-131",
+      "dataset": "extended",
+      "lookupId": "torque-label",
+      "title": "Torque wrench label heals to its own button",
+      "category": "advanced",
+      "subcategory": "counterfactual",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#buttonLabel",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-child(1) > button"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-132",
+      "dataset": "extended",
+      "lookupId": "torque-label",
+      "title": "Torque wrench label heals to the socket set button",
+      "category": "advanced",
+      "subcategory": "counterfactual",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#buttonLabel",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+        "Click //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+        "Read the text of the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(1) > button"
+            }
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "xpath",
+              "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]"
+            },
+            "v2": {
+              "by": "css",
+              "value": "article:nth-child(2) > button"
+            }
+          }
+        }
+      ],
+      "action": "read",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-child(2) > button"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-133",
+      "dataset": "extended",
+      "lookupId": "torque-add",
+      "title": "Tie broken towards the socket set",
+      "category": "advanced",
+      "subcategory": "counterfactual",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#addToCart",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-child(2) > button"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    },
+    {
+      "id": "EXT-134",
+      "dataset": "extended",
+      "lookupId": "torque-add",
+      "title": "Tie broken towards the spirit level",
+      "category": "advanced",
+      "subcategory": "counterfactual",
+      "application": "toolbox-shop",
+      "page": "index.html",
+      "releases": {
+        "original": "v1",
+        "modified": "v2"
+      },
+      "pageObjectMethod": "ProductCard#addToCart",
+      "interactionSequence": [
+        "Open index.html",
+        "Type \"alex@example.com\" into #email",
+        "Type \"Healing#2026\" into #password",
+        "Click #login-button",
+        "Click the element under test"
+      ],
+      "setup": [
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "email"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-email"
+            }
+          },
+          "value": "alex@example.com"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "password"
+            },
+            "v2": {
+              "by": "id",
+              "value": "user-password"
+            }
+          },
+          "value": "Healing#2026"
+        },
+        {
+          "action": "click",
+          "target": {
+            "v1": {
+              "by": "id",
+              "value": "login-button"
+            },
+            "v2": {
+              "by": "id",
+              "value": "sign-in-button"
+            }
+          },
+          "expectUrl": "/products.html"
+        }
+      ],
+      "action": "click",
+      "followUp": [],
+      "originalLocator": {
+        "by": "xpath",
+        "value": "//div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]"
+      },
+      "proposedLocator": {
+        "by": "css",
+        "value": "article:nth-child(3) > button"
+      },
+      "proposalSource": "synthetic",
+      "healenium": null
+    }
+  ]
+}
