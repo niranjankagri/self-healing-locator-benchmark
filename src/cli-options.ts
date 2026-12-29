@@ -54,7 +54,8 @@ Options
   --check                record: compare with the committed baselines instead of replacing them
   --accept               benchmark: store the verdicts as reviewed; live: store the proposals as recorded;
                          report: also write docs/BENCHMARK_RESULTS.md; evidence: store the extract;
-                         compare: write the published report
+                         compare: publish the reviewed summary
+  --reviewed <sha256>    compare --accept: checksum of the public summary a person has read
   --artifact <zip>       evidence: the downloaded output-chromium.zip
   --submission <folder>  compare: folder with submission.json (default: evaluations/healguard-original-18)
   --port <n>             serve: port of the dashboard (default 5190)
@@ -79,6 +80,7 @@ export interface CliOptions extends Settings {
   port: number;
   artifact: string | null;
   submission: string | null;
+  reviewed: string | null;
 }
 
 export class UsageError extends Error {}
@@ -123,6 +125,7 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
         'keep-backend': { type: 'boolean', default: false },
         artifact: { type: 'string' },
         submission: { type: 'string' },
+        reviewed: { type: 'string' },
       },
     });
   } catch (error) {
@@ -163,5 +166,6 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
     port: positive('port', values.port),
     artifact: values.artifact ?? null,
     submission: values.submission ?? null,
+    reviewed: values.reviewed ?? null,
   };
 }

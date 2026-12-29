@@ -1,15 +1,17 @@
-import { classify, computeMetrics, type Decision, type Metrics } from '../metrics/metrics.ts';
+import { classify, computeMetrics, ratio, type Decision, type Metrics } from '../metrics/metrics.ts';
 import type { CaseInput, Classification, GroundTruth, Verdict } from '../models/types.ts';
 import {
   STATUS,
+  type Agreement,
   type Comparison,
   type ErrorLists,
-  type ExternalEntry,
   type ExternalFormat,
   type Reference,
   type Relation,
+  type ResolvedRow,
   type ScenarioComparison,
   type Side,
+  type Status,
   type Submission,
 } from './model.ts';
 
@@ -23,20 +25,6 @@ const side = (truth: Classification, verdict: Verdict, reasons: string[]): Side 
 });
 
 const isRight = (s: Side): boolean => s.outcome === 'TP' || s.outcome === 'TN';
-
-/** The one verdict the entries of a scenario agree on, or why there is none. */
-function settle(entries: ExternalEntry[]): { entry: ExternalEntry | null; note: string | null } {
-  if (!entries.length) return { entry: null, note: 'not in the external results' };
-  const verdicts = entries.filter((e) => e.state === 'verified');
-  const distinct = [...new Set(verdicts.map((e) => e.verdict))];
-  if (distinct.length > 1) {
-    return { entry: null, note: `the external results contradict each other: ${distinct.join(', ')}` };
-  }
-  if (verdicts[0]) return { entry: verdicts[0], note: null };
-  return entries.some((e) => e.state === 'recorded-only')
-    ? { entry: null, note: 'the element was only recorded, not checked' }
-    : { entry: null, note: 'the external evaluation gave no verdict' };
-}
 
 function relate(benchmark: Side, external: Side | null): Relation {
   if (!external) return 'not-compared';
@@ -68,19 +56,41 @@ function errorsOf(rows: ScenarioComparison[], pick: (r: ScenarioComparison) => S
 }
 
 /** Facts that differ between the two evaluations. Reported, never used to change a verdict. */
-function conditions(reference: Reference, submission: Submission): string[] {
-  const { run } = reference;
+function conditions({ run }: Reference, { tool, environment }: Submission): string[] {
   const notes: string[] = [];
   const ours = run.dependencies.healguard;
-  if (submission.tool && submission.tool.version !== ours) {
-    notes.push(`HealGuard ${submission.tool.version} instead of ${ours}`);
-  }
-  if (submission.tool?.commit) notes.push(`HealGuard built from commit ${submission.tool.commit}`);
-  const browser = submission.environment?.browser;
+  if (tool && tool.version !== ours) notes.push(`HealGuard ${tool.version} instead of ${ours}`);
+  if (tool?.commit) notes.push(`HealGuard built from commit ${tool.commit}`);
+  const browser = environment?.browser;
   const own = `${run.browser.name} ${run.browser.version}`;
   if (!browser) notes.push('the external browser is not known');
   else if (browser.toLowerCase() !== own) notes.push(`browser ${browser} instead of ${own}`);
   return notes;
+}
+
+function agreementOf(scenarios: ScenarioComparison[]): Agreement {
+  const compared = scenarios.filter((s) => s.external);
+  const count = (relation: Relation): number => scenarios.filter((s) => s.relation === relation).length;
+  const cell = (ours: Verdict, theirs: Verdict): number =>
+    compared.filter((s) => s.benchmark.verdict === ours && s.external?.verdict === theirs).length;
+  return {
+    coverage: ratio(compared.length, scenarios.length),
+    equal: ratio(count('agree'), compared.length),
+    opposite: count('opposite'),
+    certainty: count('certainty'),
+    table: Object.fromEntries(
+      VERDICTS.map((ours) => [
+        ours,
+        Object.fromEntries(VERDICTS.map((theirs) => [theirs, cell(ours, theirs)])),
+      ]),
+    ) as Agreement['table'],
+  };
+}
+
+function statusOf(external: ComparisonInput['external'], synthetic: boolean, compared: number): Status {
+  if (!external) return STATUS.awaiting;
+  if (!compared) return STATUS.incomplete;
+  return synthetic ? STATUS.synthetic : STATUS.compared;
 }
 
 export interface ComparisonInput {
@@ -88,7 +98,7 @@ export interface ComparisonInput {
   reference: Reference;
   cases: CaseInput[];
   truths: GroundTruth[];
-  external: { format: ExternalFormat; byScenario: Map<string, ExternalEntry[]> } | null;
+  external: { format: ExternalFormat; rows: ResolvedRow[] } | null;
 }
 
 export function compareResults(input: ComparisonInput): Comparison {
@@ -100,72 +110,50 @@ export function compareResults(input: ComparisonInput): Comparison {
     const truth = truths.get(own.scenarioId);
     const title = cases.get(own.scenarioId)?.title;
     if (!truth || !title) throw new Error(`${own.scenarioId} is in the reference but not in the dataset`);
-    const entries = external?.byScenario.get(own.scenarioId) ?? [];
-    const { entry, note } = settle(entries);
+    const rows = external?.rows.filter((r) => r.scenarioId === own.scenarioId) ?? [];
+    // Contradictory verdicts were refused before, so all comparable rows say the same
+    const comparable = rows.filter((r) => r.exclusion === null);
+    const [first] = comparable;
     const benchmark = side(truth, own.verdict, own.reasons);
-    const theirs = entry?.verdict ? side(truth, entry.verdict, entry.reasons) : null;
+    const theirs = first?.entry.verdict ? side(truth, first.entry.verdict, first.entry.reasons) : null;
     const decided = theirs !== null && isRight(benchmark) !== isRight(theirs);
+    const excluded = [...new Set(rows.flatMap((r) => r.exclusion ?? []))];
     return {
       scenarioId: own.scenarioId,
       title,
       truth,
       benchmark,
       external: theirs,
-      observations: entries.length,
+      observations: comparable.length,
+      basis: first?.basis ?? null,
       relation: relate(benchmark, theirs),
       sameReasons: theirs && theirs.reasons.join('\n') === benchmark.reasons.join('\n'),
       supportedByLabel: decided ? (isRight(benchmark) ? 'benchmark' : 'external') : null,
-      note: external ? note : null,
+      exclusions: !external || theirs ? [] : excluded.length ? excluded : ['missing'],
     };
   });
 
   const common = scenarios.filter((s) => s.external);
-  const count = (relation: Relation): number => scenarios.filter((s) => s.relation === relation).length;
-  const cell = (ours: Verdict, theirs: Verdict): number =>
-    common.filter((s) => s.benchmark.verdict === ours && s.external?.verdict === theirs).length;
-
+  const synthetic = submission.origin === 'synthetic';
   return {
-    schemaVersion: '1.0.0',
     id: submission.id,
-    status:
-      submission.origin === 'synthetic' ? STATUS.synthetic : external ? STATUS.compared : STATUS.awaiting,
-    subject: submission.subject,
-    reference: { run: reference.run, artifact: reference.artifact, dataset: reference.dataset },
-    external:
-      external && submission.raw
-        ? {
-            evaluator: submission.evaluator,
-            executedAt: submission.executedAt,
-            tool: submission.tool,
-            environment: submission.environment,
-            format: external.format,
-            rawSha256: submission.raw.sha256,
-            outOfScope: submission.outOfScope,
-          }
-        : null,
+    status: statusOf(external, synthetic, common.length),
+    synthetic,
+    reference,
+    external: external && { submission, ...external },
     conditions: external ? conditions(reference, submission) : [],
     scenarios,
-    agreement: external && {
-      compared: common.length,
-      agree: count('agree'),
-      opposite: count('opposite'),
-      certainty: count('certainty'),
-      notCompared: count('not-compared'),
-      table: Object.fromEntries(
-        VERDICTS.map((ours) => [
-          ours,
-          Object.fromEntries(VERDICTS.map((theirs) => [theirs, cell(ours, theirs)])),
-        ]),
-      ) as Record<Verdict, Record<Verdict, number>>,
-    },
+    agreement: external && agreementOf(scenarios),
     benchmark: {
       all: metricsOf(scenarios, (s) => s.benchmark),
       errors: errorsOf(scenarios, (s) => s.benchmark),
     },
-    common: external && {
-      benchmark: metricsOf(common, (s) => s.benchmark),
-      external: metricsOf(common, (s) => s.external),
-      errors: errorsOf(common, (s) => s.external),
-    },
+    common: common.length
+      ? {
+          benchmark: metricsOf(common, (s) => s.benchmark),
+          external: metricsOf(common, (s) => s.external),
+          errors: errorsOf(common, (s) => s.external),
+        }
+      : null,
   };
 }

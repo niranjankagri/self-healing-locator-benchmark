@@ -36,6 +36,7 @@
     "report": "node src/cli.ts report",
     "report:serve": "node src/cli.ts serve",
     "compare": "node src/cli.ts compare",
+    "compare:private": "node src/cli.ts compare --submission private/external",
     "compare:demo": "node src/cli.ts compare --submission tests/fixtures/external/synthetic-demo",
     "evidence": "node src/cli.ts evidence",
     "examples:healguard": "node scripts/healguard-examples.ts",

@@ -1,12 +1,13 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "id": "healguard-original-18",
   "status": "Awaiting external evaluation results",
+  "synthetic": false,
   "subject": {
     "repository": "https://github.com/niranjankagri/healenium-self-healing-tests",
     "commit": "3eb32e3e96f61ebe0d763969094b148210be61f2"
   },
-  "reference": {
+  "benchmark": {
     "run": {
       "url": "https://github.com/niranjankagri/self-healing-locator-benchmark/actions/runs/52470985613",
       "commit": "9d516f21c2fcb70f32a13f57494173af29213d54",
@@ -38,8 +39,8 @@
       "groundTruth": "429d5c05c0e84c658f0b6ecd0bd7ac99925459767053bc86172f6635acf41f79"
     }
   },
-  "external": null,
-  "conditions": [],
+  "externalVersion": null,
+  "rowsOutOfScope": 0,
   "scenarios": [
     {
       "scenarioId": "HLM-01",
@@ -53,11 +54,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-02",
@@ -71,11 +71,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-03",
@@ -89,11 +88,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-04",
@@ -107,11 +105,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-05",
@@ -125,11 +122,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-06",
@@ -143,11 +139,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-07",
@@ -161,11 +156,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-08",
@@ -179,11 +173,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-09",
@@ -197,11 +190,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-10",
@@ -215,11 +207,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-11",
@@ -233,11 +224,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-12",
@@ -251,11 +241,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-13",
@@ -269,11 +258,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-14",
@@ -287,11 +275,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-15",
@@ -305,11 +292,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-16",
@@ -323,11 +309,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-17",
@@ -341,11 +326,10 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     },
     {
       "scenarioId": "HLM-18",
@@ -359,16 +343,15 @@
         ]
       },
       "external": null,
-      "observations": 0,
       "relation": "not-compared",
-      "sameReasons": null,
       "supportedByLabel": null,
-      "note": null
+      "confirmedByPerson": false,
+      "exclusions": []
     }
   ],
   "agreement": null,
-  "benchmark": {
-    "all": {
+  "metrics": {
+    "benchmark": {
       "counts": {
         "total": 18,
         "notApplicable": 0,
@@ -532,7 +515,10 @@
         }
       }
     },
-    "errors": {
+    "common": null
+  },
+  "errors": {
+    "benchmark": {
       "falsePositives": [
         "HLM-03",
         "HLM-10",
@@ -542,7 +528,7 @@
       "undecidedWrong": [
         "HLM-06"
       ]
-    }
-  },
-  "common": null
+    },
+    "external": null
+  }
 }

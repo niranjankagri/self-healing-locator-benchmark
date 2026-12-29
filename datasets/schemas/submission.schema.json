@@ -15,7 +15,8 @@
     "environment",
     "raw",
     "mapping",
-    "outOfScope"
+    "outOfScope",
+    "confirmed"
   ],
   "properties": {
     "$schema": {
@@ -173,10 +174,25 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "externalId",
           "scenarioId"
         ],
+        "anyOf": [
+          {
+            "required": [
+              "row"
+            ]
+          },
+          {
+            "required": [
+              "externalId"
+            ]
+          }
+        ],
         "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 1
+          },
           "externalId": {
             "type": "string",
             "minLength": 1
@@ -194,15 +210,51 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "externalId",
           "reason"
         ],
+        "anyOf": [
+          {
+            "required": [
+              "row"
+            ]
+          },
+          {
+            "required": [
+              "externalId"
+            ]
+          }
+        ],
         "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 1
+          },
           "externalId": {
             "type": "string",
             "minLength": 1
           },
           "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "confirmed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenarioId",
+          "basis"
+        ],
+        "properties": {
+          "scenarioId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
             "type": "string",
             "minLength": 1
           }

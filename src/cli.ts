@@ -7,10 +7,8 @@ import { acceptVerdicts, gateProblems, reviewProblems } from './benchmark/gates.
 import { runPerformance } from './benchmark/performance.ts';
 import { launch, runBenchmark, type RunOptions } from './benchmark/runner.ts';
 import { COMMANDS, parseCli, USAGE, UsageError, type CliOptions, type Command } from './cli-options.ts';
-import { STATUS } from './comparison/model.ts';
+import { runCompare } from './comparison/command.ts';
 import { extractReference, loadReference, REFERENCE_FILE } from './comparison/reference.ts';
-import { comparisonMarkdown } from './comparison/report.ts';
-import { DEFAULT_SUBMISSION, evaluateSubmission, SubmissionError } from './comparison/submission.ts';
 import { DATASET_DIRS, fromRoot, LIVE_PROPOSALS } from './configuration/config.ts';
 import type { DatasetName, RunResults } from './models/types.ts';
 import { buildSite, publishResults } from './reporting/build.ts';
@@ -19,7 +17,7 @@ import { consoleSummary } from './reporting/markdown.ts';
 import { serveSite } from './reporting/serve.ts';
 import { loadCases } from './scenarios/loader.ts';
 import { validateDatasets } from './scenarios/validator.ts';
-import { writeJson, writeText } from './utilities/files.ts';
+import { writeJson } from './utilities/files.ts';
 import { log } from './utilities/logger.ts';
 
 /** Prints every problem and returns the exit code. */
@@ -128,27 +126,10 @@ function evidence(options: CliOptions): number {
 }
 
 function compare(options: CliOptions): number {
-  let comparison;
-  try {
-    comparison = evaluateSubmission(options.submission ?? DEFAULT_SUBMISSION);
-  } catch (error) {
-    if (error instanceof SubmissionError) return report(error.problems, '');
-    throw error;
-  }
-  const text = comparisonMarkdown(comparison);
-  const folder = path.join(options.output, 'comparison');
-  writeJson(path.join(folder, `${comparison.id}.json`), comparison);
-  writeText(path.join(folder, `${comparison.id}.md`), text);
-  if (options.accept) {
-    if (comparison.status === STATUS.synthetic) {
-      return report(['synthetic data is never published as a result'], '');
-    }
-    writeJson(fromRoot('reports', 'comparison', `${comparison.id}.json`), comparison);
-    writeText(fromRoot('docs', 'EXTERNAL_COMPARISON.md'), text);
-  }
-  process.stdout.write(text);
-  log.info(comparison.status, { scenarios: comparison.scenarios.length });
-  return 0;
+  const { code, output, errors } = runCompare(options);
+  process.stdout.write(output);
+  for (const error of errors) log.error(error);
+  return code;
 }
 
 const HANDLERS: Record<Command, (options: CliOptions) => number | Promise<number>> = {

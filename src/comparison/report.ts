@@ -1,7 +1,16 @@
 import type { Metrics } from '../metrics/metrics.ts';
 import type { Verdict } from '../models/types.ts';
 import { number, share, table } from '../reporting/format.ts';
-import { STATUS, type Comparison, type ErrorLists, type Relation, type Side } from './model.ts';
+import {
+  STATUS,
+  type Comparison,
+  type ErrorLists,
+  type Exclusion,
+  type PublicSummary,
+  type Relation,
+  type RowSelector,
+} from './model.ts';
+import { publicSummary } from './summary.ts';
 
 const RELATION: Record<Relation, string> = {
   agree: 'agree',
@@ -10,10 +19,22 @@ const RELATION: Record<Relation, string> = {
   'not-compared': 'not compared',
 };
 
+const EXCLUSION: Record<Exclusion, string> = {
+  missing: 'not in the external results',
+  'recorded-only': 'the element was only recorded, not checked',
+  unresolved: 'the locator matched nothing',
+  'execution-error': 'the external check failed with an error',
+  'not-checked': 'the external evaluation gave no verdict',
+  'different-proposal': 'the verdict is about another proposed element',
+  'proposal-unverified': 'the results do not show which element was proposed',
+  'different-page-state': 'the page was in another state',
+  'page-state-unverified': 'the results do not show the state of the page',
+};
+
 /** Text from another person's file as plain code: no markup, link or mention in it can take effect. */
 const quoted = (text: string): string => `\`${text.replaceAll('`', "'").replace(/\s+/g, ' ')}\``;
-const verdict = (s: Side | null): string => (s ? s.verdict : '-');
 const list = (ids: string[]): string => (ids.length ? ids.join(', ') : 'none');
+const excluded = (codes: Exclusion[]): string => codes.map((c) => EXCLUSION[c]).join('; ');
 
 function metricsTable(columns: [string, Metrics][]): string {
   const row = (label: string, value: (m: Metrics) => string | number): (string | number)[] => [
@@ -45,92 +66,97 @@ const errorTable = (columns: [string, ErrorLists][]): string =>
     ],
   );
 
-function agreementSection(c: Comparison): string[] {
-  if (!c.agreement || !c.common) return [];
-  const a = c.agreement;
+function agreementSection(s: PublicSummary): string[] {
+  const { agreement: a, metrics, errors } = s;
+  if (!a) return [];
   const verdicts: Verdict[] = ['same', 'uncertain', 'different'];
-  const apart = c.scenarios.filter((s) => s.relation === 'opposite' || s.relation === 'certainty');
-  const reasons = c.scenarios.filter((s) => s.relation === 'agree' && s.sameReasons === false);
-  const open = c.scenarios.filter((s) => s.relation === 'not-compared');
+  const apart = s.scenarios.filter((x) => x.relation === 'opposite' || x.relation === 'certainty');
+  const open = s.scenarios.filter((x) => x.relation === 'not-compared');
+  const confirmed = s.scenarios.filter((x) => x.confirmedByPerson).map((x) => x.scenarioId);
   return [
     '## Agreement',
-    `${a.agree} of ${a.compared} compared scenarios have the same verdict, ${a.opposite} have opposite verdicts, and in ${a.certainty} one side is uncertain. ${a.notCompared} could not be compared.`,
     table(
-      ['Benchmark verdict', ...verdicts.map((v) => `External: ${v}`)],
-      verdicts.map((ours) => [ours, ...verdicts.map((theirs) => a.table[ours][theirs])]),
+      ['', ''],
+      [
+        ['Coverage: scenarios with a comparable verdict', share(a.coverage)],
+        ['Agreement: equal verdicts in the compared scenarios', share(a.equal)],
+        ['Opposite verdicts', a.coverage.numerator ? a.opposite : 'n/a'],
+        ['One side is uncertain', a.coverage.numerator ? a.certainty : 'n/a'],
+      ],
     ),
-    '## Disagreements',
-    apart.length
-      ? table(
-          ['Scenario', 'Label', 'Benchmark', 'External', 'Kind', 'Label supports', 'External reason'],
-          apart.map((s) => [
-            s.scenarioId,
-            s.truth,
-            verdict(s.benchmark),
-            verdict(s.external),
-            RELATION[s.relation],
-            s.supportedByLabel ?? 'neither alone',
-            quoted(s.external?.reasons.join('; ') ?? ''),
-          ]),
-        )
-      : 'None.',
-    ...(reasons.length
-      ? [`Same verdict for another reason: ${list(reasons.map((s) => s.scenarioId))}.`]
+    ...(metrics.common
+      ? [
+          table(
+            ['Benchmark verdict', ...verdicts.map((v) => `External: ${v}`)],
+            verdicts.map((ours) => [ours, ...verdicts.map((theirs) => a.table[ours][theirs])]),
+          ),
+          '## Disagreements',
+          apart.length
+            ? table(
+                ['Scenario', 'Label', 'Benchmark', 'External', 'Kind', 'Label supports'],
+                apart.map((x) => [
+                  x.scenarioId,
+                  x.truth,
+                  x.benchmark.verdict,
+                  x.external?.verdict ?? '-',
+                  RELATION[x.relation],
+                  x.supportedByLabel ?? 'neither alone',
+                ]),
+              )
+            : 'None.',
+        ]
+      : []),
+    ...(confirmed.length
+      ? [`Proposal or page state confirmed by a person, not by the file: ${list(confirmed)}.`]
       : []),
     ...(open.length
       ? [
           '## Not compared',
           table(
             ['Scenario', 'Why'],
-            open.map((s) => [s.scenarioId, s.note ?? '']),
+            open.map((x) => [x.scenarioId, excluded(x.exclusions)]),
           ),
         ]
       : []),
-    '## Both sides against the ground truth',
-    'Only scenarios that both sides evaluated.',
-    metricsTable([
-      ['Benchmark', c.common.benchmark],
-      ['External', c.common.external],
-    ]),
-    errorTable([['External', c.common.errors]]),
+    ...(metrics.common && errors.external
+      ? [
+          '## Both sides against the ground truth',
+          'Only scenarios that both sides evaluated.',
+          metricsTable([
+            ['Benchmark', metrics.common.benchmark],
+            ['External', metrics.common.external],
+          ]),
+          errorTable([['External', errors.external]]),
+        ]
+      : []),
   ];
 }
 
-function externalFacts(c: Comparison): string[][] {
-  const e = c.external;
-  if (!e) return [['External results', 'none yet']];
-  return [
-    ['Evaluator', quoted(e.evaluator ?? 'not given')],
-    ['Executed', e.executedAt ?? 'not given'],
-    ['Tool', quoted(e.tool ? `${e.tool.name} ${e.tool.version}` : 'not given')],
-    ['Raw file', `${e.format} format, SHA-256 \`${e.rawSha256}\``],
-    ['Differences in conditions', c.conditions.length ? quoted(c.conditions.join('; ')) : 'none known'],
-    ...e.outOfScope.map((o) => ['Left out', quoted(`${o.externalId}: ${o.reason}`)]),
-  ];
-}
-
-/** The comparison as a document. It has no date of its own, so the same input always gives the same text. */
-export function comparisonMarkdown(c: Comparison): string {
-  const { run, artifact, dataset } = c.reference;
-  const compared = c.external !== null;
+/** The public report. It has no date of its own, so the same input always gives the same text. */
+export function publicMarkdown(s: PublicSummary): string {
+  const { run, artifact, dataset } = s.benchmark;
+  const submitted = s.agreement !== null;
   const parts = [
     '# External HealGuard evaluation',
     'Generated by `npm run compare`; do not edit by hand.',
-    `**Status: ${c.status}**`,
-    ...(c.status === STATUS.synthetic
+    `**Status: ${s.status}**`,
+    ...(s.synthetic
       ? [
           '> The external side of this report is invented. It shows how the comparison works and says nothing about HealGuard.',
         ]
       : []),
-    ...(c.status === STATUS.awaiting
+    ...(s.status === STATUS.awaiting
       ? [
           'No external result has been received, so this report has the benchmark side only. How the comparison works: [External evaluation](EXTERNAL_EVALUATION.md).',
         ]
       : []),
+    ...(s.status === STATUS.incomplete
+      ? ['Results were received, but none of them can be compared. The reasons are listed below.']
+      : []),
     table(
       ['Source', ''],
       [
-        ['Heals under test', `${c.subject.repository} at \`${c.subject.commit}\``],
+        ['Heals under test', `${s.subject.repository} at \`${s.subject.commit}\``],
         ['Benchmark run', `${run.url} at \`${run.commit}\``],
         [
           'Benchmark conditions',
@@ -138,7 +164,11 @@ export function comparisonMarkdown(c: Comparison): string {
         ],
         ['Benchmark artifact', `${artifact.name}, SHA-256 \`${artifact.sha256}\``],
         ['Ground truth', `SHA-256 \`${dataset.groundTruth}\`, unchanged since the run`],
-        ...externalFacts(c),
+        [
+          'External results',
+          submitted ? `HealGuard ${s.externalVersion ?? '(version not stated)'}` : 'none yet',
+        ],
+        ...(s.rowsOutOfScope ? [['Rows about something else, left out', s.rowsOutOfScope]] : []),
       ],
     ),
     '## Scenarios',
@@ -148,26 +178,84 @@ export function comparisonMarkdown(c: Comparison): string {
         'Heal',
         'Label',
         'Benchmark',
-        ...(compared ? ['External', 'Result'] : []),
+        ...(submitted ? ['External', 'Result'] : []),
         'Benchmark reason',
       ],
-      c.scenarios.map((s) => [
-        s.scenarioId,
-        s.title,
-        s.truth,
-        `${s.benchmark.verdict} (${s.benchmark.outcome})`,
-        ...(compared
-          ? [s.external ? `${s.external.verdict} (${s.external.outcome})` : '-', RELATION[s.relation]]
+      s.scenarios.map((x) => [
+        x.scenarioId,
+        x.title,
+        x.truth,
+        `${x.benchmark.verdict} (${x.benchmark.outcome})`,
+        ...(submitted
+          ? [x.external ? `${x.external.verdict} (${x.external.outcome})` : '-', RELATION[x.relation]]
           : []),
-        quoted(s.benchmark.reasons.join('; ')),
+        quoted(x.benchmark.reasons.join('; ')),
       ]),
     ),
     'TP: wrong repair rejected. FN: wrong repair accepted. FP: correct repair rejected. TN: correct repair accepted.',
-    ...agreementSection(c),
+    ...agreementSection(s),
     '## Benchmark side on all scenarios',
-    metricsTable([['Benchmark', c.benchmark.all]]),
-    errorTable([['Benchmark', c.benchmark.errors]]),
+    metricsTable([['Benchmark', s.metrics.benchmark]]),
+    errorTable([['Benchmark', s.errors.benchmark]]),
     'The scenarios come from one small shop and only 2 of the 18 heals are wrong. The shares describe these scenarios and are not failure rates.',
   ];
   return `${parts.join('\n\n')}\n`;
+}
+
+const rowsOf = (s: RowSelector): string => [s.row && `row ${s.row}`, s.externalId].filter(Boolean).join(', ');
+
+/** The public report plus everything the external file says. Private, unless the data is invented. */
+export function detailedMarkdown(c: Comparison): string {
+  if (!c.external) return publicMarkdown(publicSummary(c));
+  const { submission: s, format, rows } = c.external;
+  const reasons = c.scenarios.filter((x) => x.relation === 'agree' && x.sameReasons === false);
+  const parts = [
+    publicMarkdown(publicSummary(c)).trimEnd(),
+    '# Details of the submission',
+    c.synthetic ? 'Invented data.' : '**Private: do not publish this part.**',
+    table(
+      ['Source', ''],
+      [
+        ['Evaluator', quoted(s.evaluator ?? 'not given')],
+        ['Executed', quoted(s.executedAt ?? 'not given')],
+        ['Tool', quoted(s.tool ? `${s.tool.name} ${s.tool.version}` : 'not given')],
+        ['Raw file', quoted(`${format} format, SHA-256 ${s.raw?.sha256}`)],
+        ['Differences in conditions', c.conditions.length ? quoted(c.conditions.join('; ')) : 'none known'],
+        ...s.outOfScope.map((o) => ['Left out', quoted(`${rowsOf(o)}: ${o.reason}`)]),
+        ...s.confirmed.map((o) => ['Confirmed', quoted(`${o.scenarioId}: ${o.basis}`)]),
+      ],
+    ),
+    `Same verdict for another reason: ${list(reasons.map((x) => x.scenarioId))}.`,
+    table(
+      ['Row', 'Native id', 'Caller', 'Old locator', 'Proposed locator', 'Scenario', 'Verdict', 'Reason'],
+      rows.map(({ entry: e, scenarioId, exclusion }) => [
+        e.row,
+        quoted(e.nativeId ?? '-'),
+        quoted(e.caller ?? '-'),
+        quoted(e.originalLocator ?? '-'),
+        quoted(e.proposedLocator ?? '-'),
+        scenarioId ?? 'out of scope',
+        exclusion ? `not compared: ${EXCLUSION[exclusion]}` : (e.verdict ?? '-'),
+        quoted(e.reasons.join('; ')),
+      ]),
+    ),
+  ];
+  return `${parts.join('\n\n')}\n`;
+}
+
+/** What the console shows for a private import: a status, counts and a checksum. */
+export function shortSummary(c: Comparison, checksum: string): string {
+  const a = c.agreement;
+  if (!a) return `${c.status}\n`;
+  const why = new Map<Exclusion, number>();
+  for (const code of c.scenarios.flatMap((s) => s.exclusions)) why.set(code, (why.get(code) ?? 0) + 1);
+  return [
+    c.status,
+    `Coverage: ${share(a.coverage)}`,
+    `Agreement: ${share(a.equal)}`,
+    `Not compared: ${[...why].map(([code, n]) => `${code} ${n}`).join(', ') || 'none'}`,
+    `Checksum of the public summary: ${checksum}`,
+    'The full comparison is beside the submission. Keep it private.',
+    '',
+  ].join('\n');
 }

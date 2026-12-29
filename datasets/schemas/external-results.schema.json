@@ -14,13 +14,68 @@
           "items": {
             "type": "object",
             "required": [
-              "id",
               "verdict"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "id"
+                ]
+              },
+              {
+                "required": [
+                  "caller",
+                  "originalLocator",
+                  "proposedLocator"
+                ]
+              }
             ],
             "properties": {
               "id": {
                 "type": "string",
                 "minLength": 1
+              },
+              "caller": {
+                "type": "string",
+                "minLength": 1
+              },
+              "originalLocator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "proposedLocator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "before": {
+                "type": "object",
+                "required": [
+                  "role",
+                  "name"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "after": {
+                "type": "object",
+                "required": [
+                  "role",
+                  "name"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
               },
               "verdict": {
                 "enum": [
@@ -39,6 +94,24 @@
               "score": {
                 "type": [
                   "number",
+                  "null"
+                ]
+              },
+              "recorded": {
+                "type": "boolean"
+              },
+              "status": {
+                "enum": [
+                  "completed",
+                  "recorded-only",
+                  "unresolved",
+                  "execution-error",
+                  "not-checked"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
                   "null"
                 ]
               }
@@ -101,6 +174,21 @@
               },
               "score": {
                 "type": "number"
+              },
+              "status": {
+                "enum": [
+                  "completed",
+                  "recorded-only",
+                  "unresolved",
+                  "execution-error",
+                  "not-checked"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             }
           }
@@ -157,7 +245,8 @@
                 "enum": [
                   "same",
                   "different",
-                  "uncertain"
+                  "uncertain",
+                  null
                 ]
               },
               "healguard_reasons": {
@@ -165,6 +254,39 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "original": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "healenium_picked": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "healenium_healed": {
+                "type": "boolean"
+              },
+              "recorded": {
+                "type": "boolean"
+              },
+              "status": {
+                "enum": [
+                  "completed",
+                  "recorded-only",
+                  "unresolved",
+                  "execution-error",
+                  "not-checked"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             }
           }

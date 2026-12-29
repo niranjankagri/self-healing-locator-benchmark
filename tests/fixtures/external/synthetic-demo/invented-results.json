@@ -3,6 +3,17 @@
   "results": [
     {
       "id": "HLM-01",
+      "caller": "LoginPage#submit",
+      "originalLocator": "By.id: email",
+      "proposedLocator": "By.cssSelector: input#user-email",
+      "before": {
+        "role": "textbox",
+        "name": "email"
+      },
+      "after": {
+        "role": "textbox",
+        "name": "email"
+      },
       "verdict": "uncertain",
       "reasons": [
         "invented reason"
@@ -10,6 +21,17 @@
     },
     {
       "id": "HLM-02",
+      "caller": "LoginPage#submit",
+      "originalLocator": "By.id: password",
+      "proposedLocator": "By.cssSelector: input#user-password",
+      "before": {
+        "role": "textbox",
+        "name": "password"
+      },
+      "after": {
+        "role": "textbox",
+        "name": "password"
+      },
       "verdict": "uncertain",
       "reasons": [
         "invented reason"
@@ -17,6 +39,17 @@
     },
     {
       "id": "HLM-03",
+      "caller": "LoginPage#submit",
+      "originalLocator": "By.id: login-button",
+      "proposedLocator": "By.cssSelector: button#sign-in-button",
+      "before": {
+        "role": "button",
+        "name": "log in"
+      },
+      "after": {
+        "role": "button",
+        "name": "sign in"
+      },
       "verdict": "uncertain",
       "reasons": [
         "invented reason"
@@ -24,6 +57,17 @@
     },
     {
       "id": "HLM-04",
+      "caller": "ProductCard#addToCart",
+      "originalLocator": "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+      "proposedLocator": "By.cssSelector: html > body > main > section > div > article:nth-child(1) > button",
+      "before": {
+        "role": "button",
+        "name": "add to cart"
+      },
+      "after": {
+        "role": "button",
+        "name": "add to basket"
+      },
       "verdict": "uncertain",
       "reasons": [
         "invented reason"
@@ -31,13 +75,33 @@
     },
     {
       "id": "HLM-05",
+      "caller": "ProductCard#addToCart",
+      "originalLocator": "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Socket set']]/button[contains(@class,'add-to-cart')]",
+      "proposedLocator": "By.cssSelector: html > body > main > section > div > article:nth-child(2) > button",
+      "before": {
+        "role": "button",
+        "name": "add to cart"
+      },
+      "after": {
+        "role": "button",
+        "name": "add to basket"
+      },
       "verdict": "different",
       "reasons": [
         "invented reason"
       ]
     },
     {
-      "id": "LoginPage#errorText",
+      "id": "invented-login-error",
+      "proposedLocator": "By.cssSelector: div.card",
+      "before": {
+        "role": "",
+        "name": "email or password is wrong."
+      },
+      "after": {
+        "role": "",
+        "name": "welcome back email password sign in email or password is wrong."
+      },
       "verdict": "different",
       "reasons": [
         "invented reason"
@@ -45,6 +109,17 @@
     },
     {
       "id": "HLM-07",
+      "caller": "HeaderComponent#cartCount",
+      "originalLocator": "By.cssSelector: .cart-count",
+      "proposedLocator": "By.cssSelector: span.basket-badge",
+      "before": {
+        "role": "",
+        "name": "2"
+      },
+      "after": {
+        "role": "",
+        "name": "2"
+      },
       "verdict": "same",
       "reasons": [
         "invented reason"
@@ -52,6 +127,17 @@
     },
     {
       "id": "HLM-08",
+      "caller": "ProductCard#priceLabel",
+      "originalLocator": "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/p[@class='price']",
+      "proposedLocator": "By.cssSelector: html > body > main > section > div > article:nth-child(1) > p",
+      "before": {
+        "role": "",
+        "name": "€49.00"
+      },
+      "after": {
+        "role": "",
+        "name": "€49.00"
+      },
       "verdict": "same",
       "reasons": [
         "invented reason"
@@ -59,6 +145,17 @@
     },
     {
       "id": "HLM-09",
+      "caller": "ProductCard#priceLabel",
+      "originalLocator": "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Spirit level']]/p[@class='price']",
+      "proposedLocator": "By.cssSelector: html > body > main > section > div > article:nth-child(3) > p",
+      "before": {
+        "role": "",
+        "name": "€12.25"
+      },
+      "after": {
+        "role": "",
+        "name": "€12.25"
+      },
       "verdict": "same",
       "reasons": [
         "invented reason"
@@ -66,13 +163,35 @@
     },
     {
       "id": "HLM-10",
+      "caller": "HeaderComponent#logOut",
+      "originalLocator": "By.id: logout",
+      "proposedLocator": "By.cssSelector: button#sign-out",
+      "before": {
+        "role": "button",
+        "name": "log out"
+      },
+      "after": {
+        "role": "button",
+        "name": "sign out"
+      },
       "verdict": "different",
       "reasons": [
         "invented reason"
       ]
     },
     {
-      "id": "HLM-11",
+      "id": "invented-torque-label",
+      "caller": "ProductCard#buttonLabel",
+      "originalLocator": "By.xpath: //div[@class='product-card'][h3[@class='product-name' and normalize-space()='Torque wrench']]/button[contains(@class,'add-to-cart')]",
+      "proposedLocator": "By.cssSelector: html > body > main > section > div > article:nth-child(3) > button",
+      "before": {
+        "role": "button",
+        "name": "in cart"
+      },
+      "after": {
+        "role": "button",
+        "name": "add to basket"
+      },
       "verdict": "same",
       "reasons": [
         "invented reason"
@@ -80,6 +199,17 @@
     },
     {
       "id": "HLM-12",
+      "caller": "HeaderComponent#openCart",
+      "originalLocator": "By.cssSelector: a.cart-link",
+      "proposedLocator": "By.cssSelector: a",
+      "before": {
+        "role": "link",
+        "name": "cart 2"
+      },
+      "after": {
+        "role": "link",
+        "name": "basket 2"
+      },
       "verdict": "uncertain",
       "reasons": [
         "invented reason"
@@ -87,20 +217,37 @@
     },
     {
       "id": "HLM-13",
+      "caller": "CartPage#itemName",
+      "originalLocator": "By.cssSelector: #cart-items tr.cart-row:nth-of-type(1) td.item-name",
+      "proposedLocator": "By.cssSelector: html > body > main > table > tbody > tr:nth-child(1) > td:nth-child(1)",
+      "before": {
+        "role": "cell",
+        "name": "torque wrench"
+      },
+      "after": {
+        "role": "cell",
+        "name": "torque wrench"
+      },
       "verdict": "same",
       "reasons": [
         "invented reason"
-      ]
-    },
-    {
-      "id": "HLM-13",
-      "verdict": "different",
-      "reasons": [
-        "invented reason"
-      ]
+      ],
+      "status": "execution-error",
+      "error": "invented error"
     },
     {
       "id": "HLM-15",
+      "caller": "CartPage#total",
+      "originalLocator": "By.id: cart-total",
+      "proposedLocator": "By.cssSelector: strong#basket-total",
+      "before": {
+        "role": "",
+        "name": "€84.50"
+      },
+      "after": {
+        "role": "",
+        "name": "€84.50"
+      },
       "verdict": "uncertain",
       "reasons": [
         "invented reason"
@@ -108,6 +255,17 @@
     },
     {
       "id": "HLM-16",
+      "caller": "CartPage#checkout",
+      "originalLocator": "By.id: checkout",
+      "proposedLocator": "By.cssSelector: button#place-order",
+      "before": {
+        "role": "button",
+        "name": "checkout"
+      },
+      "after": {
+        "role": "button",
+        "name": "place order"
+      },
       "verdict": "different",
       "reasons": [
         "invented reason"
@@ -115,6 +273,17 @@
     },
     {
       "id": "HLM-17",
+      "caller": "ConfirmationPage#heading",
+      "originalLocator": "By.id: order-confirmation",
+      "proposedLocator": "By.cssSelector: h1#thank-you",
+      "before": {
+        "role": "heading",
+        "name": "thank you for your order"
+      },
+      "after": {
+        "role": "heading",
+        "name": "thank you for your order"
+      },
       "verdict": "same",
       "reasons": [
         "invented reason"
@@ -122,8 +291,22 @@
     },
     {
       "id": "HLM-18",
+      "caller": "ConfirmationPage#orderNumber",
+      "originalLocator": "By.id: order-number",
+      "proposedLocator": "By.cssSelector: strong#order-ref",
+      "before": {
+        "role": "",
+        "name": "hs-1014"
+      },
+      "after": {
+        "role": "",
+        "name": "hs-1014"
+      },
       "verdict": null,
-      "reasons": []
+      "reasons": [
+        "invented reason"
+      ],
+      "status": "unresolved"
     },
     {
       "id": "demo-extra",

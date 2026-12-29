@@ -19,11 +19,11 @@
   },
   "raw": {
     "file": "invented-results.json",
-    "sha256": "07d1e31484ab57c8e9f31002f79e2a4fce37581b5bba18cc762d7055f407b183"
+    "sha256": "ee7740a8e759d6cbb413fb5dc5fa36a8df5ffcd673a83c56e06361e3211cf655"
   },
   "mapping": [
     {
-      "externalId": "LoginPage#errorText",
+      "externalId": "invented-login-error",
       "scenarioId": "HLM-06"
     }
   ],
@@ -32,5 +32,6 @@
       "externalId": "demo-extra",
       "reason": "shows how an entry is left out"
     }
-  ]
+  ],
+  "confirmed": []
 }

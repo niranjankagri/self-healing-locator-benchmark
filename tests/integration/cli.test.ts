@@ -1,11 +1,13 @@
 import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import type { Submission } from '../../src/comparison/model.ts';
 import { fromRoot } from '../../src/configuration/config.ts';
 import type { RunResults } from '../../src/models/types.ts';
-import { readJson } from '../../src/utilities/files.ts';
+import { readJson, writeJson } from '../../src/utilities/files.ts';
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'bench-command-'));
 afterAll(() => fs.rmSync(temp, { recursive: true, force: true }));
@@ -64,6 +66,41 @@ describe('command line', () => {
     expect(refused.status).toBe(1);
     expect(refused.stderr + refused.stdout).toContain('synthetic data is never published');
     expect(fs.readFileSync(fromRoot('docs', 'EXTERNAL_COMPARISON.md'), 'utf8')).toBe(published);
+  });
+
+  it('tc312 a private import leaves nothing in the console, the output folder or any file git can see', () => {
+    // A new marker on every run: whatever contains it can only come from this submission
+    const marker = `evaluator${randomBytes(6).toString('hex')}`;
+    fs.mkdirSync(fromRoot('private'), { recursive: true });
+    const folder = fs.mkdtempSync(fromRoot('private', 'test-'));
+    const output = path.join(temp, 'private-output');
+    try {
+      const demo = fromRoot('tests', 'fixtures', 'external', 'synthetic-demo');
+      const submission = readJson<Submission>(path.join(demo, 'submission.json'));
+      fs.copyFileSync(path.join(demo, 'invented-results.json'), path.join(folder, 'invented-results.json'));
+      const file = path.join(folder, 'submission.json');
+      writeJson(file, { ...submission, id: marker, evaluator: `${marker}@evaluator.test` });
+      const good = cli('compare', '--submission', folder, '--output', output);
+      expect(good.status, good.stderr).toBe(0);
+      expect(good.stdout).toContain('Coverage: 83.3 % (15/18)');
+      const full = path.join(folder, 'comparison', 'comparison.md');
+      expect(fs.readFileSync(full, 'utf8')).toContain(marker);
+
+      writeJson(file, { ...submission, id: marker, mapping: [{ externalId: marker, scenarioId: 'HLM-06' }] });
+      const bad = cli('compare', '--submission', folder, '--output', output);
+      expect(bad.status).toBe(1);
+      expect(bad.stderr).toContain('mapping entry 1 fits no row');
+
+      const console = [good, bad].map((r) => r.stdout + r.stderr).join('');
+      expect(console).not.toContain(marker);
+      expect(console).not.toContain(path.basename(folder));
+      expect(fs.existsSync(output)).toBe(false);
+      // Tracked files and new ones that are not ignored. Status 1: nothing found
+      const search = ['grep', '--untracked', '-l', '-e', marker, '-e', path.basename(folder)];
+      expect(spawnSync('git', search, { cwd: fromRoot() }).status).toBe(1);
+    } finally {
+      fs.rmSync(folder, { recursive: true, force: true });
+    }
   });
 
   it('tc186 evidence needs a file and refuses one with another checksum', () => {

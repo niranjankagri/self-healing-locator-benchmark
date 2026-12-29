@@ -1,0 +1,627 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "public-summary",
+  "title": "Everything a published comparison may contain",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "status",
+    "synthetic",
+    "subject",
+    "benchmark",
+    "externalVersion",
+    "rowsOutOfScope",
+    "scenarios",
+    "agreement",
+    "metrics",
+    "errors"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "id": {
+      "const": "healguard-original-18"
+    },
+    "status": {
+      "enum": [
+        "Awaiting external evaluation results",
+        "External evaluation results compared"
+      ]
+    },
+    "synthetic": {
+      "const": false
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run",
+        "artifact",
+        "dataset"
+      ],
+      "properties": {
+        "run": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "commit",
+            "startedAt",
+            "finishedAt",
+            "browser",
+            "repeats",
+            "node",
+            "platform",
+            "dependencies"
+          ],
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "startedAt": {
+              "type": "string"
+            },
+            "finishedAt": {
+              "type": "string"
+            },
+            "browser": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "version"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              }
+            },
+            "repeats": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "node": {
+              "type": "string"
+            },
+            "platform": {
+              "type": "string"
+            },
+            "dependencies": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "id",
+            "bytes",
+            "sha256",
+            "expiresAt"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "expiresAt": {
+              "type": "string"
+            }
+          }
+        },
+        "dataset": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cases",
+            "groundTruth"
+          ],
+          "properties": {
+            "cases": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "groundTruth": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "externalVersion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rowsOutOfScope": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenarioId",
+          "title",
+          "truth",
+          "benchmark",
+          "external",
+          "relation",
+          "supportedByLabel",
+          "confirmedByPerson",
+          "exclusions"
+        ],
+        "properties": {
+          "scenarioId": {
+            "type": "string",
+            "pattern": "^HLM-\\d{2}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "truth": {
+            "enum": [
+              "correct",
+              "incorrect"
+            ]
+          },
+          "benchmark": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "verdict",
+              "outcome",
+              "reasons"
+            ],
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "same",
+                  "different",
+                  "uncertain"
+                ]
+              },
+              "outcome": {
+                "enum": [
+                  "TP",
+                  "FN",
+                  "FP",
+                  "TN",
+                  "uncertain"
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "external": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "verdict",
+                  "outcome"
+                ],
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "same",
+                      "different",
+                      "uncertain"
+                    ]
+                  },
+                  "outcome": {
+                    "enum": [
+                      "TP",
+                      "FN",
+                      "FP",
+                      "TN",
+                      "uncertain"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "relation": {
+            "enum": [
+              "agree",
+              "opposite",
+              "certainty",
+              "not-compared"
+            ]
+          },
+          "supportedByLabel": {
+            "enum": [
+              "benchmark",
+              "external",
+              null
+            ]
+          },
+          "confirmedByPerson": {
+            "type": "boolean"
+          },
+          "exclusions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "missing",
+                "recorded-only",
+                "unresolved",
+                "execution-error",
+                "not-checked",
+                "different-proposal",
+                "proposal-unverified",
+                "different-page-state",
+                "page-state-unverified"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "agreement": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "coverage",
+            "equal",
+            "opposite",
+            "certainty",
+            "table"
+          ],
+          "properties": {
+            "coverage": {
+              "$ref": "#/$defs/ratio"
+            },
+            "equal": {
+              "$ref": "#/$defs/ratio"
+            },
+            "opposite": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "certainty": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "table": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "same",
+                "different",
+                "uncertain"
+              ],
+              "properties": {
+                "same": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "same",
+                    "different",
+                    "uncertain"
+                  ],
+                  "properties": {
+                    "same": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "different": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "uncertain": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "different": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "same",
+                    "different",
+                    "uncertain"
+                  ],
+                  "properties": {
+                    "same": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "different": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "uncertain": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "uncertain": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "same",
+                    "different",
+                    "uncertain"
+                  ],
+                  "properties": {
+                    "same": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "different": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "uncertain": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark",
+        "common"
+      ],
+      "properties": {
+        "benchmark": {
+          "$ref": "#/$defs/numbers"
+        },
+        "common": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "benchmark",
+                "external"
+              ],
+              "properties": {
+                "benchmark": {
+                  "$ref": "#/$defs/numbers"
+                },
+                "external": {
+                  "$ref": "#/$defs/numbers"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark",
+        "external"
+      ],
+      "properties": {
+        "benchmark": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "falsePositives",
+            "missed",
+            "undecidedWrong"
+          ],
+          "properties": {
+            "falsePositives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^HLM-\\d{2}$"
+              }
+            },
+            "missed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^HLM-\\d{2}$"
+              }
+            },
+            "undecidedWrong": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^HLM-\\d{2}$"
+              }
+            }
+          }
+        },
+        "external": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "falsePositives",
+                "missed",
+                "undecidedWrong"
+              ],
+              "properties": {
+                "falsePositives": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^HLM-\\d{2}$"
+                  }
+                },
+                "missed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^HLM-\\d{2}$"
+                  }
+                },
+                "undecidedWrong": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^HLM-\\d{2}$"
+                  }
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ratio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "numerator",
+        "denominator",
+        "value",
+        "low",
+        "high"
+      ],
+      "properties": {
+        "numerator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "numbers": {
+      "title": "Metrics: numbers only",
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          {
+            "$ref": "#/$defs/numbers"
+          }
+        ]
+      }
+    }
+  }
+}

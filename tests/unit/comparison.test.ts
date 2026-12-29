@@ -1,18 +1,28 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { deflateRawSync } from 'node:zlib';
 import { compare as healguardCompare } from 'healguard';
 import { afterAll, describe, expect, it } from 'vitest';
+import { toSeleniumBy } from '../../src/adapters/healenium/locators.ts';
+import { PUBLISHED, runCompare, type CompareResult } from '../../src/comparison/command.ts';
 import { compareResults } from '../../src/comparison/compare.ts';
-import { healKey, mapEntries, parseExternal } from '../../src/comparison/importer.ts';
-import { STATUS, type Comparison, type Submission } from '../../src/comparison/model.ts';
+import { parseExternal, SubmissionError } from '../../src/comparison/importer.ts';
+import {
+  STATUS,
+  type Comparison,
+  type Exclusion,
+  type PublicSummary,
+  type Submission,
+} from '../../src/comparison/model.ts';
+import { publicationProblems, publicFiles, type Targets } from '../../src/comparison/publish.ts';
 import { datasetProblems, extractReference, loadReference } from '../../src/comparison/reference.ts';
-import { comparisonMarkdown } from '../../src/comparison/report.ts';
-import { DEFAULT_SUBMISSION, evaluateSubmission, SubmissionError } from '../../src/comparison/submission.ts';
+import { detailedMarkdown, publicMarkdown } from '../../src/comparison/report.ts';
+import { DEFAULT_SUBMISSION, evaluateSubmission } from '../../src/comparison/submission.ts';
 import { fromRoot, PRESERVED_RUN } from '../../src/configuration/config.ts';
 import { loadCases, loadTruths } from '../../src/scenarios/loader.ts';
-import { readJson, sha256Bytes, writeJson } from '../../src/utilities/files.ts';
+import { listFiles, readJson, sha256Bytes, writeJson } from '../../src/utilities/files.ts';
 import { readZip } from '../../src/utilities/zip.ts';
 
 const DEMO = fromRoot('tests', 'fixtures', 'external', 'synthetic-demo');
@@ -20,13 +30,36 @@ const { cases } = loadCases('original');
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'bench-comparison-'));
 afterAll(() => fs.rmSync(temp, { recursive: true, force: true }));
 
-/** A submission folder with invented results. `origin` is synthetic unless a test is about something else. */
-function folderWith(raw: unknown, over: Partial<Submission> = {}): string {
+type Row = Record<string, unknown>;
+
+/** An invented verdict with the real identity of a scenario. `undefined` removes a field. */
+function row(id: string, verdict: string | null, over: Row = {}): Row {
+  const c = cases.find((x) => x.id === id);
+  const r = loadReference().scenarios.find((x) => x.scenarioId === id);
+  if (!c || !r) throw new Error(`no scenario ${id}`);
+  return {
+    id,
+    caller: c.pageObjectMethod,
+    originalLocator: toSeleniumBy(c.originalLocator),
+    proposedLocator: toSeleniumBy(c.proposedLocator),
+    before: { role: r.baseline.role, name: r.baseline.name },
+    after: { role: r.actual.role, name: r.actual.name },
+    verdict,
+    reasons: ['invented'],
+    ...over,
+  };
+}
+
+/** A private submission folder with invented results, outside the repository. */
+function folderWith(results: unknown, over: Partial<Submission> = {}): string {
   const dir = fs.mkdtempSync(path.join(temp, 'submission-'));
-  const text = typeof raw === 'string' ? raw : JSON.stringify(raw);
+  const text = JSON.stringify(Array.isArray(results) ? { results } : results);
   fs.writeFileSync(path.join(dir, 'raw.json'), text);
   writeJson(path.join(dir, 'submission.json'), {
     ...readJson<Submission>(path.join(DEMO, 'submission.json')),
+    origin: 'external',
+    id: 'invented',
+    tool: { name: 'invented', version: '1.0.0', commit: null },
     raw: { file: 'raw.json', sha256: sha256Bytes(Buffer.from(text)) },
     mapping: [],
     outOfScope: [],
@@ -34,40 +67,47 @@ function folderWith(raw: unknown, over: Partial<Submission> = {}): string {
   });
   return dir;
 }
-const results = (...rows: [string, string | null][]): unknown => ({
-  results: rows.map(([id, verdict]) => ({ id, verdict, reasons: ['invented'] })),
-});
-const problemsOf = (dir: string): string => {
+const evaluateRows = (rows: Row[], over: Partial<Submission> = {}): Comparison =>
+  evaluateSubmission(folderWith(rows, over));
+
+/** Every problem as `row: message`, with the private detail behind it. */
+function problemsOf(action: () => unknown): string {
   try {
-    evaluateSubmission(dir);
+    action();
   } catch (error) {
-    if (error instanceof SubmissionError) return error.problems.join('\n');
-    return (error as Error).message;
+    if (!(error instanceof SubmissionError)) return (error as Error).message;
+    return error.problems.map((p) => `${p.row ?? '-'}: ${p.message} [${p.detail}]`).join('\n');
   }
   return '';
-};
+}
 const scenario = (c: Comparison, id: string): Comparison['scenarios'][number] => {
   const found = c.scenarios.find((s) => s.scenarioId === id);
   if (!found) throw new Error(`no scenario ${id}`);
   return found;
 };
+const exclusionOf = (c: Comparison, id: string): Exclusion[] => scenario(c, id).exclusions;
 
 describe('external result formats', () => {
-  it('tc220 the benchmark format keeps every verdict and reason', () => {
-    const { format, entries } = parseExternal(results(['HLM-01', 'same'], ['HLM-02', null]));
+  it('tc220 the benchmark format keeps the identity, the row and every reason', () => {
+    const { format, entries } = parseExternal({ results: [row('HLM-01', 'same'), row('HLM-02', null)] });
     expect(format).toBe('benchmark');
-    expect(entries.map((e) => [e.externalId, e.state, e.verdict, e.reasons[0]])).toEqual([
-      ['HLM-01', 'verified', 'same', 'invented'],
-      ['HLM-02', 'not-checked', null, 'invented'],
+    expect(entries.map((e) => [e.row, e.nativeId, e.state, e.verdict, e.reasons[0]])).toEqual([
+      [1, 'HLM-01', 'verified', 'same', 'invented'],
+      [2, 'HLM-02', 'not-checked', null, 'invented'],
     ]);
+    expect(entries[0]).toMatchObject({
+      caller: 'LoginPage#submit',
+      originalLocator: 'By.id: email',
+      proposedLocator: 'By.cssSelector: input#user-email',
+    });
   });
 
-  const report = (summary: object): unknown => ({
+  const report = (summary: object, key = 'HLM-11'): unknown => ({
     generatedAt: '2026-01-01T00:00:00.000Z',
     summary: { checks: 2, recorded: 1, healed: 1, same: 0, uncertain: 0, different: 1, ...summary },
     results: [
       { key: 'HLM-01', recorded: true, healed: false, verdict: 'same', reasons: ['recorded'], score: 1 },
-      { key: 'HLM-11', recorded: false, healed: true, verdict: 'different', reasons: ['x'], score: 0 },
+      { key, recorded: false, healed: true, verdict: 'different', reasons: ['x'], score: 0 },
     ],
   });
 
@@ -79,28 +119,40 @@ describe('external result formats', () => {
   });
 
   it('tc222 a HealGuard report whose summary does not fit its results is refused', () => {
-    expect(() => parseExternal(report({ different: 2 }))).toThrow('different 2, but the results have 1');
+    expect(problemsOf(() => parseExternal(report({ different: 2 })))).toContain(
+      'different 2, but the results have 1',
+    );
   });
 
-  it('tc223 a HealGuard verdict file, by id or by the locators of the heal', () => {
-    const heal = {
-      pageObject: 'LoginPage#errorText',
-      locator: 'By.cssSelector: .error-message',
-      healedTo: 'By.cssSelector: div.card',
-    };
+  it('tc223 HealGuard files: a key or a row can be the heal itself', () => {
+    const c = row('HLM-06', 'uncertain');
+    const key = [c.caller, c.originalLocator, c.proposedLocator].join(' | ');
+    expect(parseExternal(report({}, key)).entries[1]).toMatchObject({
+      nativeId: key,
+      caller: 'LoginPage#errorText',
+      proposedLocator: 'By.cssSelector: div.card',
+    });
     const parsed = parseExternal({
       healguard_version: '1.0.0',
       rows: [
-        { id: 'HLM-01', healguard_verdict: 'same', healguard_reasons: ['x'] },
-        { ...heal, healguard_verdict: 'uncertain' },
-        { id: 'HLM-02' },
+        {
+          pageObject: c.caller,
+          locator: c.originalLocator,
+          healedTo: c.proposedLocator,
+          original: 'button "in cart"',
+          healenium_picked: ' "plain text"',
+          healguard_verdict: 'uncertain',
+        },
+        { id: 'HLM-02', healenium_healed: false, healguard_verdict: 'same' },
       ],
     });
     expect(parsed.toolVersion).toBe('1.0.0');
-    expect(parsed.entries[2]?.state).toBe('not-checked');
-    const { byScenario, problems } = mapEntries(parsed.entries, cases, { mapping: [], outOfScope: [] });
-    expect(problems).toEqual([]);
-    expect([...byScenario.keys()]).toEqual(['HLM-01', 'HLM-06', 'HLM-02']);
+    expect(parsed.entries[0]).toMatchObject({
+      nativeId: null,
+      recorded: { role: 'button', name: 'in cart' },
+      checked: { role: '', name: 'plain text' },
+    });
+    expect(parsed.entries[1]).toMatchObject({ state: 'not-checked', verdict: null });
   });
 
   it.each([
@@ -108,73 +160,181 @@ describe('external result formats', () => {
     ['nothing', null],
     ['a ledger line', { status: 'accepted', key: 'x' }],
   ])('tc224 %s is an unknown format', (_, value) => {
-    expect(() => parseExternal(value)).toThrow('Unknown format');
+    expect(problemsOf(() => parseExternal(value))).toContain('unknown format');
   });
 
-  it('tc225 an unknown verdict is refused, not translated', () => {
-    expect(() => parseExternal(results(['HLM-01', 'pass']))).toThrow('/results/0/verdict');
+  it('tc225 an unknown verdict is refused with its row, and its text is not repeated', () => {
+    const found = problemsOf(() =>
+      parseExternal({ results: [row('HLM-01', 'same'), row('HLM-02', 'secret-word')] }),
+    );
+    expect(found).toMatch(/^2: verdict must be equal/);
+    expect(found).not.toContain('secret-word');
+  });
+
+  it.each([
+    ['an error', { error: 'timeout' }, 'execution-error'],
+    ['the status execution-error', { status: 'execution-error' }, 'execution-error'],
+    ['the status unresolved', { status: 'unresolved' }, 'unresolved'],
+    ['the status not-checked', { status: 'not-checked' }, 'not-checked'],
+    ['the flag recorded', { recorded: true }, 'recorded-only'],
+    ['an error although completed', { status: 'completed', error: 'late' }, 'execution-error'],
+  ])('tc226 a verdict beside %s is stale and never scored', (_, over, state) => {
+    const c = evaluateRows([row('HLM-11', 'same', { ...over, score: 1 }), row('HLM-07', 'same')]);
+    const [stale] = c.external?.rows ?? [];
+    expect(stale?.entry).toMatchObject({ state, verdict: null, score: null });
+    expect(scenario(c, 'HLM-11')).toMatchObject({ external: null, exclusions: [state] });
+    expect(c.common?.errors.missed).toEqual([]);
   });
 });
 
-describe('mapping to scenarios', () => {
-  const entry = (externalId: string) => parseExternal(results([externalId, 'same'])).entries;
+describe('identity of a row', () => {
+  const only = (id: string, fields: string[], over: Row = {}): Row => {
+    const full = row(id, 'same');
+    const kept = Object.entries(full).filter(([k]) => ['verdict', 'before', 'after', ...fields].includes(k));
+    return { ...Object.fromEntries(kept), ...over };
+  };
 
-  it('tc226 every scenario has its own heal key', () => {
-    const { byScenario } = mapEntries(
-      parseExternal({
-        healguard_version: '1.0.0',
-        rows: readJson<{ reviewed: { pageObject: string; locator: string; healedTo: string }[] }>(
-          fromRoot('datasets', 'healenium', 'upstream', 'approved-heals.json'),
-        ).reviewed,
-      }).entries,
-      cases,
-      { mapping: [], outOfScope: [] },
+  it('tc227 every scenario is found by its complete heal alone, whatever its own id is', () => {
+    const rows = cases.map((c, i) => row(c.id, 'same', { id: i % 2 ? undefined : `their-${i}` }));
+    const c = evaluateRows(rows);
+    expect(c.external?.rows.map((r) => r.scenarioId)).toEqual(cases.map((x) => x.id));
+    expect(c.agreement?.coverage.numerator).toBe(18);
+  });
+
+  it('tc228 HLM-04 and HLM-11 share an XPath and stay apart by their caller', () => {
+    const [add, label] = [row('HLM-04', 'uncertain', { id: 'a' }), row('HLM-11', 'different', { id: 'b' })];
+    expect(add.originalLocator).toBe(label.originalLocator);
+    const c = evaluateRows([label, add]);
+    expect(scenario(c, 'HLM-04').external?.verdict).toBe('uncertain');
+    expect(scenario(c, 'HLM-11').external?.verdict).toBe('different');
+    // Without the caller, the XPath alone fits both
+    const vague = only('HLM-04', ['originalLocator'], { id: 'x' });
+    expect(problemsOf(() => evaluateRows([vague]))).toContain('no scenario id, mapping or complete heal');
+  });
+
+  it.each(['HLM-04', 'hlm-4', 'run HLM_04 chromium'])(
+    'tc229 a mapping cannot redirect the known id %s',
+    (id) => {
+      const mapping = [{ externalId: id, scenarioId: 'HLM-11' }];
+      const found = problemsOf(() =>
+        evaluateRows([row('HLM-07', 'same'), only('HLM-04', [], { id })], { mapping }),
+      );
+      expect(found).toMatch(/^2: the sources point to different scenarios \(id, mapping\)/);
+    },
+  );
+
+  it('tc230 a mapping that says the same as the id is accepted', () => {
+    const mapping = [{ externalId: 'HLM-04', scenarioId: 'HLM-04' }];
+    expect(evaluateRows([row('HLM-04', 'same')], { mapping }).agreement?.coverage.numerator).toBe(1);
+  });
+
+  const other = row('HLM-11', 'same');
+  it.each([
+    ['caller', { caller: other.caller }, 'id, caller, old locator, proposed locator'],
+    ['old locator', { originalLocator: 'By.id: email' }, 'id, caller, old locator, proposed locator'],
+    [
+      'proposed locator',
+      { proposedLocator: other.proposedLocator },
+      'id, caller, old locator, proposed locator',
+    ],
+  ])('tc231 a %s of another scenario contradicts the id', (_, over, names) => {
+    expect(problemsOf(() => evaluateRows([row('HLM-04', 'same', over)]))).toContain(
+      `1: the sources point to different scenarios (${names})`,
     );
-    expect([...byScenario.keys()].sort()).toEqual(cases.map((c) => c.id).sort());
-    expect([...byScenario.values()].every((e) => e.length === 1)).toBe(true);
   });
 
-  it('tc227 a name that fits several scenarios is reported with the candidates, never guessed', () => {
-    const { byScenario, problems } = mapEntries(entry('LoginPage#submit'), cases, {
-      mapping: [],
-      outOfScope: [],
-    });
-    expect(byScenario.size).toBe(0);
-    expect(problems.join()).toContain('HLM-01, HLM-02, HLM-03');
+  it('tc232 partial evidence is checked too, against the id and against a mapping', () => {
+    const partial = only('HLM-01', [], { id: 'HLM-01', caller: 'CartPage#total' });
+    expect(problemsOf(() => evaluateRows([partial]))).toContain('different scenarios (id, caller)');
+    const mapped = only('HLM-01', ['originalLocator'], { id: 'theirs' });
+    const mapping = [{ externalId: 'theirs', scenarioId: 'HLM-02' }];
+    expect(problemsOf(() => evaluateRows([mapped], { mapping }))).toContain(
+      'different scenarios (mapping, old locator)',
+    );
+    const unknown = only('HLM-01', [], { id: 'HLM-01', caller: 'Other#method' });
+    expect(problemsOf(() => evaluateRows([unknown]))).toContain('the caller fits no scenario');
   });
 
-  it('tc228 mistakes in the mapping are found', () => {
-    const { problems } = mapEntries(entry('a'), cases, {
-      mapping: [
-        { externalId: 'a', scenarioId: 'HLM-99' },
-        { externalId: 'gone', scenarioId: 'HLM-01' },
-      ],
-      outOfScope: [{ externalId: 'a', reason: 'x' }],
-    });
-    expect(problems).toEqual([
-      'mapping of "a": unknown scenario HLM-99',
-      '"a" is both mapped and out of scope',
-      '"gone" is not in the raw file',
-    ]);
-    const twice = [1, 2].map((n) => ({ externalId: 'a', scenarioId: `HLM-0${n}` }));
-    expect(mapEntries(entry('a'), cases, { mapping: twice, outOfScope: [] }).problems).toContain(
-      'the mapping names one external id twice',
+  it('tc233 one id for several heals needs a mapping by row', () => {
+    const rows = ['HLM-01', 'HLM-02'].map((id) => only(id, ['proposedLocator'], { id: 'LoginPage#submit' }));
+    const both = [1, 2].map((n) => ({ row: n, scenarioId: `HLM-0${n}` }));
+    const c = evaluateRows(rows, { mapping: both });
+    expect(c.external?.rows.map((r) => r.scenarioId)).toEqual(['HLM-01', 'HLM-02']);
+    const twice = [{ externalId: 'LoginPage#submit', scenarioId: 'HLM-01' }];
+    expect(problemsOf(() => evaluateRows(rows, { mapping: twice }))).toMatch(/^2: the sources point/);
+  });
+
+  it('tc234 ids that do not exist, belong to another dataset or contradict each other are refused', () => {
+    for (const id of ['HLM-99', 'EXT-131']) {
+      expect(problemsOf(() => evaluateRows([row('HLM-11', 'same', { id })]))).toContain('the id fits no');
+    }
+    expect(problemsOf(() => evaluateRows([row('HLM-11', 'same', { id: 'HLM-04/HLM-11' })]))).toContain(
+      'different scenarios',
     );
   });
 
-  it('tc229 a heal key is the method and both locators', () => {
-    expect(healKey('A#b', 'By.id: x', 'By.id: y')).toBe('A#b | By.id: x | By.id: y');
+  it('tc235 another locator notation is named, not taken for another proposal', () => {
+    const found = problemsOf(() => evaluateRows([row('HLM-01', 'same', { proposedLocator: '#user-email' })]));
+    expect(found).toContain('1: the proposed locator is not in Selenium notation');
   });
-});
 
-describe('comparison', () => {
-  it('tc230 agreement, opposite verdicts and uncertainty are told apart, with the label as judge', () => {
-    // Benchmark: HLM-11 different, HLM-06 uncertain, HLM-07 same, HLM-03 different
-    const c = evaluateSubmission(
-      folderWith(
-        results(['HLM-11', 'same'], ['HLM-06', 'different'], ['HLM-07', 'same'], ['HLM-03', 'same']),
+  it('tc236 mistakes in the plan are found; a known scenario cannot be left out', () => {
+    const rows = [row('HLM-01', 'same')];
+    expect(
+      problemsOf(() =>
+        evaluateRows(rows, {
+          mapping: [{ row: 1, scenarioId: 'HLM-99' }],
+          outOfScope: [{ externalId: 'gone', reason: 'x' }],
+          confirmed: [{ scenarioId: 'EXT-001', basis: 'x' }],
+        }),
       ),
+    ).toMatch(
+      /outOfScope entry 1 fits no row[\s\S]*mapping entry 1 names an unknown[\s\S]*confirmed entry 1/,
     );
+    expect(problemsOf(() => evaluateRows(rows, { outOfScope: [{ row: 1, reason: 'x' }] }))).toContain(
+      'about a known scenario',
+    );
+  });
+});
+
+describe('comparable verdicts', () => {
+  it('tc237 another proposal for the same lookup is not compared', () => {
+    const c = evaluateRows([
+      row('HLM-07', 'same'),
+      row('HLM-11', 'same', { proposedLocator: 'By.cssSelector: article.other > button' }),
+    ]);
+    expect(exclusionOf(c, 'HLM-11')).toEqual(['different-proposal']);
+  });
+
+  it('tc238 another page state is not compared, and nobody can confirm it away', () => {
+    // The label before the click instead of after it
+    const early = row('HLM-11', 'uncertain', { before: { role: 'button', name: 'Add to cart' } });
+    const confirmed = [{ scenarioId: 'HLM-11', basis: 'invented' }];
+    const c = evaluateRows([early, row('HLM-07', 'same')], { confirmed });
+    expect(exclusionOf(c, 'HLM-11')).toEqual(['different-page-state']);
+  });
+
+  it('tc239 without evidence, proposal and page state are unverified until a person confirms them', () => {
+    const bare = { id: 'HLM-07', verdict: 'same' };
+    const noState = row('HLM-08', 'same', { before: undefined });
+    const open = evaluateRows([bare, noState, row('HLM-09', 'same')]);
+    expect(exclusionOf(open, 'HLM-07')).toEqual(['proposal-unverified']);
+    expect(exclusionOf(open, 'HLM-08')).toEqual(['page-state-unverified']);
+    const confirmed = [{ scenarioId: 'HLM-07', basis: 'invented' }];
+    const c = evaluateRows([bare, noState, row('HLM-09', 'same')], { confirmed });
+    expect(scenario(c, 'HLM-07')).toMatchObject({ relation: 'agree', basis: 'person', exclusions: [] });
+    expect(scenario(c, 'HLM-09').basis).toBe('file');
+    expect(publicFiles(c).markdown).toContain('confirmed by a person, not by the file: HLM-07.');
+  });
+
+  it('tc240 agreement, opposite verdicts and uncertainty are told apart, with the label as judge', () => {
+    // Benchmark: HLM-11 different, HLM-06 uncertain, HLM-07 same, HLM-03 different
+    const c = evaluateRows([
+      row('HLM-11', 'same'),
+      row('HLM-06', 'different'),
+      row('HLM-07', 'same'),
+      row('HLM-03', 'same'),
+    ]);
     const view = (id: string): unknown[] => {
       const s = scenario(c, id);
       return [s.relation, s.external?.outcome, s.supportedByLabel];
@@ -183,44 +343,49 @@ describe('comparison', () => {
     expect(view('HLM-06')).toEqual(['certainty', 'TP', 'external']);
     expect(view('HLM-07')).toEqual(['agree', 'TN', null]);
     expect(view('HLM-03')).toEqual(['opposite', 'TN', 'external']);
-    expect(c.agreement).toMatchObject({ compared: 4, agree: 1, opposite: 2, certainty: 1, notCompared: 14 });
+    expect(c.agreement).toMatchObject({ opposite: 2, certainty: 1 });
     expect(c.agreement?.table.different.same).toBe(2);
     expect(c.common?.errors).toEqual({ falsePositives: [], missed: ['HLM-11'], undecidedWrong: [] });
   });
 
-  it('tc231 both sides are measured on the same scenarios only', () => {
-    const c = evaluateSubmission(folderWith(results(['HLM-07', 'same'], ['HLM-10', 'uncertain'])));
+  it('tc241 a partial run: coverage of 18, agreement of the compared scenarios, metrics on the same ones', () => {
+    const c = evaluateRows([row('HLM-07', 'same'), row('HLM-10', 'uncertain')]);
+    expect(c.status).toBe(STATUS.compared);
+    expect(c.agreement?.coverage).toMatchObject({ numerator: 2, denominator: 18 });
+    expect(c.agreement?.equal).toMatchObject({ numerator: 1, denominator: 2 });
     expect(c.common?.benchmark.counts).toMatchObject({ total: 2, tn: 1, fp: 1 });
     expect(c.common?.external.counts).toMatchObject({ total: 2, tn: 1, uncertainCorrect: 1 });
     expect(c.benchmark.all.counts.total).toBe(18);
+    expect(exclusionOf(c, 'HLM-01')).toEqual(['missing']);
   });
 
-  it('tc232 contradicting, missing and unchecked results stay visible and have no verdict', () => {
-    const c = evaluateSubmission(
-      folderWith(
-        results(
-          ['HLM-01', 'same'],
-          ['HLM-01', 'different'],
-          ['HLM-02', null],
-          ['HLM-07', 'same'],
-          ['HLM-07', 'same'],
-        ),
-      ),
+  it('tc242 contradictory verdicts for one scenario are refused; repeated ones are counted', () => {
+    const found = problemsOf(() =>
+      evaluateRows([
+        row('HLM-07', 'same'),
+        row('HLM-01', 'same'),
+        row('HLM-01', 'different', { id: 'again' }),
+      ]),
     );
-    expect(scenario(c, 'HLM-01').note).toContain('contradict');
-    expect(scenario(c, 'HLM-02').note).toContain('gave no verdict');
-    expect(scenario(c, 'HLM-03').note).toBe('not in the external results');
-    expect(scenario(c, 'HLM-07')).toMatchObject({ relation: 'agree', observations: 2 });
-    expect(c.agreement?.compared).toBe(1);
+    expect(found).toMatch(/^3: the verdict contradicts row 2/);
+    const unverified = [
+      { id: 'HLM-01', verdict: 'same' },
+      { id: 'HLM-01', verdict: 'uncertain' },
+    ];
+    expect(problemsOf(() => evaluateRows(unverified))).toContain('contradicts row 1');
+    const c = evaluateRows([
+      row('HLM-07', 'same'),
+      row('HLM-07', 'same'),
+      row('HLM-07', 'same', { recorded: true }),
+    ]);
+    expect(scenario(c, 'HLM-07')).toMatchObject({ relation: 'agree', observations: 2, exclusions: [] });
   });
 
-  it('tc233 a different version, commit or browser is named', () => {
-    const c = evaluateSubmission(
-      folderWith(results(['HLM-07', 'same']), {
-        tool: { name: 'invented', version: '1.1.0', commit: 'abcdef1' },
-        environment: null,
-      }),
-    );
+  it('tc243 a different version, commit or browser is named', () => {
+    const c = evaluateRows([row('HLM-07', 'same')], {
+      tool: { name: 'invented', version: '1.1.0', commit: 'abcdef1' },
+      environment: null,
+    });
     expect(c.conditions).toEqual([
       'HealGuard 1.1.0 instead of 1.0.0',
       'HealGuard built from commit abcdef1',
@@ -228,12 +393,11 @@ describe('comparison', () => {
     ]);
   });
 
-  it('tc234 a scenario of the reference that the dataset does not have is an error', () => {
-    const reference = loadReference();
+  it('tc244 a scenario of the reference that the dataset does not have is an error', () => {
     expect(() =>
       compareResults({
         submission: readJson(path.join(DEFAULT_SUBMISSION, 'submission.json')),
-        reference,
+        reference: loadReference(),
         cases: cases.slice(1),
         truths: loadTruths('original', cases),
         external: null,
@@ -243,84 +407,354 @@ describe('comparison', () => {
 });
 
 describe('submissions', () => {
-  it('tc235 a changed raw file is refused', () => {
-    const dir = folderWith(results(['HLM-07', 'same']));
+  it('tc290 a changed or missing raw file is refused', () => {
+    const dir = folderWith([row('HLM-07', 'same')]);
     fs.appendFileSync(path.join(dir, 'raw.json'), ' ');
-    expect(problemsOf(dir)).toContain('it was changed');
+    expect(problemsOf(() => evaluateSubmission(dir))).toContain('it was changed');
     fs.rmSync(path.join(dir, 'raw.json'));
-    expect(problemsOf(dir)).toBe('raw.json is missing');
+    expect(problemsOf(() => evaluateSubmission(dir))).toContain('the raw file is missing');
   });
 
-  it('tc236 results need an evaluator, a date, a tool and the pinned commit', () => {
-    const raw = results(['HLM-07', 'same']);
-    expect(problemsOf(folderWith(raw, { evaluator: null, executedAt: null, tool: null }))).toMatch(
+  it('tc291 results need an evaluator, a date, a tool and the pinned commit', () => {
+    const rows = [row('HLM-07', 'same')];
+    const bare = { evaluator: null, executedAt: null, tool: null };
+    expect(problemsOf(() => evaluateRows(rows, bare))).toMatch(
       /evaluator is missing[\s\S]*executedAt is missing[\s\S]*tool is missing/,
     );
     const subject = { repository: 'https://example.com/other', commit: 'a'.repeat(40) };
-    expect(problemsOf(folderWith(raw, { subject }))).toContain('must be about');
+    expect(problemsOf(() => evaluateRows(rows, { subject }))).toContain('must be about');
   });
 
-  it('tc237 a raw file cannot be outside its folder', () => {
+  it('tc292 a raw file outside its folder, an empty one and another version are problems', () => {
     const raw = { file: '../secret.json', sha256: 'a'.repeat(64) };
-    expect(problemsOf(folderWith({}, { raw }))).toContain('/raw/file');
+    expect(problemsOf(() => evaluateRows([], { raw }))).toContain('/raw/file');
+    expect(problemsOf(() => evaluateRows([]))).toContain('has no results');
+    const verdicts = { healguard_version: '9.9.9', rows: [{ id: 'HLM-07', healguard_verdict: 'same' }] };
+    expect(problemsOf(() => evaluateSubmission(folderWith(verdicts)))).toContain(
+      'different HealGuard versions',
+    );
   });
+
+  it('tc293 details of an evaluation without a raw file are refused, so the tracked example stays empty', () => {
+    const dir = folderWith([], { raw: null });
+    expect(problemsOf(() => evaluateSubmission(dir))).toContain('no raw file');
+  });
+});
+
+describe('private imports', () => {
+  /** Invented private texts, one for every place a submission can hold text. */
+  const SECRET = {
+    evaluator: 'Erika Beispiel <erika.beispiel@evaluator.test>',
+    id: 'erika-run',
+    file: 'erika-results.json',
+    tool: 'erikas-healguard-fork',
+    os: 'ErikaOS 7',
+    node: 'v99.erika',
+    browser: 'ErikaBrowser 1',
+    reason: 'erika saw another colour',
+    nativeId: 'erika-row-login',
+    left: 'erika-extra',
+    why: 'erika tested her own page',
+    basis: 'erika showed a recording',
+  };
+  const commit = 'e'.repeat(12);
+
+  /** The raw file is clean: names and addresses are only in submission.json. */
+  function secretFolder(rows: Row[], over: Partial<Submission> = {}): string {
+    const dir = folderWith([...rows, { id: SECRET.left, verdict: 'same' }], {
+      id: SECRET.id,
+      evaluator: SECRET.evaluator,
+      tool: { name: SECRET.tool, version: '1.0.0', commit },
+      environment: { os: SECRET.os, node: SECRET.node, browser: SECRET.browser },
+      outOfScope: [{ externalId: SECRET.left, reason: SECRET.why }],
+      confirmed: [{ scenarioId: 'HLM-08', basis: SECRET.basis }],
+      ...over,
+    });
+    const submission = readJson<Submission>(path.join(dir, 'submission.json'));
+    fs.renameSync(path.join(dir, 'raw.json'), path.join(dir, SECRET.file));
+    writeJson(path.join(dir, 'submission.json'), {
+      ...submission,
+      raw: submission.raw && { ...submission.raw, file: SECRET.file },
+    });
+    return dir;
+  }
+  const rows = (): Row[] => [
+    row('HLM-11', 'same', { id: SECRET.nativeId, reasons: [SECRET.reason] }),
+    row('HLM-07', 'same'),
+    { id: 'HLM-08', verdict: 'same' },
+  ];
+  const targets = (): Targets => {
+    const dir = fs.mkdtempSync(path.join(temp, 'published-'));
+    const files = { json: path.join(dir, 'summary.json'), markdown: path.join(dir, 'summary.md') };
+    fs.writeFileSync(files.json, '{"status":"earlier"}');
+    fs.writeFileSync(files.markdown, 'earlier');
+    return files;
+  };
+  const output = (): string => path.join(temp, 'output');
+  const compare = (submission: string, over: object = {}): CompareResult =>
+    runCompare({ submission, output: output(), accept: false, reviewed: null, ...over });
+  const checksumIn = (text: string): string => /public summary: ([0-9a-f]{64})/.exec(text)?.[1] ?? '';
+  const read = (t: Targets): string => fs.readFileSync(t.json, 'utf8') + fs.readFileSync(t.markdown, 'utf8');
+
+  function expectNothingPrivate(text: string, dir: string): void {
+    const plain = text.toLowerCase();
+    expect(plain).not.toContain('erika');
+    expect(plain).not.toContain(commit);
+    expect(plain).not.toContain(path.basename(dir).toLowerCase());
+    expect(plain).not.toContain(sha256Bytes(fs.readFileSync(path.join(dir, SECRET.file))));
+  }
+
+  it('tc294 the console shows counts and a checksum, and the comparison stays beside the submission', () => {
+    const dir = secretFolder(rows());
+    const { code, output: text, errors } = compare(dir);
+    expect([code, errors]).toEqual([0, []]);
+    expect(text).toContain('Coverage: 16.7 % (3/18)');
+    expect(text).toContain('Agreement: 66.7 % (2/3)');
+    expectNothingPrivate(text, dir);
+    expect(fs.existsSync(output())).toBe(false);
+    expect(fs.readdirSync(path.join(dir, 'comparison')).sort()).toEqual([
+      'comparison.json',
+      'comparison.md',
+      'public-summary.json',
+      'public-summary.md',
+    ]);
+    // The private report does keep everything
+    const full = fs.readFileSync(path.join(dir, 'comparison', 'comparison.md'), 'utf8');
+    for (const text of [SECRET.reason, SECRET.nativeId, SECRET.basis]) expect(full).toContain(text);
+    for (const file of ['json', 'md']) {
+      expectNothingPrivate(
+        fs.readFileSync(path.join(dir, 'comparison', `public-summary.${file}`), 'utf8'),
+        dir,
+      );
+    }
+  });
+
+  it('tc295 errors name the row and the kind of problem, never the text', () => {
+    const dir = secretFolder([row('HLM-04', 'same', { caller: SECRET.nativeId }), ...rows()]);
+    const { code, output: text, errors } = compare(dir);
+    expect([code, text]).toEqual([1, '']);
+    expect(errors).toEqual(['row 1: the caller fits no scenario']);
+    const details = fs.readFileSync(path.join(dir, 'comparison', 'problems.json'), 'utf8');
+    expect(details).toContain(SECRET.nativeId);
+  });
+
+  it('tc296 a broken or missing file gives a fixed text without path or content', () => {
+    const dir = secretFolder(rows());
+    fs.writeFileSync(path.join(dir, 'submission.json'), `{ "evaluator": "${SECRET.evaluator}" oops`);
+    for (const folder of [dir, path.join(temp, 'erika-is-not-here')]) {
+      const { code, errors } = compare(folder);
+      expect([code, errors]).toEqual([
+        1,
+        ['the submission could not be read or its comparison not be written'],
+      ]);
+    }
+  });
+
+  it('tc297 a failed import removes the comparison of an earlier one', () => {
+    const dir = secretFolder(rows());
+    compare(dir);
+    fs.appendFileSync(path.join(dir, SECRET.file), ' ');
+    expect(compare(dir).code).toBe(1);
+    expect(fs.readdirSync(path.join(dir, 'comparison'))).toEqual(['problems.json']);
+  });
+
+  it('tc298 publishing needs the checksum of the summary a person has read', () => {
+    const dir = secretFolder(rows());
+    const to = targets();
+    for (const reviewed of [null, 'f'.repeat(64)]) {
+      const refused = compare(dir, { accept: true, reviewed, targets: to });
+      expect(refused.code).toBe(1);
+      expect(refused.errors.join()).toContain('needs --reviewed');
+      expect(read(to)).toBe('{"status":"earlier"}earlier');
+    }
+    const reviewed = checksumIn(compare(dir).output);
+    expect(compare(dir, { accept: true, reviewed, targets: to }).errors).toEqual([]);
+    expectNothingPrivate(read(to), dir);
+    const published = readJson<PublicSummary>(to.json);
+    expect(published).toMatchObject({ status: STATUS.compared, externalVersion: '1.0.0', rowsOutOfScope: 1 });
+    // An invented address in submission.json with a clean raw file: nothing of it is published
+    expect(read(to)).not.toMatch(/[\w.]+@\w/);
+  });
+
+  it('tc313 when the second file cannot be written, the first one is restored', () => {
+    const dir = secretFolder(rows());
+    const reviewed = checksumIn(compare(dir).output);
+    const to = targets();
+    // A folder in the place of the Markdown file makes writing fail on every system
+    fs.rmSync(to.markdown);
+    fs.mkdirSync(to.markdown);
+    expect(compare(dir, { accept: true, reviewed, targets: to }).code).toBe(1);
+    expect(fs.readFileSync(to.json, 'utf8')).toBe('{"status":"earlier"}');
+    fs.rmSync(to.json);
+    expect(compare(dir, { accept: true, reviewed, targets: to }).code).toBe(1);
+    expect(fs.existsSync(to.json)).toBe(false);
+  });
+
+  it('tc299 the waiting state cannot replace published results', () => {
+    const dir = secretFolder(rows());
+    const to = targets();
+    compare(dir, { accept: true, reviewed: checksumIn(compare(dir).output), targets: to });
+    const before = read(to);
+    const refused = runCompare({
+      submission: null,
+      output: output(),
+      accept: true,
+      reviewed: null,
+      targets: to,
+    });
+    expect(refused.errors.join()).toContain('published results exist');
+    expect(read(to)).toBe(before);
+  });
+
+  it('tc300 no comparable verdict: incomplete, n/a, a reason for all 18 and nothing published', () => {
+    const none = [
+      row('HLM-01', 'same', { status: 'execution-error' }),
+      row('HLM-02', null, { status: 'unresolved' }),
+      row('HLM-03', 'same', { recorded: true }),
+      { id: 'HLM-04', verdict: 'same' },
+    ];
+    const dir = secretFolder(none);
+    const first = compare(dir);
+    expect(first.code).toBe(0);
+    expect(first.output).toContain(STATUS.incomplete);
+    expect(first.output).toContain('Coverage: 0.0 % (0/18)');
+    expect(first.output).toContain('Agreement: n/a (0 cases)');
+    const c = evaluateSubmission(dir);
+    expect(c.common).toBeNull();
+    expect(c.scenarios.every((s) => s.exclusions.length === 1)).toBe(true);
+    expect(['HLM-01', 'HLM-02', 'HLM-03', 'HLM-04', 'HLM-05'].map((id) => exclusionOf(c, id)[0])).toEqual([
+      'execution-error',
+      'unresolved',
+      'recorded-only',
+      'proposal-unverified',
+      'missing',
+    ]);
+    expect(publicFiles(c).markdown).toMatch(/Opposite verdicts \| n\/a/);
+    const to = targets();
+    const refused = compare(dir, { accept: true, reviewed: checksumIn(first.output), targets: to });
+    expect(refused.errors).toEqual(['nothing could be compared, so there is no result to publish']);
+    expect(read(to)).toBe('{"status":"earlier"}earlier');
+  });
+
+  it('tc301 disagreements are visible and do not fail a valid comparison', () => {
+    const dir = secretFolder([row('HLM-11', 'same'), row('HLM-07', 'different')]);
+    const { code, output: text } = compare(dir);
+    expect(code).toBe(0);
+    expect(text).toContain('Agreement: 0.0 % (0/2)');
+    expect(publicFiles(evaluateSubmission(dir)).markdown).toContain(
+      '| HLM-11 | incorrect | different | same |',
+    );
+  });
+
+  it('tc302 synthetic data is never published, with or without a review', () => {
+    const to = targets();
+    const { output: text } = compare(folderWith([row('HLM-07', 'same')], { origin: 'synthetic' }));
+    for (const folder of [DEMO, folderWith([row('HLM-07', 'same')], { origin: 'synthetic' })]) {
+      const refused = compare(folder, { accept: true, reviewed: checksumIn(text), targets: to });
+      expect(refused.errors.join()).toContain('synthetic data is never published');
+    }
+    expect(read(to)).toBe('{"status":"earlier"}earlier');
+  });
+
+  it('tc303 inside the repository, only private/ is accepted and nothing is written elsewhere', () => {
+    const wrong = compare(fromRoot('docs'));
+    expect(wrong.errors).toEqual(['inside this repository, external files belong in private/']);
+    expect(fs.existsSync(fromRoot('docs', 'comparison'))).toBe(false);
+  });
+});
+
+describe('publication check', () => {
+  const waiting = publicFiles(evaluateSubmission(DEFAULT_SUBMISSION));
+  /** The waiting summary with one text changed, in both files. */
+  const withText = (text: string) => {
+    const summary = JSON.parse(waiting.json) as PublicSummary;
+    const [first] = summary.scenarios;
+    if (first) first.title = text;
+    return { json: JSON.stringify(summary), markdown: publicMarkdown(summary) };
+  };
 
   it.each([
-    ['a home folder', 'C:\\Users\\someone\\project'],
-    ['a home folder', '/home/someone/project'],
-    ['an email address', 'someone@mail.test'],
-  ])('tc238 %s in the raw file is found: %s', (what, text) => {
-    const raw = { results: [{ id: 'HLM-07', verdict: 'same', reasons: [text] }] };
-    expect(problemsOf(folderWith(raw))).toContain(`contains ${what}`);
+    ['an email address', 'ask erika@evaluator.test'],
+    ['a home folder', '/home/erika/run'],
+    ['a home folder', 'C:\\Users\\erika\\run'],
+    ['an absolute Windows path', 'D:\\work\\results.json'],
+    ['a file URL', 'file:///tmp/results.json'],
+  ])('tc304 %s is found in both files: %s', (what, text) => {
+    const found = publicationProblems(withText(text), [], waiting).map((p) => p.message);
+    expect(found).toContain(`the JSON summary contains ${what}`);
+    expect(found).toContain(`the Markdown summary contains ${what}`);
   });
 
-  it('tc239 an empty file, a wrong version and an unknown name are problems', () => {
-    expect(problemsOf(folderWith({ results: [] }))).toContain('has no results');
-    expect(problemsOf(folderWith(results(['HLM-99', 'same'])))).toContain('fits no scenario');
-    const rows = [{ id: 'HLM-07', healguard_verdict: 'same' }];
-    expect(problemsOf(folderWith({ healguard_version: '1.0.0', rows }))).toContain('names HealGuard 1.0.0');
+  it('tc305 private text is found whatever its case; text the benchmark publishes anyway is no secret', () => {
+    expect(publicationProblems(withText('by ERIKA  B.'), ['Erika B.'], waiting)).toHaveLength(2);
+    expect(publicationProblems(waiting, ['accessible name changed', 'x'], waiting)).toEqual([]);
   });
 
-  it('tc240 a mapping without a raw file is a problem', () => {
-    const mapping = [{ externalId: 'a', scenarioId: 'HLM-01' }];
-    expect(problemsOf(folderWith({}, { raw: null, mapping }))).toContain('need a raw file');
+  it('tc306 a field that is not on the list stops the publication, also inside the metadata', () => {
+    const summary = JSON.parse(waiting.json) as PublicSummary & { benchmark: { run: object } };
+    Object.assign(summary.benchmark.run, { evaluator: 'someone' });
+    const files = { json: JSON.stringify(summary), markdown: waiting.markdown };
+    expect(publicationProblems(files, [], waiting)[0]?.message).toContain(
+      'must NOT have additional properties',
+    );
   });
 });
 
 describe('published state', () => {
   const awaiting = evaluateSubmission(DEFAULT_SUBMISSION);
 
-  it('tc241 no external result is claimed while none has arrived', () => {
+  it('tc307 the tracked example claims no external result', () => {
     const submission = readJson<Submission>(path.join(DEFAULT_SUBMISSION, 'submission.json'));
     expect(submission).toMatchObject({ origin: 'external', raw: null, evaluator: null, tool: null });
     expect(awaiting.status).toBe('Awaiting external evaluation results');
     expect(awaiting).toMatchObject({ external: null, agreement: null, common: null });
-    expect(awaiting.scenarios.every((s) => s.external === null && s.relation === 'not-compared')).toBe(true);
+    expect(awaiting.scenarios.every((s) => s.external === null && !s.exclusions.length)).toBe(true);
   });
 
-  it('tc242 the committed reports are what the code writes', () => {
-    const published = (file: string): string => fs.readFileSync(fromRoot(...file.split('/')), 'utf8');
-    expect(published('docs/EXTERNAL_COMPARISON.md')).toBe(comparisonMarkdown(awaiting));
-    expect(JSON.parse(published('reports/comparison/healguard-original-18.json'))).toEqual(
-      JSON.parse(JSON.stringify(awaiting)),
-    );
+  it('tc308 the published files belong together, pass the check and are the waiting state until results exist', () => {
+    const published = {
+      json: fs.readFileSync(PUBLISHED.json, 'utf8'),
+      markdown: fs.readFileSync(PUBLISHED.markdown, 'utf8'),
+    };
+    const summary = JSON.parse(published.json) as PublicSummary;
+    const waiting = publicFiles(awaiting);
+    expect(published.markdown).toBe(publicMarkdown(summary));
+    expect(publicationProblems(published, [], waiting)).toEqual([]);
+    if (summary.status === STATUS.awaiting) expect(published.json).toBe(waiting.json);
   });
 
-  it('tc243 the synthetic demonstration says that it is invented', () => {
+  it('tc309 the synthetic demonstration says that it is invented and keeps its table', () => {
     const demo = evaluateSubmission(DEMO);
     expect(demo.status).toBe(STATUS.synthetic);
-    const text = comparisonMarkdown(demo);
-    expect(text).toContain('is invented');
-    expect(text).toContain('## Disagreements');
-    expect(text).toContain('## Not compared');
+    expect(demo.agreement?.table).toEqual({
+      same: { same: 4, uncertain: 0, different: 0 },
+      uncertain: { same: 0, uncertain: 5, different: 2 },
+      different: { same: 1, uncertain: 1, different: 2 },
+    });
+    const text = detailedMarkdown(demo);
+    for (const part of ['is invented', '## Disagreements', '## Not compared']) expect(text).toContain(part);
   });
 
-  it('tc244 text of an external file cannot become markup', () => {
+  it('tc310 text of an external file cannot become markup', () => {
     const reason = '`</td> @someone [link](https://example.com) | x\ny';
-    const dir = folderWith({ results: [{ id: 'HLM-11', verdict: 'same', reasons: [reason] }] });
-    expect(comparisonMarkdown(evaluateSubmission(dir))).toContain(
-      "`'</td> @someone [link](https://example.com) \\| x y`",
-    );
+    const c = evaluateRows([row('HLM-11', 'same', { reasons: [reason] })]);
+    expect(detailedMarkdown(c)).toContain("`'</td> @someone [link](https://example.com) \\| x y`");
+  });
+
+  it('tc311 git tracks nothing private, and no workflow reads or uploads it', () => {
+    const git = (...args: string[]): string[] =>
+      execFileSync('git', args, { cwd: fromRoot(), encoding: 'utf8' }).split('\n').filter(Boolean);
+    expect(git('ls-files', 'private')).toEqual([]);
+    expect(git('ls-files', 'evaluations').sort()).toEqual([
+      'evaluations/healguard-original-18/reference.json',
+      'evaluations/healguard-original-18/submission.json',
+    ]);
+    // Throws when a path is not ignored
+    const ignored = ['private/external/raw.json', 'evaluations/healguard-original-18/raw.json'];
+    expect(git('check-ignore', ...ignored)).toEqual(ignored);
+    for (const file of listFiles(fromRoot('.github', 'workflows'))) {
+      expect(fs.readFileSync(file, 'utf8')).not.toMatch(/private\/|--submission|compare:private/);
+    }
   });
 });
 
