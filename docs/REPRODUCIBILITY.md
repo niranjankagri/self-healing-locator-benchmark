@@ -1,0 +1,99 @@
+# Reproducibility
+
+## What is pinned
+
+| Part                        | Version                                                                   |
+| --------------------------- | ------------------------------------------------------------------------- |
+| HealGuard                   | npm `healguard` 1.0.0, tag `v1.0.0`, commit `f600445`                     |
+| Healenium project           | `niranjankagri/healenium-self-healing-tests` at `3eb32e3`                 |
+| Healenium                   | healenium-web 3.7.0, hlm-backend 4.0.0 (by digest), selector-imitator 1.6 |
+| Selenium, TestNG            | 4.54.0, 7.12.0                                                            |
+| Playwright and its browsers | 1.66.1                                                                    |
+| Everything else in npm      | `package-lock.json`                                                       |
+| GitHub Actions              | Commit hashes                                                             |
+
+Chrome for the live run is the installed one; its version is stored with the proposals.
+
+## Recorded benchmark
+
+Needs Node 24.12 or newer. The commands are the same in PowerShell, on Linux and on macOS.
+
+```bash
+git clone https://github.com/niranjankagri/self-healing-locator-benchmark
+cd self-healing-locator-benchmark
+npm ci
+npm run setup
+npm run benchmark
+npm run report
+npm run report:serve
+```
+
+`npm run setup -- chromium firefox webkit` installs all browsers. On Linux, `CI=1 npm run setup` also installs the
+system packages the browsers need.
+
+The run is valid when the last log line says `the run is valid` and the exit code is 0. It fails when a verdict
+differs from [`reports/reviewed/verdicts.json`](../reports/reviewed/verdicts.json).
+
+## Live Healenium
+
+Needs Docker with Compose, a JDK 21 or newer, Google Chrome, and the free ports 7878 and 18000.
+
+```bash
+npm run benchmark:live
+```
+
+It starts the backend with an empty database, checks out the Healenium project into `.cache/` at the pinned
+commit, runs both Java suites, evaluates the answers and removes the containers and their data again. Logs are in
+`output/live/`.
+
+## All commands
+
+| Command                                                  | What it does                                                |
+| -------------------------------------------------------- | ----------------------------------------------------------- |
+| `npm run validate`                                       | Schemas, labels, checksums, upstream comparison; no browser |
+| `npm run record`                                         | Record the baselines; `-- --check` only compares them       |
+| `npm run benchmark`                                      | All recorded datasets                                       |
+| `npm run benchmark:original`, `:extended`, `:holdout`    | One dataset                                                 |
+| `npm run benchmark:behaviour`                            | Strategy E only                                             |
+| `npm run benchmark:repeat`                               | Every case five times                                       |
+| `npm run benchmark:performance`                          | Durations, one lookup at a time                             |
+| `npm run benchmark:live`                                 | Fresh Healenium proposals                                   |
+| `npm run report`, `npm run report:serve`                 | Build and open the dashboard                                |
+| `npm run test:unit`, `test:integration`, `test:coverage` | Tests; the dashboard part needs a built report              |
+| `npm run lint`, `format:check`, `typecheck`              | Static checks                                               |
+| `npm run clean`                                          | Delete `output`, `site` and `coverage`                      |
+
+Options go after `--`:
+
+```bash
+npm run benchmark -- --scenario HLM-11 --headed
+npm run benchmark -- --dataset extended --category accessibility --browser webkit
+npm run benchmark -- --mode live --output output/live-run
+```
+
+`node src/cli.ts --help` lists them all. Defaults can come from the environment, see `.env.example`.
+
+## What a run leaves behind
+
+| File                                   | Content                                                               |
+| -------------------------------------- | --------------------------------------------------------------------- |
+| `output/raw/<mode>-<browser>.jsonl`    | One line per execution, written before anything is evaluated          |
+| `output/results/<mode>-<browser>.json` | The whole run: manifest, cases, labels, answers, audit                |
+| `output/results/partial-...json`       | A filtered run; never used for the report                             |
+| `output/screenshots/`                  | Both releases with the original, proposed and expected element marked |
+| `output/results/live-comparison.json`  | Live against recorded heals                                           |
+
+The manifest holds versions, commits, dataset checksums, times and the platform. It holds no user name, host name
+or path; a test checks that.
+
+## Replaying a case
+
+Every case id works with `--scenario`. The raw answer has HealGuard's reasons and both fingerprints; the
+dashboard shows the same with the screenshots.
+
+## When a pinned version changes
+
+1. Update the version and run `npm run benchmark`. The gate lists every changed verdict.
+2. Look at each one. Then `npm run benchmark -- --accept` stores them as reviewed.
+3. For Healenium, renew the recording: `npm run benchmark:live -- --accept`.
+4. Describe the changes in `CHANGELOG.md`.
