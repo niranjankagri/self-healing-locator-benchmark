@@ -1,0 +1,4 @@
+<h1>Orders</h1><div class="bar"><button class="s-btn" aria-label="Search"><i class="icon-magnifier"></i></button> <button class="c-btn" aria-label="Clear"><i class="icon-cross"></i></button></div>
+<script>
+act('.s-btn', 'GET', '/api/orders/search', undefined, 'Searching orders'); act('.c-btn', 'POST', '/api/search/clear', undefined, 'Cleared');
+</script>

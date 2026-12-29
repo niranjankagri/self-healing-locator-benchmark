@@ -1,0 +1,4 @@
+<h1>Desk</h1><button class="hb g" aria-label="Settings"><i class="icon-gear"></i></button><button class="hb b" aria-label="Notifications"><i class="icon-bell"></i></button><span class="unread">4</span><span class="online">12</span>
+<script>
+act('.hb.b', 'POST', '/api/notifications/read', undefined, 'Notifications opened'); act('.hb.g', 'POST', '/api/settings/open', undefined, 'Settings opened');
+</script>

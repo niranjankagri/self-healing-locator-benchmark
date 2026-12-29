@@ -1,0 +1,4 @@
+<h1>Close the day</h1><div class="step"><p>Bank transfer sent</p><button class="z">Confirm</button></div><div class="step"><p>Cash counted</p><button class="z">Confirm</button></div>
+<script>
+act('.step:nth-of-type(2) .z', 'POST', '/api/day/confirm', { step: 'cash' }, 'Confirmed'); act('.step:nth-of-type(1) .z', 'POST', '/api/day/confirm', { step: 'bank' }, 'Confirmed');
+</script>

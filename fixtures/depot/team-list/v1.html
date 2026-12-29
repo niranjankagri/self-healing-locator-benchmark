@@ -1,0 +1,4 @@
+<h1>Team</h1><ul class="team"><li>Amara <button class="mk-a">Make manager</button><button class="rm-a">Remove</button></li><li>Jonas <button class="mk-j">Make manager</button><button class="rm-j">Remove</button></li></ul>
+<script>
+act('.mk-a', 'POST', '/api/team/amara/manager', undefined, 'Done'); act('.mk-j', 'POST', '/api/team/jonas/manager', undefined, 'Done'); act('.rm-a', 'DELETE', '/api/team/amara', undefined, 'Removed'); act('.rm-j', 'DELETE', '/api/team/jonas', undefined, 'Removed');
+</script>

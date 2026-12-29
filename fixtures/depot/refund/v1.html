@@ -1,0 +1,4 @@
+<h1>Refund order 77</h1><button class="r-part">Refund deposit</button><button class="r-all">Refund everything</button><button class="r-no">Close</button>
+<script>
+act('.r-part', 'POST', '/api/refunds', { order: 77, amount: 50 }, 'Refund sent'); act('.r-all', 'POST', '/api/refunds', { order: 77, amount: 300 }, 'Refund sent'); on('.r-no', () => go('/orders/77'));
+</script>

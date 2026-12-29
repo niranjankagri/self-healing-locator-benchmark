@@ -1,0 +1,7 @@
+<h1>Account</h1>
+<form id="profile" aria-label="Profile"><label for="nm">Display name</label><input id="nm" name="display"><button class="save-profile">Save</button></form>
+<form id="pwd" aria-label="Notification rules"><label for="dg">Daily digest at</label><input id="dg" name="digest"><button class="save-rules">Save</button></form>
+<script>
+act('.save-profile', 'PUT', '/api/profile', () => formData('#profile'), 'Profile saved');
+act('.save-rules', 'PUT', '/api/rules', () => formData('#pwd'), 'Rules saved');
+</script>

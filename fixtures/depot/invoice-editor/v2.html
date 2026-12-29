@@ -1,0 +1,11 @@
+<h1>New invoice</h1>
+<form id="ember730">
+  <label for="ember731">Customer</label> <input id="ember731" name="customer">
+  <label for="ember732">Reference</label> <input id="ember732" name="reference">
+  <button id="ember733" type="submit">Save invoice</button>
+  <button id="ember734" type="button">Cancel</button>
+</form>
+<script>
+act('#ember733', 'POST', '/api/invoices', () => formData('#ember730'), 'Invoice saved');
+act('#ember734', 'DELETE', '/api/drafts/current', undefined, 'Draft discarded');
+</script>

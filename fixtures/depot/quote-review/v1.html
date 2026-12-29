@@ -1,0 +1,7 @@
+<h1>Quote Q-88</h1>
+<button data-action="approve-quote">Approve quote</button>
+<button data-action="reject-quote">Reject quote</button>
+<script>
+act('[data-action=approve-quote]', 'POST', '/api/quotes/88/approve', undefined, 'Quote approved');
+act('[data-action=reject-quote]', 'POST', '/api/quotes/88/reject', undefined, 'Quote rejected');
+</script>

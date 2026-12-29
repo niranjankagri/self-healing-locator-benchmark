@@ -1,0 +1,4 @@
+<h1>Order 12</h1><form aria-label="Order tools"><button type="button" class="pn">Pin</button><button type="button" class="kp">Keep on top</button></form>
+<script>
+act('.pn', 'POST', '/api/orders/12/map-pin', undefined, 'Location pinned'); act('.kp', 'PUT', '/api/orders/12/pin', { pinned: true }, 'Pinned');
+</script>

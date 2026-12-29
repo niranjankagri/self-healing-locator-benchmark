@@ -1,0 +1,8 @@
+<h1>Stock</h1><ul class="cards">
+<li><h2>Hammer drill</h2><p>2 left</p><button class="btn-details" data-sku="HD1">Details</button> <button class="btn-reorder" data-sku="HD1">Reorder</button></li>
+<li><h2>Angle grinder</h2><p>0 left</p><button class="btn-details" data-sku="AG4">Details</button> <button class="btn-reorder" data-sku="AG4">Reorder</button></li>
+<li><h2>Jigsaw</h2><p>5 left</p><button class="btn-details" data-sku="JS2">Details</button> <button class="btn-reorder" data-sku="JS2">Reorder</button></li></ul>
+<script>
+act('.btn-reorder', 'POST', '/api/purchase-orders', e => ({ sku: e.dataset.sku }), 'Purchase order created');
+act('.btn-details', 'GET', e => '/api/stock/' + e.dataset.sku, undefined, 'Details loaded');
+</script>

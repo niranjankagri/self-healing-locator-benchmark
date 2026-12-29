@@ -1,0 +1,4 @@
+<h1>Close the day</h1><div class="step"><p>Cash counted</p><button class="k1">Confirm</button></div><div class="step"><p>Bank transfer sent</p><button class="k2">Confirm</button></div>
+<script>
+act('.k1', 'POST', '/api/day/confirm', { step: 'cash' }, 'Confirmed'); act('.k2', 'POST', '/api/day/confirm', { step: 'bank' }, 'Confirmed');
+</script>

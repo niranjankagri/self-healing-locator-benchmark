@@ -1,0 +1,8 @@
+<h1>Order 2041</h1>
+<div class="toolbar"><button class="toolbar__print">Print picking list</button><button class="toolbar__export">Export order</button><button class="toolbar__hold">Put on hold</button></div>
+<p>Status: <span class="order-status">Ready to pick</span> <span class="order-age">2 days old</span></p>
+<script>
+act('.toolbar__print', 'POST', '/api/print-jobs', { order: 2041 }, 'Picking list sent to printer');
+act('.toolbar__export', 'POST', '/api/exports', { order: 2041 }, 'Export started');
+act('.toolbar__hold', 'PATCH', '/api/orders/2041', { hold: true }, 'Order on hold');
+</script>

@@ -1,0 +1,8 @@
+<h1>Order 2041</h1>
+<div class="tb"><button class="tb-btn tb-btn--print">Print picking list</button><button class="tb-btn tb-btn--export">Export order</button><button class="tb-btn tb-btn--hold">Put on hold</button></div>
+<p>Status: <span class="badge badge-ok">Ready to pick</span> <span class="badge badge-muted">2 days old</span></p>
+<script>
+act('.tb-btn--print', 'POST', '/api/print-jobs', { order: 2041 }, 'Picking list sent to printer');
+act('.tb-btn--export', 'POST', '/api/exports', { order: 2041 }, 'Export started');
+act('.tb-btn--hold', 'PATCH', '/api/orders/2041', { hold: true }, 'Order on hold');
+</script>

@@ -1,0 +1,7 @@
+<h1>Work light</h1><svg width="0" height="0"><symbol id="pencil" viewBox="0 0 10 10"><path d="M0 10l8-8 2 2-8 8z"/></symbol></svg>
+<ul><li>Price 6.00 <button class="ip"><svg width="16" height="16"><use href="#pencil"/></svg></button></li>
+<li>Stock 14 <button class="is"><svg width="16" height="16"><use href="#pencil"/></svg></button></li></ul>
+<script>
+act('.ip', 'POST', '/api/tools/light/edit', { field: 'price' }, 'Editing price');
+act('.is', 'POST', '/api/tools/light/edit', { field: 'stock' }, 'Editing stock');
+</script>

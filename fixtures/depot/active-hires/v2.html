@@ -1,0 +1,9 @@
+<h1>Active hires</h1>
+<div class="grid"><table><thead><tr><th>Tool</th><th>Customer</th><th>Due</th><th>Actions</th></tr></thead><tbody>
+<tr><td>Cement mixer</td><td>Harbour Build</td><td>12 May</td><td><button class="ext" data-id="71">Extend</button> <button class="rtn" data-id="71">Return</button></td></tr>
+<tr><td>Floor sander</td><td>Nordic Tools</td><td>14 May</td><td><button class="ext" data-id="72">Extend</button> <button class="rtn" data-id="72">Return</button></td></tr>
+<tr><td>Tile saw</td><td>Harbour Build</td><td>15 May</td><td><button class="ext" data-id="73">Extend</button> <button class="rtn" data-id="73">Return</button></td></tr></tbody></table></div>
+<script>
+act('.rtn', 'POST', e => '/api/hires/' + e.dataset.id + '/return', undefined, 'Return booked');
+act('.ext', 'POST', e => '/api/hires/' + e.dataset.id + '/extend', undefined, 'Hire extended');
+</script>

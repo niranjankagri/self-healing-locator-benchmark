@@ -1,0 +1,4 @@
+<h1>Damage claim 31</h1><p>Broken handle, 45.00</p><button class="ok">Approve</button><button class="no">Reject</button>
+<script>
+act('.ok', 'POST', '/api/claims/31/decision', { decision: 'approved' }, 'Claim approved'); act('.no', 'POST', '/api/claims/31/decision', { decision: 'rejected' }, 'Claim rejected');
+</script>

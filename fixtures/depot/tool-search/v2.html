@@ -1,0 +1,4 @@
+<h1>Find a tool</h1><input class="search-input" placeholder="Search tools by name"><button class="search-go">Go</button><h2>Newsletter</h2><input class="news-input" placeholder="Your email address"><button class="news-go">Subscribe</button>
+<script>
+act('.search-go', 'POST', '/api/searches', () => ({ q: $('.search-input').value }), 'Searching'); act('.news-go', 'POST', '/api/newsletter', () => ({ email: $('.news-input').value }), 'Subscribed');
+</script>

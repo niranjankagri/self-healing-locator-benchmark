@@ -1,0 +1,4 @@
+<h1>Hire a ladder</h1><form id="h"><label for="qt">Quantity</label><input id="qt" name="quantity" type="number"><label for="dy">Days</label><input id="dy" name="days" type="number"><button id="hr">Hire</button></form>
+<script>
+act('#hr', 'POST', '/api/hires', () => formData('#h'), 'Hired');
+</script>

@@ -1,0 +1,8 @@
+<h1>Delivery address</h1>
+<form id="addr"><label for="pc">Postcode</label><input id="pc" name="postcode" data-testid="delivery-postcode">
+<label for="ct">City</label><input id="ct" name="city" data-testid="delivery-city">
+<button type="button" data-testid="find-address">Find address</button> <button type="submit" data-testid="save-address">Save address</button></form>
+<script>
+act('[data-testid=find-address]', 'GET', '/api/addresses/search', undefined, 'Address found');
+act('[data-testid=save-address]', 'PUT', '/api/addresses/delivery', () => formData('#addr'), 'Address saved');
+</script>

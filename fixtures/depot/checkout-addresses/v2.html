@@ -1,0 +1,9 @@
+<h1>Checkout</h1>
+<form id="f"><h2>Billing address</h2><label for="b-street">Street</label><input id="b-street" name="bill_street"><button type="button" class="saved-billing">Use saved address</button>
+<h2>Shipping address</h2><label for="s-street">Street</label><input id="s-street" name="ship_street"><button type="button" class="saved-shipping">Use saved address</button>
+<button type="submit" id="continue">Continue</button></form>
+<script>
+act('.saved-billing', 'POST', '/api/checkout/address', { kind: 'billing' }, 'Billing address filled');
+act('.saved-shipping', 'POST', '/api/checkout/address', { kind: 'shipping' }, 'Shipping address filled');
+act('#continue', 'POST', '/api/checkout', () => formData('#f'), 'Continue');
+</script>

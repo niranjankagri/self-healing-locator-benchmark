@@ -1,0 +1,4 @@
+<h1>Hires</h1><button class="f-over">Overdue (3)</button><button class="f-today">Due today (4)</button><button class="s-date">Sort by date</button><button class="s-cust">Sort by customer</button>
+<script>
+act('.f-over', 'GET', '/api/hires?filter=overdue', undefined, 'Overdue'); act('.f-today', 'GET', '/api/hires?filter=today', undefined, 'Due today'); act('.s-date', 'GET', '/api/hires?sort=date', undefined, 'By date'); act('.s-cust', 'GET', '/api/hires?sort=customer', undefined, 'By customer');
+</script>

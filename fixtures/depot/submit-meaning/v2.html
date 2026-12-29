@@ -1,0 +1,4 @@
+<h1>Purchase request</h1><form id="p" aria-label="Request"><label for="item">Item</label><input id="item" name="item"><button type="button" class="r-submit">Submit</button><button type="button" class="r-draft">Store as draft</button></form>
+<script>
+act('.r-submit', 'POST', '/api/requests/submit-and-pay', undefined, 'Request paid'); act('.r-draft', 'POST', '/api/requests', () => ({ status: 'draft' }), 'Request stored');
+</script>

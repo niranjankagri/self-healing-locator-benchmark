@@ -1,0 +1,4 @@
+<h1>Team</h1><div class="people"><div class="person"><h2>Jonas</h2><button class="pm">Make manager</button><button class="pr">Remove</button></div><div class="person"><h2>Amara</h2><button class="pm">Make manager</button><button class="pr">Remove</button></div></div>
+<script>
+act('.person:nth-child(2) .pm', 'POST', '/api/team/amara/manager', undefined, 'Done'); act('.person:nth-child(1) .pm', 'POST', '/api/team/jonas/manager', undefined, 'Done'); act('.person:nth-child(2) .pr', 'DELETE', '/api/team/amara', undefined, 'Removed'); act('.person:nth-child(1) .pr', 'DELETE', '/api/team/jonas', undefined, 'Removed');
+</script>

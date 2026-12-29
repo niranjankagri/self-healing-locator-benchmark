@@ -1,0 +1,4 @@
+<h1>Basket total 98.00</h1><div class="mobile-bar" hidden><button class="m-checkout">Checkout</button></div><button class="d-checkout">Checkout</button><button class="promo" disabled>Apply voucher</button>
+<script>
+act('.d-checkout', 'POST', '/api/checkout', undefined, 'Checkout started'); act('.m-checkout', 'POST', '/api/checkout', { source: 'mobile' }, 'Checkout started'); act('.promo', 'POST', '/api/voucher', undefined, 'Voucher applied');
+</script>

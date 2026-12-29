@@ -1,0 +1,7 @@
+<h1>Catalog</h1>
+<div class="tile"><h3>Ladder</h3><p>12.00</p><button class="add" data-id="ladder">Add</button></div>
+<div class="tile"><h3>Scaffold tower</h3><p>80.00</p><button class="add" data-id="scaffold">Add</button></div>
+<div class="tile"><h3>Work light</h3><p>6.00</p><button class="add" data-id="light">Add</button></div>
+<script>
+act('.add', 'POST', '/api/basket', e => ({ tool: e.dataset.id }), 'Added');
+</script>

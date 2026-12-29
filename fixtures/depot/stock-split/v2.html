@@ -1,0 +1,4 @@
+<h1>Adjust stock</h1><div class="row"><span>Trestle</span><button class="plus-one" data-t="trestle">Add one</button></div><div class="row"><span>Ladder</span><button class="plus-one" data-t="ladder">Add one</button></div>
+<script>
+act('.plus-one', 'POST', '/api/stock/adjust', e => ({ tool: e.dataset.t, by: 1 }), 'Adjusted');
+</script>

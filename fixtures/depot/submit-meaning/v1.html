@@ -1,0 +1,4 @@
+<h1>Purchase request</h1><form id="p" aria-label="Request"><label for="it">Item</label><input id="it" name="item"><button type="button" class="sub">Submit</button></form>
+<script>
+act('.sub', 'POST', '/api/requests', () => ({ status: 'draft' }), 'Request stored');
+</script>

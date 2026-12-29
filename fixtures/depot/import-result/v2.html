@@ -1,0 +1,7 @@
+<div class="panel"><div class="panel-body"><h1>Stock import</h1>
+<div class="notice notice-error">3 lines could not be imported</div>
+<div class="actions"><button id="import-retry">Retry import</button><button id="import-discard">Discard import</button></div></div></div>
+<script>
+act('#import-retry', 'POST', '/api/imports/9/retry', undefined, 'Import restarted');
+act('#import-discard', 'DELETE', '/api/imports/9', undefined, 'Import discarded');
+</script>

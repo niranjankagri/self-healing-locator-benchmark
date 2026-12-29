@@ -1,0 +1,4 @@
+<h1>Review order</h1><button class="cta">Place order</button><button class="cta-secondary">Discard order</button>
+<script>
+act('.cta', 'POST', '/api/orders', undefined, 'Order placed'); act('.cta-secondary', 'DELETE', '/api/orders/draft', undefined, 'Order discarded');
+</script>

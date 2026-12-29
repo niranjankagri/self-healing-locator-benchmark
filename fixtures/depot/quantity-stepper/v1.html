@@ -1,0 +1,4 @@
+<h1>Ladder</h1><button class="minus">-</button> <output class="qty">2</output> <button class="plus">+</button> <button class="drop">Remove</button>
+<script>
+act('.plus', 'PATCH', '/api/basket/ladder', { quantity: 3 }, 'Quantity 3'); act('.minus', 'PATCH', '/api/basket/ladder', { quantity: 1 }, 'Quantity 1'); act('.drop', 'DELETE', '/api/basket/ladder', undefined, 'Removed');
+</script>
