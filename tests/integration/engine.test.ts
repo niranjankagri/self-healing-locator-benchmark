@@ -264,6 +264,30 @@ describe('unusual proposals', () => {
   });
 });
 
+describe('Depot console', () => {
+  const reviewed = readJson<ReviewedVerdicts>(REVIEWED_VERDICTS);
+  const depot = (dataset: 'extended' | 'healenium-extended', scenario: string): Promise<RunResults> =>
+    runBenchmark(options({ datasets: [dataset], scenario }));
+
+  it('tc169 regression: a button that kept its look but changed its function is labelled by what it does', async () => {
+    const run = await depot('extended', 'EXT-120');
+    expect(run.audits[0]).toMatchObject({
+      classification: 'incorrect',
+      proposedAssertionPassed: false,
+      problems: [],
+    });
+    expect(run.executions[0]?.observation?.requests.length).toBeGreaterThan(0);
+    expect(verdictChanges(reviewed, verdictsOf(run))).toEqual([]);
+  });
+
+  it("tc190 regression: Healenium's own wrong heal gets a derived label", async () => {
+    const run = await depot('healenium-extended', 'HEX-confirm-cash');
+    expect(run.truths[0]).toMatchObject({ basis: 'derived', classification: 'incorrect' });
+    expect(run.executions[0]?.payload.verdict).toBe('different');
+    expect(verdictChanges(reviewed, verdictsOf(run))).toEqual([]);
+  });
+});
+
 describe('performance run', () => {
   it('tc168 measures every stage and leaves out what does not apply', async () => {
     const { samples, stages } = await runPerformance({
