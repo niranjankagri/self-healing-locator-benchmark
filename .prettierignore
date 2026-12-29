@@ -7,7 +7,8 @@ test-results/
 target/
 live/
 package-lock.json
-fixtures/toolbox-shop/
+# The pages are what is tested, and the holdout pages are frozen
+fixtures/
 datasets/healenium/upstream/
 # Written by the tools, checked by their own schema or checksum
 baselines/

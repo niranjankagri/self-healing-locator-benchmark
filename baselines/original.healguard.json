@@ -1,0 +1,774 @@
+{
+  "cart-count": {
+    "tag": "span",
+    "role": "",
+    "name": "2",
+    "text": "2",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "",
+    "container": "nav",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.90081787109375,
+      "y": 0.014444444444444444,
+      "w": 0.025,
+      "h": 0.023333333333333334
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "cart-count"
+      ],
+      "attrs": {},
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "a"
+    }
+  },
+  "cart-row-1": {
+    "tag": "td",
+    "role": "cell",
+    "name": "torque wrench",
+    "text": "torque wrench",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "your cart",
+    "container": "tr:€49.00",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "torque wrench"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "€49.00"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.2076388888888889,
+      "w": 0.41002197265625,
+      "h": 0.041666666666666664
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "item-name"
+      ],
+      "attrs": {},
+      "depth": 6,
+      "siblingIndex": 0,
+      "parentTag": "tr"
+    }
+  },
+  "cart-row-2": {
+    "tag": "td",
+    "role": "cell",
+    "name": "socket set",
+    "text": "socket set",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "your cart",
+    "container": "tr:€35.50",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "socket set"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "€35.50"
+    ],
+    "box": {
+      "x": 0.203125,
+      "y": 0.24930555555555556,
+      "w": 0.41002197265625,
+      "h": 0.042222222222222223
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "item-name"
+      ],
+      "attrs": {},
+      "depth": 6,
+      "siblingIndex": 0,
+      "parentTag": "tr"
+    }
+  },
+  "cart-total": {
+    "tag": "strong",
+    "role": "",
+    "name": "€84.50",
+    "text": "€84.50",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "your cart",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "€84.50"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "torque wrench €49.00 socket set €35.50",
+      "total: €84.50"
+    ],
+    "box": {
+      "x": 0.23553466796875,
+      "y": 0.3098611111111111,
+      "w": 0.03934326171875,
+      "h": 0.023333333333333334
+    },
+    "dom": {
+      "id": "cart-total",
+      "classes": [],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "p"
+    }
+  },
+  "checkout": {
+    "tag": "button",
+    "role": "button",
+    "name": "checkout",
+    "text": "checkout",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "your cart",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "checkout"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.203125,
+      "y": 0.36875,
+      "w": 0.07213134765625,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "checkout",
+      "classes": [
+        "primary"
+      ],
+      "attrs": {
+        "type": "button",
+        "onclick": "placeOrder()"
+      },
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "log-out": {
+    "tag": "button",
+    "role": "button",
+    "name": "log out",
+    "text": "log out",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "",
+    "container": "nav",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "log out"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.929248046875,
+      "y": 0.013333333333333334,
+      "w": 0.052001953125,
+      "h": 0.025555555555555557
+    },
+    "dom": {
+      "id": "logout",
+      "classes": [],
+      "attrs": {
+        "type": "button",
+        "onclick": "logout()"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "nav"
+    }
+  },
+  "login-button": {
+    "tag": "button",
+    "role": "button",
+    "name": "log in",
+    "text": "log in",
+    "type": "submit",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "sign in",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "log in"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.221875,
+      "y": 0.3720833333333333,
+      "w": 0.05650634765625,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "login-button",
+      "classes": [
+        "primary"
+      ],
+      "attrs": {
+        "type": "submit"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "login-email": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "email",
+    "text": "",
+    "type": "email",
+    "nameAttr": "email",
+    "hrefPath": "",
+    "label": "email",
+    "heading": "sign in",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "email",
+    "altNames": [
+      "email"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 2
+    },
+    "peerNames": [
+      "password"
+    ],
+    "box": {
+      "x": 0.221875,
+      "y": 0.23541666666666666,
+      "w": 0.55625,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "email",
+      "classes": [],
+      "attrs": {
+        "name": "email",
+        "type": "email",
+        "autocomplete": "username"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "login-error": {
+    "tag": "div",
+    "role": "",
+    "name": "email or password is wrong.",
+    "text": "email or password is wrong.",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "sign in",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "email or password is wrong."
+    ],
+    "slot": {
+      "index": 2,
+      "count": 3
+    },
+    "peerNames": [
+      "email",
+      "password"
+    ],
+    "box": {
+      "x": 0.221875,
+      "y": 0.42430555555555555,
+      "w": 0.55625,
+      "h": 0.023333333333333334
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "error-message"
+      ],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "form"
+    }
+  },
+  "login-password": {
+    "tag": "input",
+    "role": "textbox",
+    "name": "password",
+    "text": "",
+    "type": "password",
+    "nameAttr": "password",
+    "hrefPath": "",
+    "label": "password",
+    "heading": "sign in",
+    "container": "form",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "password",
+    "altNames": [
+      "password"
+    ],
+    "slot": {
+      "index": 1,
+      "count": 2
+    },
+    "peerNames": [
+      "email"
+    ],
+    "box": {
+      "x": 0.221875,
+      "y": 0.3154166666666667,
+      "w": 0.55625,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "password",
+      "classes": [],
+      "attrs": {
+        "name": "password",
+        "type": "password",
+        "autocomplete": "current-password"
+      },
+      "depth": 4,
+      "siblingIndex": 1,
+      "parentTag": "form"
+    }
+  },
+  "open-cart": {
+    "tag": "a",
+    "role": "link",
+    "name": "cart 2",
+    "text": "cart",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "/cart.html",
+    "label": "",
+    "heading": "",
+    "container": "nav",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "cart 2"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.87470703125,
+      "y": 0.014444444444444444,
+      "w": 0.05111083984375,
+      "h": 0.023333333333333334
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "cart-link"
+      ],
+      "attrs": {
+        "href": "cart.html"
+      },
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "nav"
+    }
+  },
+  "order-heading": {
+    "tag": "h1",
+    "role": "heading",
+    "name": "thank you for your order",
+    "text": "thank you for your order",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "thank you for your order"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [],
+    "box": {
+      "x": 0.203125,
+      "y": 0.13604166666666667,
+      "w": 0.59375,
+      "h": 0.04777777777777778
+    },
+    "dom": {
+      "id": "order-confirmation",
+      "classes": [],
+      "attrs": {},
+      "depth": 3,
+      "siblingIndex": 0,
+      "parentTag": "main"
+    }
+  },
+  "order-number": {
+    "tag": "strong",
+    "role": "",
+    "name": "hs-1014",
+    "text": "hs-1014",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "thank you for your order",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "hs-1014"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "order number: hs-1014",
+      "paid: €84.50",
+      "€84.50"
+    ],
+    "box": {
+      "x": 0.287841796875,
+      "y": 0.2076388888888889,
+      "w": 0.05040283203125,
+      "h": 0.023333333333333334
+    },
+    "dom": {
+      "id": "order-number",
+      "classes": [],
+      "attrs": {},
+      "depth": 4,
+      "siblingIndex": 0,
+      "parentTag": "p"
+    }
+  },
+  "socket-add": {
+    "tag": "button",
+    "role": "button",
+    "name": "add to cart",
+    "text": "add to cart",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "socket set",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "add to cart"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "in cart",
+      "add to cart"
+    ],
+    "box": {
+      "x": 0.4177001953125,
+      "y": 0.30541666666666667,
+      "w": 0.0784912109375,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "add-to-cart",
+        "primary"
+      ],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "spirit-price": {
+    "tag": "p",
+    "role": "",
+    "name": "€12.25",
+    "text": "€12.25",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "spirit level",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "€12.25"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "torque wrench €49.00 add to cart",
+      "€49.00",
+      "socket set €35.50 add to cart",
+      "€35.50",
+      "spirit level €12.25 add to cart"
+    ],
+    "box": {
+      "x": 0.61978759765625,
+      "y": 0.2465277777777778,
+      "w": 0.16458740234375,
+      "h": 0.023333333333333334
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "price"
+      ],
+      "attrs": {},
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "torque-add": {
+    "tag": "button",
+    "role": "button",
+    "name": "add to cart",
+    "text": "add to cart",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "torque wrench",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 3,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "add to cart"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "add to cart"
+    ],
+    "box": {
+      "x": 0.215625,
+      "y": 0.30541666666666667,
+      "w": 0.0784912109375,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "add-to-cart",
+        "primary"
+      ],
+      "attrs": {
+        "type": "button"
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "torque-label": {
+    "tag": "button",
+    "role": "button",
+    "name": "in cart",
+    "text": "in cart",
+    "type": "button",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "torque wrench",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 2,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "in cart"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "in cart",
+      "add to cart"
+    ],
+    "box": {
+      "x": 0.215625,
+      "y": 0.30541666666666667,
+      "w": 0.05706787109375,
+      "h": 0.03888888888888889
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "add-to-cart",
+        "primary"
+      ],
+      "attrs": {
+        "type": "button",
+        "disabled": ""
+      },
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  },
+  "torque-price": {
+    "tag": "p",
+    "role": "",
+    "name": "€49.00",
+    "text": "€49.00",
+    "type": "",
+    "nameAttr": "",
+    "hrefPath": "",
+    "label": "",
+    "heading": "torque wrench",
+    "container": "",
+    "dupIndex": 0,
+    "dupCount": 1,
+    "icon": "",
+    "nearLabel": "",
+    "altNames": [
+      "€49.00"
+    ],
+    "slot": {
+      "index": 0,
+      "count": 1
+    },
+    "peerNames": [
+      "torque wrench €49.00 add to cart",
+      "socket set €35.50 add to cart",
+      "€35.50",
+      "spirit level €12.25 add to cart",
+      "€12.25"
+    ],
+    "box": {
+      "x": 0.215625,
+      "y": 0.2465277777777778,
+      "w": 0.1645751953125,
+      "h": 0.023333333333333334
+    },
+    "dom": {
+      "id": "",
+      "classes": [
+        "price"
+      ],
+      "attrs": {},
+      "depth": 5,
+      "siblingIndex": 0,
+      "parentTag": "div"
+    }
+  }
+}

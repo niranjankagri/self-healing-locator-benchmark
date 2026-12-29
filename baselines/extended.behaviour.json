@@ -1,0 +1,1567 @@
+{
+  "activate-spring": {
+    "effect": {
+      "requests": [
+        "POST /api/discounts/SPRING10"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/discounts/SPRING10",
+          "body": null
+        }
+      ],
+      "path": "/app/discount-codes",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "add-ladder": {
+    "effect": {
+      "requests": [
+        "POST /api/basket"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/basket",
+          "body": {
+            "tool": "ladder"
+          }
+        }
+      ],
+      "path": "/app/tool-catalog",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "address-find": {
+    "effect": {
+      "requests": [
+        "GET /api/addresses/search"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/addresses/search",
+          "body": null
+        }
+      ],
+      "path": "/app/delivery-address",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "address-postcode": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/addresses/delivery",
+          "body": {
+            "postcode": "1050 AB",
+            "city": ""
+          }
+        }
+      ],
+      "path": "/app/delivery-address",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "archive-order": {
+    "effect": {
+      "requests": [
+        "POST /api/orders/2041/archive"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/orders/2041/archive",
+          "body": null
+        }
+      ],
+      "path": "/app/order-archive",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "book-saw": {
+    "effect": {
+      "requests": [
+        "POST /api/bookings"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/bookings",
+          "body": {
+            "tool": "saw"
+          }
+        }
+      ],
+      "path": "/app/multi-change",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "checkout-button": {
+    "effect": {
+      "requests": [
+        "POST /api/checkout"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/checkout",
+          "body": null
+        }
+      ],
+      "path": "/app/checkout-bar",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "claim-approve": {
+    "effect": {
+      "requests": [
+        "POST /api/claims/31/decision"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/claims/31/decision",
+          "body": {
+            "decision": "approved"
+          }
+        }
+      ],
+      "path": "/app/damage-claim",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "claim-offer": {
+    "effect": {
+      "requests": [
+        "POST /api/offers/weekend"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/offers/weekend",
+          "body": null
+        }
+      ],
+      "path": "/app/lazy-offers",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "collections-count": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/app/dashboard-cards",
+      "dialogs": [],
+      "storage": {},
+      "text": "3 planned",
+      "failure": null
+    }
+  },
+  "confirm-cash": {
+    "effect": {
+      "requests": [
+        "POST /api/day/confirm"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/day/confirm",
+          "body": {
+            "step": "cash"
+          }
+        }
+      ],
+      "path": "/app/twin-confirm",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "confirm-delete": {
+    "effect": {
+      "requests": [
+        "DELETE /api/tools/88"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "path": "/api/tools/88",
+          "body": null
+        }
+      ],
+      "path": "/app/delete-dialog",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "credit-limit": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/app/localized-form",
+      "dialogs": [],
+      "storage": {},
+      "text": "€1,250.00",
+      "failure": null
+    }
+  },
+  "customer-edit": {
+    "effect": {
+      "requests": [
+        "POST /api/customers/2/lock"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/customers/2/lock",
+          "body": null
+        }
+      ],
+      "path": "/app/customer-list",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "delete-inv7": {
+    "effect": {
+      "requests": [
+        "DELETE /api/invoices/7"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "path": "/api/invoices/7",
+          "body": null
+        }
+      ],
+      "path": "/app/invoice-rows",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "draft-save": {
+    "effect": {
+      "requests": [
+        "PUT /api/drafts/5"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/drafts/5",
+          "body": {
+            "subject": ""
+          }
+        }
+      ],
+      "path": "/app/draft-editor",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "edit-price-icon": {
+    "effect": {
+      "requests": [
+        "POST /api/tools/light/edit"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/tools/light/edit",
+          "body": {
+            "field": "price"
+          }
+        }
+      ],
+      "path": "/app/price-stock-icons",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "extend-hire": {
+    "effect": {
+      "requests": [
+        "POST /api/hires/72/extend"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/hires/72/extend",
+          "body": null
+        }
+      ],
+      "path": "/app/redesigned-hire",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "filter-overdue": {
+    "effect": {
+      "requests": [
+        "GET /api/hires"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/hires?filter=overdue",
+          "body": null
+        }
+      ],
+      "path": "/app/hire-filters",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "hire-deposit": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/app/redesigned-hire",
+      "dialogs": [],
+      "storage": {},
+      "text": "50.00",
+      "failure": null
+    }
+  },
+  "hire-quantity": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/hires",
+          "body": {
+            "quantity": "2",
+            "days": ""
+          }
+        }
+      ],
+      "path": "/app/hire-form",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "hire-return": {
+    "effect": {
+      "requests": [
+        "POST /api/hires/72/return"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/hires/72/return",
+          "body": null
+        }
+      ],
+      "path": "/app/active-hires",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "import-error": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/app/import-result",
+      "dialogs": [],
+      "storage": {},
+      "text": "3 lines could not be imported",
+      "failure": null
+    }
+  },
+  "import-retry": {
+    "effect": {
+      "requests": [
+        "POST /api/imports/9/retry"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/imports/9/retry",
+          "body": null
+        }
+      ],
+      "path": "/app/import-result",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "invoice-customer": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/invoices",
+          "body": {
+            "customer": "Nordic Tools",
+            "reference": ""
+          }
+        }
+      ],
+      "path": "/app/invoice-editor",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "invoice-save": {
+    "effect": {
+      "requests": [
+        "POST /api/invoices"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/invoices",
+          "body": {
+            "customer": "",
+            "reference": ""
+          }
+        }
+      ],
+      "path": "/app/invoice-editor",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "light-price": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/app/tool-catalog",
+      "dialogs": [],
+      "storage": {},
+      "text": "6.00",
+      "failure": null
+    }
+  },
+  "localized-save": {
+    "effect": {
+      "requests": [
+        "PUT /api/customers/7"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/customers/7",
+          "body": {
+            "name": ""
+          }
+        }
+      ],
+      "path": "/app/localized-form",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "login-error": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/index.html",
+      "dialogs": [],
+      "storage": {},
+      "text": "Email or password is wrong.",
+      "failure": null
+    }
+  },
+  "menu-hires": {
+    "effect": {
+      "requests": [
+        "GET /hires"
+      ],
+      "urlChange": "/hires",
+      "dialogs": [],
+      "domDelta": {
+        "navigation": -1,
+        "link": -2
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/hires",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "nav-support": {
+    "effect": {
+      "requests": [
+        "GET /support"
+      ],
+      "urlChange": "/support",
+      "dialogs": [],
+      "domDelta": {
+        "navigation": -2,
+        "link": -4
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/support",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "new-hire": {
+    "effect": {
+      "requests": [
+        "GET /hires/new"
+      ],
+      "urlChange": "/hires/new",
+      "dialogs": [],
+      "domDelta": {
+        "link": -2,
+        "form": -1,
+        "checkbox": -2
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/hires/new",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "next-page": {
+    "effect": {
+      "requests": [
+        "GET /api/orders"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/orders?page=2",
+          "body": null
+        }
+      ],
+      "path": "/app/order-pages",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "open-deliveries": {
+    "effect": {
+      "requests": [
+        "GET /deliveries"
+      ],
+      "urlChange": "/deliveries",
+      "dialogs": [],
+      "domDelta": {
+        "heading": -3,
+        "link": -3
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/deliveries",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "order-print": {
+    "effect": {
+      "requests": [
+        "POST /api/print-jobs"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/print-jobs",
+          "body": {
+            "order": 2041
+          }
+        }
+      ],
+      "path": "/app/order-toolbar",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "order-status": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/app/order-toolbar",
+      "dialogs": [],
+      "storage": {},
+      "text": "Ready to pick",
+      "failure": null
+    }
+  },
+  "pay-deposit": {
+    "effect": {
+      "requests": [
+        "POST /api/payments"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/payments",
+          "body": {
+            "order": 2041,
+            "amount": 50
+          }
+        }
+      ],
+      "path": "/app/payment",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "phone-field": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/contact",
+          "body": {
+            "phone": "555-0100",
+            "fax": ""
+          }
+        }
+      ],
+      "path": "/app/contact-form",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "print-label": {
+    "effect": {
+      "requests": [
+        "POST /api/shipments/55/label"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/shipments/55/label",
+          "body": null
+        }
+      ],
+      "path": "/app/label-printing",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "profile-save": {
+    "effect": {
+      "requests": [
+        "PUT /api/profile"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/profile",
+          "body": {
+            "display": ""
+          }
+        }
+      ],
+      "path": "/app/account-forms",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "quantity-up": {
+    "effect": {
+      "requests": [
+        "PATCH /api/basket/ladder"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PATCH",
+          "path": "/api/basket/ladder",
+          "body": {
+            "quantity": 3
+          }
+        }
+      ],
+      "path": "/app/quantity-stepper",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "quote-approve": {
+    "effect": {
+      "requests": [
+        "POST /api/quotes/88/approve"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/quotes/88/approve",
+          "body": null
+        }
+      ],
+      "path": "/app/quote-review",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "refresh-list": {
+    "effect": {
+      "requests": [
+        "POST /api/suppliers/refresh"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/suppliers/refresh",
+          "body": null
+        }
+      ],
+      "path": "/app/list-actions",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "remove-ladder": {
+    "effect": {
+      "requests": [
+        "DELETE /api/basket/ladder"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "path": "/api/basket/ladder",
+          "body": null
+        }
+      ],
+      "path": "/app/basket-lines",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "remove-light": {
+    "effect": {
+      "requests": [
+        "DELETE /api/basket/light"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "path": "/api/basket/light",
+          "body": null
+        }
+      ],
+      "path": "/app/basket-lines",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "search-field": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/searches",
+          "body": {
+            "q": "drill"
+          }
+        }
+      ],
+      "path": "/app/tool-search",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "search-orders": {
+    "effect": {
+      "requests": [
+        "GET /api/orders/search"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/orders/search",
+          "body": null
+        }
+      ],
+      "path": "/app/search-bar",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "send-fax": {
+    "effect": {
+      "requests": [
+        "POST /api/quotes/90/fax"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/quotes/90/fax",
+          "body": null
+        }
+      ],
+      "path": "/app/quote-sending",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "shipping-saved": {
+    "effect": {
+      "requests": [
+        "POST /api/checkout/address"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/checkout/address",
+          "body": {
+            "kind": "shipping"
+          }
+        }
+      ],
+      "path": "/app/checkout-addresses",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "shipping-street": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "textbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/checkout",
+          "body": {
+            "bill_street": "",
+            "ship_street": "Quay 4"
+          }
+        }
+      ],
+      "path": "/app/checkout-addresses",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "sign-out": {
+    "effect": {
+      "requests": [
+        "GET /goodbye"
+      ],
+      "urlChange": "/goodbye",
+      "dialogs": [],
+      "domDelta": {
+        "navigation": -1,
+        "button": -2
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/goodbye",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "sms-toggle": {
+    "effect": {
+      "requests": [
+        "PATCH /api/settings"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": "checkbox",
+      "valueChanges": 1
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "PATCH",
+          "path": "/api/settings",
+          "body": {
+            "sms": true
+          }
+        }
+      ],
+      "path": "/app/hire-settings",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "sort-date": {
+    "effect": {
+      "requests": [
+        "GET /api/hires"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/hires?sort=date",
+          "body": null
+        }
+      ],
+      "path": "/app/hire-filters",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "stock-reorder": {
+    "effect": {
+      "requests": [
+        "POST /api/purchase-orders"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/purchase-orders",
+          "body": {
+            "sku": "AG4"
+          }
+        }
+      ],
+      "path": "/app/stock-list",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "submit-order": {
+    "effect": {
+      "requests": [
+        "POST /api/orders"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "body": null
+        }
+      ],
+      "path": "/app/order-submit",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "submit-request": {
+    "effect": {
+      "requests": [
+        "POST /api/requests"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/requests",
+          "body": {
+            "status": "draft"
+          }
+        }
+      ],
+      "path": "/app/submit-meaning",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "tab-utilisation": {
+    "effect": {
+      "requests": [
+        "GET /api/reports/utilisation"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/reports/utilisation",
+          "body": null
+        }
+      ],
+      "path": "/app/report-tabs",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "tool-reserve": {
+    "effect": {
+      "requests": [
+        "POST /api/reservations"
+      ],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {
+        "live": 1
+      },
+      "focusRole": "button",
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/reservations",
+          "body": {
+            "tool": "drill"
+          }
+        }
+      ],
+      "path": "/app/tool-detail",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  },
+  "torque-add": {
+    "effect": {
+      "requests": [],
+      "urlChange": null,
+      "dialogs": [],
+      "domDelta": {},
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\"]"
+      },
+      "text": null,
+      "failure": null
+    }
+  },
+  "torque-label": {
+    "effect": null,
+    "observation": {
+      "requests": [],
+      "path": "/products.html",
+      "dialogs": [],
+      "storage": {
+        "user": "alex@example.com",
+        "cart": "[\"torque-wrench\",\"socket-set\"]"
+      },
+      "text": "In cart",
+      "failure": null
+    }
+  },
+  "view-invoice": {
+    "effect": {
+      "requests": [
+        "GET /invoices/1042"
+      ],
+      "urlChange": "/invoices/1042",
+      "dialogs": [],
+      "domDelta": {
+        "link": -2
+      },
+      "focusRole": null,
+      "valueChanges": 0
+    },
+    "observation": {
+      "requests": [],
+      "path": "/invoices/1042",
+      "dialogs": [],
+      "storage": {},
+      "text": null,
+      "failure": null
+    }
+  }
+}

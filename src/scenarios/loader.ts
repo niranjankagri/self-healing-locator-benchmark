@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import { DATASET_DIRS, fromRoot, LIVE_PROPOSALS } from '../configuration/config.ts';
 import { parseSeleniumBy } from '../adapters/healenium/locators.ts';
 import type { CaseInput, DatasetName, GroundTruth, HealeniumCandidate } from '../models/types.ts';
@@ -42,8 +41,6 @@ export function datasetFiles(name: DatasetName): string[] {
   }
   return [fromRoot(DATASET_DIRS[name], 'cases.json'), fromRoot(DATASET_DIRS[name], 'ground-truth.json')];
 }
-
-export const hasDataset = (name: DatasetName): boolean => datasetFiles(name).every((f) => fs.existsSync(f));
 
 const caseFile = (name: FileDataset): CaseFile =>
   readJson<CaseFile>(fromRoot(DATASET_DIRS[name], 'cases.json'));
@@ -101,9 +98,16 @@ export function loadCases(name: DatasetName): CaseFile {
  * placeholder that {@link deriveTruth} always replaces.
  */
 export function loadTruths(name: DatasetName, cases: CaseInput[]): GroundTruth[] {
-  if (name !== 'healenium-extended') return truthFile(name).truths;
+  if (name !== 'healenium-extended') {
+    const { truths } = truthFile(name);
+    // A live heal may point at an element nobody reviewed, so its label is derived like the ones below
+    const live = new Set(cases.filter((c) => c.proposalSource === 'healenium-live').map((c) => c.id));
+    return truths.map((t) => (live.has(t.caseId) ? deriveTruth(t, false) : t));
+  }
   const labelled = [...caseFile('extended').cases, ...caseFile('holdout').cases];
-  const truths = new Map([...truthFile('extended').truths, ...truthFile('holdout').truths].map((t) => [t.caseId, t]));
+  const truths = new Map(
+    [...truthFile('extended').truths, ...truthFile('holdout').truths].map((t) => [t.caseId, t]),
+  );
   return cases.map((c) => {
     const twin = labelled.find((l) => l.lookupId === c.lookupId);
     const truth = twin && truths.get(twin.id);

@@ -12,12 +12,14 @@ function on(selector, handler, event = 'click') {
   }
 }
 
-function send(method, path, body) {
-  return fetch(path, {
+async function send(method, path, body) {
+  const response = await fetch(path, {
     method,
     headers: { 'content-type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+  // Read the answer, as any real client does: a browser reports a request as finished only then
+  return response.json();
 }
 
 /** Shows a confirmation in the page's status region. */

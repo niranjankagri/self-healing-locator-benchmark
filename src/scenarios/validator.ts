@@ -49,7 +49,16 @@ export function consistencyProblems(cases: CaseInput[], truths: GroundTruth[]): 
     }
   }
   const state = (c: CaseInput): string =>
-    JSON.stringify([c.application, c.page, c.originalLocator, c.setup, c.ready, c.action, c.value, c.followUp]);
+    JSON.stringify([
+      c.application,
+      c.page,
+      c.originalLocator,
+      c.setup,
+      c.ready,
+      c.action,
+      c.value,
+      c.followUp,
+    ]);
   const target = (c: CaseInput): string => JSON.stringify(truthById.get(c.id)?.expectedTarget);
   const first = new Map<string, CaseInput>();
   for (const c of cases) {
@@ -116,10 +125,14 @@ function fixtureProblems(cases: CaseInput[]): string[] {
   const pages = readJson<Record<string, string>>(fromRoot('fixtures', 'depot', 'pages.json'));
   const used = new Set(cases.filter((c) => c.application === 'depot').map((c) => c.page));
   const missing = [...used].filter(
-    (p) => !pages[p] || !['v1', 'v2'].every((r) => fs.existsSync(fromRoot('fixtures', 'depot', p, `${r}.html`))),
+    (p) =>
+      !pages[p] || !['v1', 'v2'].every((r) => fs.existsSync(fromRoot('fixtures', 'depot', p, `${r}.html`))),
   );
   const unused = Object.keys(pages).filter((p) => !used.has(p));
-  return [...missing.map((p) => `page "${p}" has no fixtures`), ...unused.map((p) => `page "${p}" is not used`)];
+  return [
+    ...missing.map((p) => `page "${p}" has no fixtures`),
+    ...unused.map((p) => `page "${p}" is not used`),
+  ];
 }
 
 export interface ValidationReport {
@@ -167,7 +180,9 @@ export function validateDatasets(): ValidationReport {
 /** The files the holdout freeze covers: its cases, its labels and its pages. */
 export function holdoutFiles(): string[] {
   const { cases } = readJson<CaseFile>(fromRoot(DATASET_DIRS.holdout, 'cases.json'));
-  const pages = [...new Set(cases.map((c) => c.page))].flatMap((p) => listFiles(fromRoot('fixtures', 'depot', p)));
+  const pages = [...new Set(cases.map((c) => c.page))].flatMap((p) =>
+    listFiles(fromRoot('fixtures', 'depot', p)),
+  );
   return [
     fromRoot(DATASET_DIRS.holdout, 'cases.json'),
     fromRoot(DATASET_DIRS.holdout, 'ground-truth.json'),
