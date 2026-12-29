@@ -59,7 +59,7 @@ function folderWith(results: unknown, over: Partial<Submission> = {}): string {
     ...readJson<Submission>(path.join(DEMO, 'submission.json')),
     origin: 'external',
     id: 'invented',
-    tool: { name: 'invented', version: '1.0.0', commit: null },
+    tool: { name: 'HealGuard', version: '1.0.0', commit: null },
     raw: { file: 'raw.json', sha256: sha256Bytes(Buffer.from(text)) },
     mapping: [],
     outOfScope: [],
@@ -187,6 +187,68 @@ describe('external result formats', () => {
   });
 });
 
+describe('unsuccessful heals', () => {
+  /** A row as HealGuard's own Healenium evaluation writes it, with the full identity of a scenario. */
+  const verdictRow = (id: string, over: Row = {}): Row => {
+    const { caller, originalLocator, proposedLocator, before, after } = row(id, null);
+    const text = (e: unknown): string => {
+      const { role, name } = e as { role: string; name: string };
+      return `${role} "${name}"`;
+    };
+    return {
+      id,
+      pageObject: caller,
+      locator: originalLocator,
+      healedTo: proposedLocator,
+      original: text(before),
+      healenium_picked: text(after),
+      healenium_healed: true,
+      healguard_verdict: 'same',
+      ...over,
+    };
+  };
+  const evaluateVerdicts = (...rows: Row[]): Comparison =>
+    evaluateSubmission(folderWith({ healguard_version: '1.0.0', rows }));
+
+  it.each([
+    ['no status', {}, 'not-checked'],
+    ['the status completed', { status: 'completed' }, 'not-checked'],
+    ['the status completed and no error', { status: 'completed', error: null }, 'not-checked'],
+    ['the status not-checked', { status: 'not-checked' }, 'not-checked'],
+    ['the status unresolved', { status: 'unresolved' }, 'unresolved'],
+    ['the status execution-error', { status: 'execution-error' }, 'execution-error'],
+    ['an error although completed', { status: 'completed', error: 'late' }, 'execution-error'],
+    ['the status recorded-only', { status: 'recorded-only' }, 'recorded-only'],
+  ])('tc314 healenium_healed false with %s: the verdict is never scored', (_, over, state) => {
+    const good = verdictRow('HLM-07');
+    // "same" for HLM-11 would be a missed wrong repair, so scoring it would show in the metrics
+    const c = evaluateVerdicts(good, verdictRow('HLM-11', { healenium_healed: false, ...over }));
+    expect(c.external?.rows[1]?.entry).toMatchObject({ state, verdict: null, score: null });
+    expect(scenario(c, 'HLM-11')).toMatchObject({ external: null, exclusions: [state] });
+    const without = evaluateVerdicts(good);
+    expect(c.common).toEqual(without.common);
+    expect(c.agreement).toEqual(without.agreement);
+  });
+
+  it('tc315 the same row is scored when Healenium did heal', () => {
+    const c = evaluateVerdicts(verdictRow('HLM-11', { status: 'completed' }));
+    expect(scenario(c, 'HLM-11').external?.verdict).toBe('same');
+    expect(c.common?.errors.missed).toEqual(['HLM-11']);
+  });
+
+  it('tc316 the flag counts in the benchmark format too', () => {
+    const c = evaluateRows([row('HLM-11', 'same', { healenium_healed: false, status: 'completed' })]);
+    expect(exclusionOf(c, 'HLM-11')).toEqual(['not-checked']);
+    expect(c.status).toBe(STATUS.incomplete);
+  });
+
+  it('tc317 a stale verdict neither contradicts a real one nor replaces it', () => {
+    const stale = verdictRow('HLM-07', { healenium_healed: false, healguard_verdict: 'different' });
+    const c = evaluateVerdicts(stale, verdictRow('HLM-07', { status: 'completed' }));
+    expect(scenario(c, 'HLM-07')).toMatchObject({ relation: 'agree', observations: 1 });
+  });
+});
+
 describe('identity of a row', () => {
   const only = (id: string, fields: string[], over: Row = {}): Row => {
     const full = row(id, 'same');
@@ -295,6 +357,105 @@ describe('identity of a row', () => {
       'about a known scenario',
     );
   });
+
+  const leftOut = (over: Row, plan: Partial<Submission> = {}): string =>
+    problemsOf(() =>
+      evaluateRows([row('HLM-07', 'same'), over], { outOfScope: [{ row: 2, reason: 'x' }], ...plan }),
+    );
+
+  it('tc318 out of scope cannot hide a contradiction between known scenarios', () => {
+    expect(leftOut(row('HLM-04', 'same', { id: 'HLM-11' }))).toMatch(
+      /^2: the row is out of scope, but its sources point to different known scenarios \(id, caller/,
+    );
+    // The same without an id: the caller is of one scenario, the old locator of another
+    const mixed = row('HLM-04', 'same', { id: 'theirs', originalLocator: 'By.id: email' });
+    expect(leftOut(mixed)).toMatch(
+      /^2: .*different known scenarios \(caller, old locator, proposed locator\)/,
+    );
+    const mapping = [{ row: 2, scenarioId: 'HLM-11' }];
+    expect(leftOut(row('HLM-04', 'same', { id: 'theirs' }), { mapping })).toMatch(/^2: .*\(mapping, caller/);
+  });
+
+  it.each([
+    ['an unknown caller', { caller: 'Other#method' }],
+    ['an unknown old locator', { originalLocator: 'By.id: other' }],
+    ['a locator in another notation', { originalLocator: '#other', proposedLocator: '#that' }],
+    ['no other field', { caller: undefined, originalLocator: undefined, proposedLocator: undefined }],
+  ])('tc319 a known id cannot be left out with %s', (_, over) => {
+    expect(leftOut(row('HLM-04', 'same', over))).toMatch(/^2: .*about a known scenario/);
+  });
+
+  it('tc320 a heal of a known scenario without its caller or id cannot be left out', () => {
+    const over = { id: 'theirs', caller: undefined };
+    expect(leftOut(row('HLM-04', 'same', over))).toMatch(/^2: .*about a known scenario/);
+  });
+
+  it.each([
+    ['only an own name', { id: 'extra', verdict: 'same' }],
+    ['a scenario of another dataset', { id: 'EXT-131', verdict: 'same' }],
+    [
+      'another heal',
+      row('HLM-04', 'same', { id: 'x', caller: 'Other#open', originalLocator: 'By.id: other' }),
+    ],
+    // Page objects and short proposals such as "a" are shared with heals outside the 18
+    [
+      'a known page object with another locator',
+      row('HLM-12', 'same', { id: 'x', originalLocator: 'By.id: z' }),
+    ],
+    [
+      'another notation',
+      { id: 'x', caller: 'Other#open', originalLocator: '#z', proposedLocator: '#y', verdict: 'same' },
+    ],
+  ])('tc321 an unrelated case can be left out: %s', (_, over) => {
+    expect(leftOut(over)).toBe('');
+  });
+});
+
+describe('external tool', () => {
+  const rows = [row('HLM-07', 'same')];
+  const tool = (name: string, version = '1.0.0'): Partial<Submission> => ({
+    tool: { name, version, commit: null },
+  });
+
+  it.each(['HealGuard', 'healguard', ' HEALGUARD '])('tc322 %s is accepted and named', (name) => {
+    const c = evaluateRows(rows, tool(name));
+    expect(c.status).toBe(STATUS.compared);
+    expect(publicFiles(c).markdown).toContain('| External results | HealGuard 1.0.0 |');
+  });
+
+  it.each(['OtherTool', 'healguard-fork', 'not HealGuard', 'Healenium'])(
+    'tc323 %s is refused although its version is the same',
+    (name) => {
+      const dir = folderWith(rows, tool(name));
+      const refused = runCompare({ submission: dir, output: temp, accept: false, reviewed: null });
+      expect(refused.code).toBe(1);
+      expect(refused.output).toBe('');
+      // The name is private: only the file beside the submission has it
+      expect(refused.errors).toEqual(['the tool of the submission is not HealGuard']);
+      expect(fs.readFileSync(path.join(dir, 'comparison', 'problems.json'), 'utf8')).toContain(name);
+      expect(fs.readdirSync(path.join(dir, 'comparison'))).toEqual(['problems.json']);
+    },
+  );
+
+  it('tc324 a raw file that names another tool or version contradicts the submission', () => {
+    const raw = (t: object): string => folderWith({ tool: t, results: rows });
+    expect(problemsOf(() => evaluateSubmission(raw({ name: 'OtherTool', version: '1.0.0' })))).toContain(
+      'the raw file names a tool that is not HealGuard',
+    );
+    expect(problemsOf(() => evaluateSubmission(raw({ name: 'HealGuard', version: '2.0.0' })))).toContain(
+      'different HealGuard versions',
+    );
+    expect(evaluateSubmission(raw({ name: 'healguard', version: '1.0.0' })).status).toBe(STATUS.compared);
+  });
+
+  it('tc325 invented data of another tool is never called HealGuard, whatever its version', () => {
+    const c = evaluateRows(rows, { origin: 'synthetic', ...tool('OtherTool') });
+    expect(c.conditions[0]).toBe('OtherTool 1.0.0 instead of HealGuard 1.0.0');
+    const { json, markdown } = publicFiles(c);
+    expect(JSON.parse(json)).toMatchObject({ externalVersion: null });
+    expect(markdown).toContain('| External results | invented data, not from HealGuard |');
+    expect(json + markdown).not.toContain('OtherTool');
+  });
 });
 
 describe('comparable verdicts', () => {
@@ -383,7 +544,7 @@ describe('comparable verdicts', () => {
 
   it('tc243 a different version, commit or browser is named', () => {
     const c = evaluateRows([row('HLM-07', 'same')], {
-      tool: { name: 'invented', version: '1.1.0', commit: 'abcdef1' },
+      tool: { name: 'HealGuard', version: '1.1.0', commit: 'abcdef1' },
       environment: null,
     });
     expect(c.conditions).toEqual([
@@ -447,7 +608,6 @@ describe('private imports', () => {
     evaluator: 'Erika Beispiel <erika.beispiel@evaluator.test>',
     id: 'erika-run',
     file: 'erika-results.json',
-    tool: 'erikas-healguard-fork',
     os: 'ErikaOS 7',
     node: 'v99.erika',
     browser: 'ErikaBrowser 1',
@@ -464,7 +624,7 @@ describe('private imports', () => {
     const dir = folderWith([...rows, { id: SECRET.left, verdict: 'same' }], {
       id: SECRET.id,
       evaluator: SECRET.evaluator,
-      tool: { name: SECRET.tool, version: '1.0.0', commit },
+      tool: { name: 'HealGuard', version: '1.0.0', commit },
       environment: { os: SECRET.os, node: SECRET.node, browser: SECRET.browser },
       outOfScope: [{ externalId: SECRET.left, reason: SECRET.why }],
       confirmed: [{ scenarioId: 'HLM-08', basis: SECRET.basis }],

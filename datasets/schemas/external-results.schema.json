@@ -114,7 +114,26 @@
                   "string",
                   "null"
                 ]
+              },
+              "healenium_healed": {
+                "type": "boolean"
               }
+            }
+          }
+        },
+        "tool": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }
@@ -189,6 +208,9 @@
                   "string",
                   "null"
                 ]
+              },
+              "healenium_healed": {
+                "type": "boolean"
               }
             }
           }

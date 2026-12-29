@@ -5,7 +5,7 @@ import { loadCases, loadTruths } from '../scenarios/loader.ts';
 import { readJson, sha256Bytes } from '../utilities/files.ts';
 import { compareResults, type ComparisonInput } from './compare.ts';
 import { parseExternal, problem, schemaProblems, SubmissionError } from './importer.ts';
-import type { Comparison, Problem, Reference, Submission } from './model.ts';
+import { isHealGuard, type Comparison, type Problem, type Reference, type Submission } from './model.ts';
 import { datasetProblems, loadReference } from './reference.ts';
 import { resolveRows } from './resolve.ts';
 
@@ -43,6 +43,12 @@ function provenanceProblems(submission: Submission, folder: string): Problem[] {
     for (const field of about) {
       if (!submission[field]) problems.push(problem(`${field} is missing: a result needs its origin`));
     }
+    // Invented data may name anything; the reports then do not call it HealGuard
+    const { origin, tool } = submission;
+    if (origin === 'external' && tool && !isHealGuard(tool.name)) {
+      const message = 'the tool of the submission is not HealGuard';
+      problems.push(problem(message, `${message}: ${tool.name}`));
+    }
   } else if (
     [...about, 'environment' as const].some((field) => submission[field]) ||
     [submission.mapping, submission.outOfScope, submission.confirmed].some((list) => list.length)
@@ -67,8 +73,12 @@ function readExternal(
     const message = 'the raw file does not have the checksum of the submission: it was changed';
     throw new SubmissionError([problem(message, `${message}. Its checksum is ${actual}`)]);
   }
-  const { format, toolVersion, entries } = parseExternal(readJson(full));
+  const { format, toolName, toolVersion, entries } = parseExternal(readJson(full));
   const problems: Problem[] = [];
+  if (toolName !== null && submission.origin === 'external' && !isHealGuard(toolName)) {
+    const message = 'the raw file names a tool that is not HealGuard';
+    problems.push(problem(message, `${message}: ${toolName}`));
+  }
   if (toolVersion !== null && toolVersion !== submission.tool?.version) {
     problems.push(problem('the raw file and the submission name different HealGuard versions'));
   }

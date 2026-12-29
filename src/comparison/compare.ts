@@ -1,6 +1,7 @@
 import { classify, computeMetrics, ratio, type Decision, type Metrics } from '../metrics/metrics.ts';
 import type { CaseInput, Classification, GroundTruth, Verdict } from '../models/types.ts';
 import {
+  isHealGuard,
   STATUS,
   type Agreement,
   type Comparison,
@@ -59,8 +60,12 @@ function errorsOf(rows: ScenarioComparison[], pick: (r: ScenarioComparison) => S
 function conditions({ run }: Reference, { tool, environment }: Submission): string[] {
   const notes: string[] = [];
   const ours = run.dependencies.healguard;
-  if (tool && tool.version !== ours) notes.push(`HealGuard ${tool.version} instead of ${ours}`);
-  if (tool?.commit) notes.push(`HealGuard built from commit ${tool.commit}`);
+  if (tool && !isHealGuard(tool.name)) {
+    notes.push(`${tool.name} ${tool.version} instead of HealGuard ${ours}`);
+  } else if (tool) {
+    if (tool.version !== ours) notes.push(`HealGuard ${tool.version} instead of ${ours}`);
+    if (tool.commit) notes.push(`HealGuard built from commit ${tool.commit}`);
+  }
   const browser = environment?.browser;
   const own = `${run.browser.name} ${run.browser.version}`;
   if (!browser) notes.push('the external browser is not known');

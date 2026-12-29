@@ -92,7 +92,8 @@ fit the same scenario.
 ### Which verdicts are compared
 
 A row without a comparable verdict is listed with its reason and never scored. An error always wins over a verdict in the
-same row, because the verdict may be left over from an earlier step.
+same row, because the verdict may be left over from an earlier step. So does `healenium_healed: false`: without a heal
+there was nothing to verify.
 
 | Reason                  | Meaning                                                                                    |
 | ----------------------- | ------------------------------------------------------------------------------------------ |
@@ -110,7 +111,8 @@ same row, because the verdict may be left over from an earlier step.
 
 - The file's checksum, schema or HealGuard version does not fit `submission.json`
 - The evaluation is about another repository or commit
-- Evaluator, date or tool is missing
+- Evaluator, date or tool is missing, or the tool is not HealGuard. A fork under another name is another tool
+- A row marked as out of scope has a known id or mapping, or its heal fits known scenarios
 - A row fits no scenario, or its sources point to different ones
 - Two rows give different verdicts for the same scenario
 - The summary of a HealGuard report does not fit its results

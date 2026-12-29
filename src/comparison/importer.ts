@@ -16,6 +16,8 @@ interface Outcome {
   recorded?: boolean;
   status?: 'completed' | 'recorded-only' | 'unresolved' | 'execution-error' | 'not-checked';
   error?: string | null;
+  /** False: Healenium proposed nothing, so there was no element to verify. */
+  healenium_healed?: boolean;
 }
 interface BenchmarkRow extends Outcome {
   id?: string;
@@ -50,7 +52,6 @@ interface HealGuardVerdicts {
     /** Role and name before and after, for example `button "in cart"`. */
     original?: string | null;
     healenium_picked?: string | null;
-    healenium_healed?: boolean;
     healguard_verdict?: Verdict | null;
     healguard_reasons?: string[];
   })[];
@@ -108,7 +109,9 @@ function stateOf(row: Outcome, verdict: Verdict | null | undefined): EntryState 
   if (row.status === 'unresolved') return 'unresolved';
   // HealGuard answers "same" when it records an unknown element. Nothing was compared, so it is no verdict
   if (row.recorded || row.status === 'recorded-only') return 'recorded-only';
-  return row.status === 'not-checked' || !verdict ? 'not-checked' : 'verified';
+  // Also when the status says completed: a verdict without a heal can only be left over
+  if (row.healenium_healed === false || row.status === 'not-checked' || !verdict) return 'not-checked';
+  return 'verified';
 }
 
 type Identity = Pick<
@@ -185,8 +188,7 @@ const fromVerdicts = (file: HealGuardVerdicts): ExternalEntry[] =>
         recorded: element(r.original),
         checked: element(r.healenium_picked),
       },
-      // Without a heal there was nothing to check
-      r.healenium_healed === false ? { ...r, status: r.status ?? 'not-checked' } : r,
+      r,
       r.healguard_verdict,
       r.healguard_reasons,
     ),
@@ -217,17 +219,16 @@ export function parseExternal(value: unknown): ExternalResults {
   const problems = schemaProblems(value, 'external-results.schema.json', format);
   if (problems.length) throw new SubmissionError(problems);
   switch (format) {
-    case 'benchmark':
-      return {
-        format,
-        toolVersion: null,
-        entries: fromBenchmark((value as { results: BenchmarkRow[] }).results),
-      };
+    case 'benchmark': {
+      const file = value as { tool?: { name: string; version?: string }; results: BenchmarkRow[] };
+      const { name = null, version = null } = file.tool ?? {};
+      return { format, toolName: name, toolVersion: version, entries: fromBenchmark(file.results) };
+    }
     case 'healguard-report':
-      return { format, toolVersion: null, entries: fromReport(value as HealGuardReport) };
+      return { format, toolName: null, toolVersion: null, entries: fromReport(value as HealGuardReport) };
     case 'healguard-verdicts': {
       const file = value as HealGuardVerdicts;
-      return { format, toolVersion: file.healguard_version, entries: fromVerdicts(file) };
+      return { format, toolName: null, toolVersion: file.healguard_version, entries: fromVerdicts(file) };
     }
   }
 }

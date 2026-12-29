@@ -10,6 +10,9 @@ export const STATUS = {
 } as const;
 export type Status = (typeof STATUS)[keyof typeof STATUS];
 
+/** The name decides, never the version: other tools have a 1.0.0 too. A fork is another tool. */
+export const isHealGuard = (name: string | undefined): boolean => name?.trim().toLowerCase() === 'healguard';
+
 /** Picks one row by its number (from 1), or every row with this native id. */
 export interface RowSelector {
   row?: number;
@@ -69,7 +72,8 @@ export interface ExternalEntry {
 
 export interface ExternalResults {
   format: ExternalFormat;
-  /** Version the raw file itself names, if it does. */
+  /** Tool and version the raw file itself names, if it does. */
+  toolName: string | null;
   toolVersion: string | null;
   entries: ExternalEntry[];
 }

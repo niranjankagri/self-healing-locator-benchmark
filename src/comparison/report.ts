@@ -132,6 +132,12 @@ function agreementSection(s: PublicSummary): string[] {
   ];
 }
 
+/** Real results passed the check of the tool. Invented ones are HealGuard's only if the submission says so. */
+const externalTool = (s: PublicSummary): string =>
+  s.synthetic && !s.externalVersion
+    ? 'invented data, not from HealGuard'
+    : `HealGuard ${s.externalVersion ?? '(version not stated)'}`;
+
 /** The public report. It has no date of its own, so the same input always gives the same text. */
 export function publicMarkdown(s: PublicSummary): string {
   const { run, artifact, dataset } = s.benchmark;
@@ -164,10 +170,7 @@ export function publicMarkdown(s: PublicSummary): string {
         ],
         ['Benchmark artifact', `${artifact.name}, SHA-256 \`${artifact.sha256}\``],
         ['Ground truth', `SHA-256 \`${dataset.groundTruth}\`, unchanged since the run`],
-        [
-          'External results',
-          submitted ? `HealGuard ${s.externalVersion ?? '(version not stated)'}` : 'none yet',
-        ],
+        ['External results', submitted ? externalTool(s) : 'none yet'],
         ...(s.rowsOutOfScope ? [['Rows about something else, left out', s.rowsOutOfScope]] : []),
       ],
     ),

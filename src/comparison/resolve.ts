@@ -77,6 +77,29 @@ function sources(e: ExternalEntry, cases: CaseInput[], plan: Plan): { found: Sou
   return { found, problems };
 }
 
+const describe = (about: Source[]): string =>
+  about.map((s) => `${s.name} "${s.value}" fits ${[...s.cases].join(', ') || 'none'}`).join('; ');
+const namesOf = (about: Source[]): string => [...new Set(about.map((s) => s.name))].join(', ');
+const shared = (about: Source[], cases: CaseInput[]): string[] =>
+  cases.map((c) => c.id).filter((id) => about.every((s) => s.cases.has(id)));
+const names = (s: Source): boolean => s.name === 'id' || s.name === 'mapping';
+
+/**
+ * Leaving out a row about a known scenario would hide a result, so the evidence is checked before the exclusion. A
+ * known id or mapping is enough. Without one it takes two fields of the heal, and a caller or old locator that no
+ * scenario has shows another case.
+ */
+function outOfScopeProblems(e: ExternalEntry, cases: CaseInput[], plan: Plan): Problem[] {
+  const { found } = sources(e, cases, plan);
+  const known = found.filter((s) => s.cases.size);
+  const foreign = found.some((s) => !s.cases.size && (s.name === 'caller' || s.name === 'old locator'));
+  if (!known.some(names) && (foreign || known.length < 2)) return [];
+  const message = shared(known, cases).length
+    ? 'the row is out of scope, but it is about a known scenario'
+    : `the row is out of scope, but its sources point to different known scenarios (${namesOf(known)})`;
+  return [problem(message, `${message}: ${describe(known)}`, e.row)];
+}
+
 /** The scenario of a row, or why it has none. A field is never ignored because another one is more convenient. */
 function identify(
   e: ExternalEntry,
@@ -87,25 +110,18 @@ function identify(
   if (problems.length) return { id: null, problems };
   const fail = (message: string, about: Source[]): { id: null; problems: Problem[] } => ({
     id: null,
-    problems: [
-      problem(
-        message,
-        `${message}: ${about.map((s) => `${s.name} "${s.value}" fits ${[...s.cases].join(', ') || 'none'}`).join('; ')}`,
-        e.row,
-      ),
-    ],
+    problems: [problem(message, `${message}: ${describe(about)}`, e.row)],
   });
   // A proposal nobody recorded is another heal of the same lookup, not a wrong name
   const naming = found.filter((s) => s.name !== 'proposed locator' || s.cases.size);
   const unknown = naming.filter((s) => !s.cases.size);
   if (unknown.length)
     return fail(`the ${unknown.map((s) => s.name).join(' and ')} fits no scenario`, unknown);
-  const common = cases.map((c) => c.id).filter((id) => naming.every((s) => s.cases.has(id)));
-  const names = [...new Set(naming.map((s) => s.name))].join(', ');
+  const common = shared(naming, cases);
   if (naming.length && !common.length) {
-    return fail(`the sources point to different scenarios (${names})`, naming);
+    return fail(`the sources point to different scenarios (${namesOf(naming)})`, naming);
   }
-  const named = naming.some((s) => s.name === 'id' || s.name === 'mapping');
+  const named = naming.some(names);
   const tuple = e.caller !== null && e.originalLocator !== null && e.proposedLocator !== null;
   if (!named && !tuple) {
     return fail('no scenario id, mapping or complete heal (caller, old and proposed locator)', naming);
@@ -190,15 +206,11 @@ export function resolveRows(
   const recorded = new Map(reference.map((r) => [r.scenarioId, r]));
   const confirmed = new Set(plan.confirmed.map((c) => c.scenarioId));
   const rows = entries.map((entry): ResolvedRow => {
-    const { id, problems: found } = identify(entry, cases, plan);
     if (plan.outOfScope.some((s) => picks(s, entry))) {
-      // Leaving out a known scenario would hide a result
-      if (id) {
-        const message = 'the row is out of scope, but it is about a known scenario';
-        problems.push(problem(message, `${message}: ${id}`, entry.row));
-      }
+      problems.push(...outOfScopeProblems(entry, cases, plan));
       return { entry, scenarioId: null, exclusion: null, basis: null };
     }
+    const { id, problems: found } = identify(entry, cases, plan);
     problems.push(...found);
     const c = byId.get(id ?? '');
     const own = recorded.get(id ?? '');

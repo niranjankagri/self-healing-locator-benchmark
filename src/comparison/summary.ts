@@ -1,5 +1,5 @@
 import { UPSTREAM } from '../configuration/config.ts';
-import type { Comparison, PublicSummary } from './model.ts';
+import { isHealGuard, type Comparison, type PublicSummary } from './model.ts';
 
 /** The id is fixed: a submission's own id could name the evaluator. */
 export const PUBLIC_ID = 'healguard-original-18';
@@ -7,7 +7,8 @@ export const PUBLIC_ID = 'healguard-original-18';
 /** Copies the allowed fields one by one. A new private field stays private until someone adds it here. */
 export function publicSummary(c: Comparison): PublicSummary {
   const { run, artifact, dataset } = c.reference;
-  const version = c.external?.submission.tool?.version;
+  const tool = c.external?.submission.tool;
+  const version = isHealGuard(tool?.name) ? tool?.version : undefined;
   return {
     schemaVersion: '2.0.0',
     id: PUBLIC_ID,
