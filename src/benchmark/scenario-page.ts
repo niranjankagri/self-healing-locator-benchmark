@@ -70,8 +70,16 @@ export class ScenarioPage {
     if (this.scenario.action === 'fill') await target.fill(this.scenario.value ?? '');
   }
 
-  /** Runs `action`, then the follow-up steps, and records everything the page did. */
-  async observe(target: Locator, action: () => Promise<void>): Promise<Observation> {
+  /**
+   * Runs `action`, then the follow-up steps, and records everything the page did. A click can return before the
+   * navigation it starts, so a caller that knows where the step ends up passes that path; if the page never gets
+   * there, the observation shows where it stayed.
+   */
+  async observe(
+    target: Locator,
+    action: () => Promise<void>,
+    expectedPath: string | null = null,
+  ): Promise<Observation> {
     const onRequest = (r: Request): void => {
       if (!['fetch', 'xhr'].includes(r.resourceType())) return;
       const url = new URL(r.url());
@@ -94,6 +102,11 @@ export class ScenarioPage {
       if (this.scenario.action === 'read') text = (await target.innerText()).trim();
       await action();
       for (const step of this.scenario.followUp) await this.perform(step);
+      if (expectedPath !== null) {
+        await this.page
+          .waitForURL((url) => url.pathname === expectedPath, { timeout: ACTION_TIMEOUT_MS })
+          .catch(() => undefined);
+      }
       await this.settle();
     } catch (error) {
       failure = firstLine(error);

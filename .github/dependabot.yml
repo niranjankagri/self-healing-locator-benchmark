@@ -8,16 +8,20 @@ updates:
     ignore:
       # typescript-eslint does not support TypeScript 7 yet
       - { dependency-name: typescript, update-types: ['version-update:semver-major'] }
+      # Follows the Node version in .nvmrc
+      - { dependency-name: '@types/node', update-types: ['version-update:semver-major'] }
   - package-ecosystem: github-actions
     directories: [/, /.github/actions/setup]
     schedule: { interval: monthly }
     groups:
       actions: { patterns: ['*'] }
-  # Healenium, Selenium and the backend stay at the versions of the recorded run unless the recording is renewed
-  # too, so an update here always needs a new live run (docs/REPRODUCIBILITY.md).
+  # The Java side stays at the versions of the recorded run, or live and recorded results could not be compared
+  # (docs/REPRODUCIBILITY.md). A limit of 0 stops version updates; security updates still arrive.
   - package-ecosystem: maven
     directory: /live/harness
-    schedule: { interval: quarterly }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 0
   - package-ecosystem: docker-compose
     directory: /infrastructure
-    schedule: { interval: quarterly }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 0

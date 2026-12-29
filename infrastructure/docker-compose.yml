@@ -33,7 +33,7 @@ services:
       postgres-db:
         condition: service_healthy
     ports:
-      - '7878:7878'
+      - '127.0.0.1:7878:7878'
     environment:
       SPRING_POSTGRES_DB: healenium
       SPRING_POSTGRES_SCHEMA: healenium
@@ -62,7 +62,7 @@ services:
     image: healenium/hlm-selector-imitator:1.6
     ports:
       # Host port 18000: Windows often reserves 7914-8013 for Hyper-V, so 8000 may refuse to bind
-      - '18000:8000'
+      - '127.0.0.1:18000:8000'
     healthcheck:
       test:
         [
