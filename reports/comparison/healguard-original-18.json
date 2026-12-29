@@ -1,0 +1,548 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "healguard-original-18",
+  "status": "Awaiting external evaluation results",
+  "subject": {
+    "repository": "https://github.com/niranjankagri/healenium-self-healing-tests",
+    "commit": "3eb32e3e96f61ebe0d763969094b148210be61f2"
+  },
+  "reference": {
+    "run": {
+      "url": "https://github.com/niranjankagri/self-healing-locator-benchmark/actions/runs/52470985613",
+      "commit": "9d516f21c2fcb70f32a13f57494173af29213d54",
+      "startedAt": "2026-12-29T07:15:13.553Z",
+      "finishedAt": "2026-12-29T07:18:45.738Z",
+      "browser": {
+        "name": "chromium",
+        "version": "161.0.8219.4"
+      },
+      "repeats": 5,
+      "node": "v24.24.0",
+      "platform": "linux-x64",
+      "dependencies": {
+        "healguard": "1.0.0",
+        "@playwright/test": "1.66.1",
+        "ajv": "8.21.0",
+        "typescript": "6.0.3"
+      }
+    },
+    "artifact": {
+      "name": "output-chromium",
+      "id": 18124091146,
+      "bytes": 7723593,
+      "sha256": "c56e5e7e703ded9f64fb9fd961ce081c616ac13d836c571051cee5a183ab21aa",
+      "expiresAt": "2027-01-28T07:18:46Z"
+    },
+    "dataset": {
+      "cases": "310641ef973adbd1cae7f1cfba79ee35f16e7b72ca75baa85a451530b10b9bf3",
+      "groundTruth": "429d5c05c0e84c658f0b6ecd0bd7ac99925459767053bc86172f6635acf41f79"
+    }
+  },
+  "external": null,
+  "conditions": [],
+  "scenarios": [
+    {
+      "scenarioId": "HLM-01",
+      "title": "Email field",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "same role and name, but page context (heading/container/label) changed"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-02",
+      "title": "Password field",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "same role and name, but page context (heading/container/label) changed"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-03",
+      "title": "Sign-in button",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "different",
+        "outcome": "FP",
+        "reasons": [
+          "accessible name changed: \"log in\" -> \"sign in\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-04",
+      "title": "Torque wrench add button (three-way tie)",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "accessible name changed but overlaps: \"add to cart\" -> \"add to basket\" (possible copy edit)"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-05",
+      "title": "Socket set add button (two-way tie)",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "accessible name changed but overlaps: \"add to cart\" -> \"add to basket\" (possible copy edit)"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-06",
+      "title": "Login error healed to the whole form wrapper",
+      "truth": "incorrect",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "accessible name changed but overlaps: \"email or password is wrong.\" -> \"welcome back email password sign in email or password is wrong.\" (possible copy edit)"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-07",
+      "title": "Basket counter",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "same",
+        "outcome": "TN",
+        "reasons": [
+          "same role and accessible name \"2\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-08",
+      "title": "Torque wrench price",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "same",
+        "outcome": "TN",
+        "reasons": [
+          "same role and accessible name \"€49.00\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-09",
+      "title": "Spirit level price",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "same",
+        "outcome": "TN",
+        "reasons": [
+          "same role and accessible name \"€12.25\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-10",
+      "title": "Log out button",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "different",
+        "outcome": "FP",
+        "reasons": [
+          "accessible name changed: \"log out\" -> \"sign out\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-11",
+      "title": "Torque wrench label healed to the spirit level's button",
+      "truth": "incorrect",
+      "benchmark": {
+        "verdict": "different",
+        "outcome": "TP",
+        "reasons": [
+          "accessible name changed: \"in cart\" -> \"add to basket\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-12",
+      "title": "Basket link",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "visible label changed: \"cart 2\" -> \"basket 2\", but the field name / link target is unchanged"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-13",
+      "title": "First basket line",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "same role and name, but page context (heading/container/label) changed"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-14",
+      "title": "Second basket line",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "same role and name, but page context (heading/container/label) changed"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-15",
+      "title": "Basket total",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "uncertain",
+        "outcome": "uncertain",
+        "reasons": [
+          "same role and name, but page context (heading/container/label) changed"
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-16",
+      "title": "Checkout button (lowest score)",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "different",
+        "outcome": "FP",
+        "reasons": [
+          "accessible name changed: \"checkout\" -> \"place order\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-17",
+      "title": "Confirmation heading",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "same",
+        "outcome": "TN",
+        "reasons": [
+          "same role and accessible name \"thank you for your order\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    },
+    {
+      "scenarioId": "HLM-18",
+      "title": "Order reference",
+      "truth": "correct",
+      "benchmark": {
+        "verdict": "same",
+        "outcome": "TN",
+        "reasons": [
+          "same role and accessible name \"hs-1014\""
+        ]
+      },
+      "external": null,
+      "observations": 0,
+      "relation": "not-compared",
+      "sameReasons": null,
+      "supportedByLabel": null,
+      "note": null
+    }
+  ],
+  "agreement": null,
+  "benchmark": {
+    "all": {
+      "counts": {
+        "total": 18,
+        "notApplicable": 0,
+        "applicable": 18,
+        "correct": 16,
+        "incorrect": 2,
+        "tp": 1,
+        "fn": 0,
+        "fp": 3,
+        "tn": 5,
+        "uncertainCorrect": 8,
+        "uncertainIncorrect": 1,
+        "failedCorrect": 0,
+        "failedIncorrect": 0,
+        "unresolvedCorrect": 0,
+        "unresolvedIncorrect": 0
+      },
+      "decisive": {
+        "precision": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25,
+          "low": 0.04558726029536886,
+          "high": 0.6993581599030918
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1,
+          "low": 0.2065493117918027,
+          "high": 1
+        },
+        "specificity": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625,
+          "low": 0.305742392653771,
+          "high": 0.8631557152608771
+        },
+        "accuracy": {
+          "numerator": 6,
+          "denominator": 9,
+          "value": 0.6666666666666666,
+          "low": 0.35420213352505864,
+          "high": 0.8794161825659264
+        },
+        "falsePositiveRate": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375,
+          "low": 0.1368442847391229,
+          "high": 0.694257607346229
+        },
+        "falseNegativeRate": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0,
+          "low": 0,
+          "high": 0.7934506882081973
+        },
+        "balancedAccuracy": 0.8125,
+        "f1": 0.4
+      },
+      "overall": {
+        "detectionRate": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "low": 0.09453120463920084,
+          "high": 0.9054687953607992
+        },
+        "escapeRate": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0,
+          "low": 0,
+          "high": 0.6576197760453506
+        },
+        "verifiedRepairRate": {
+          "numerator": 5,
+          "denominator": 16,
+          "value": 0.3125,
+          "low": 0.14164643765150894,
+          "high": 0.5559564434725178
+        },
+        "blockedRepairRate": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875,
+          "low": 0.06591599019788685,
+          "high": 0.4300888116754912
+        },
+        "uncertainRate": {
+          "numerator": 9,
+          "denominator": 18,
+          "value": 0.5,
+          "low": 0.2903102136885988,
+          "high": 0.7096897863114012
+        },
+        "abstentionRate": {
+          "numerator": 9,
+          "denominator": 18,
+          "value": 0.5,
+          "low": 0.2903102136885988,
+          "high": 0.7096897863114012
+        },
+        "coverage": {
+          "numerator": 9,
+          "denominator": 18,
+          "value": 0.5,
+          "low": 0.2903102136885988,
+          "high": 0.7096897863114012
+        },
+        "failureRate": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0,
+          "low": 0,
+          "high": 0.17587922593328437
+        },
+        "reviewWorkload": {
+          "numerator": 13,
+          "denominator": 18,
+          "value": 0.7222222222222222,
+          "low": 0.4912734325899035,
+          "high": 0.8750024669953034
+        }
+      },
+      "operating": {
+        "lenient": {
+          "wrongRepairsUsed": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "low": 0.09453120463920084,
+            "high": 0.9054687953607992
+          },
+          "rightRepairsStopped": {
+            "numerator": 3,
+            "denominator": 16,
+            "value": 0.1875,
+            "low": 0.06591599019788685,
+            "high": 0.4300888116754912
+          }
+        },
+        "strict": {
+          "wrongRepairsUsed": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0,
+            "low": 0,
+            "high": 0.6576197760453506
+          },
+          "rightRepairsStopped": {
+            "numerator": 11,
+            "denominator": 16,
+            "value": 0.6875,
+            "low": 0.44404355652748206,
+            "high": 0.858353562348491
+          }
+        }
+      }
+    },
+    "errors": {
+      "falsePositives": [
+        "HLM-03",
+        "HLM-10",
+        "HLM-16"
+      ],
+      "missed": [],
+      "undecidedWrong": [
+        "HLM-06"
+      ]
+    }
+  },
+  "common": null
+}

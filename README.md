@@ -97,6 +97,12 @@ flowchart LR
 | [Submit that pays](docs/WRONG_HEAL_ANALYSIS.md#same-look-other-function)          | Same look and place, other function. Only the effect check notices             |
 | [Confirm the wrong step](docs/WRONG_HEAL_ANALYSIS.md#same-endpoint-other-content) | Same look and endpoint, other content. HealGuard does not notice               |
 
+## External evaluation
+
+**Status: Awaiting external evaluation results.** HealGuard's answers for the 18 original heals can be compared with those of
+another evaluator, scenario by scenario. [How it works](docs/EXTERNAL_EVALUATION.md) ·
+[Current report](docs/EXTERNAL_COMPARISON.md)
+
 ## Quick start
 
 Node 24.12 or newer. The commands are the same in PowerShell, on Linux and on macOS.
@@ -129,6 +135,7 @@ and Chrome. All commands and options: [Reproducibility](docs/REPRODUCIBILITY.md)
 
 [Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOLOGY.md) · [Datasets](docs/DATASET.md) ·
 [Metrics](docs/METRICS.md) · [Results](docs/BENCHMARK_RESULTS.md) · [Wrong heals](docs/WRONG_HEAL_ANALYSIS.md) ·
+[Single cases](docs/HEALGUARD_INVESTIGATION.md) · [External evaluation](docs/EXTERNAL_EVALUATION.md) ·
 [Performance](docs/PERFORMANCE.md) · [Reproducibility](docs/REPRODUCIBILITY.md) ·
 [Limitations](docs/LIMITATIONS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md)
 

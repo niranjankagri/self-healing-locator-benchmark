@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- Import, validation and scenario-level comparison of external HealGuard results, with Markdown and JSON reports. No external
+  results have arrived yet
+- The verdicts of run 52470985613 for the 18 original heals, kept with the checksums of its artifact
+- Investigation of single cases with minimal examples that are part of the tests
+
 ## 1.0.0 - 2026-12-29
 
 First release.

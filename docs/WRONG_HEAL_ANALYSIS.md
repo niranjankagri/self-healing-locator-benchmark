@@ -37,6 +37,7 @@ traced through the source.
 The box contains the error text, so the words of the old name are all in the new one. HealGuard takes this as a
 possible change of wording. In its default mode the test goes on with the whole form's text, and an assertion like
 "contains: wrong" passes. With `failOnUncertain` it stops. EXT-023 is the same pattern on another page.
+Why the lost form and heading do not count: [Investigation](HEALGUARD_INVESTIGATION.md#hlm-06-the-login-form-instead-of-the-message).
 
 ## Same look, other function
 

@@ -58,6 +58,7 @@ sequenceDiagram
 | `src/verification`                  | Business assertions (labels) and the payload comparison (a check of this benchmark) |
 | `src/classification`, `src/metrics` | Strategies and formulas, pure functions                                             |
 | `src/evidence`                      | Run manifest and annotated screenshots                                              |
+| `src/comparison`                    | Imports external HealGuard results and compares them with the preserved run         |
 | `src/reporting`                     | Evaluation, findings, exports, dashboard                                            |
 | `live/harness`                      | Java, Selenium and Healenium: asks for proposals, judges nothing                    |
 | `infrastructure`                    | The Healenium backend for live runs                                                 |
