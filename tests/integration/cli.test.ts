@@ -49,4 +49,29 @@ describe('command line', () => {
     expect(result.stderr).toContain('Refusing to delete');
     expect(fs.existsSync(keep)).toBe(true);
   });
+
+  it('tc185 compare writes the waiting report and refuses to publish synthetic data', () => {
+    const waiting = cli('compare', '--output', temp);
+    expect(waiting.status, waiting.stderr).toBe(0);
+    expect(waiting.stdout).toContain('Status: Awaiting external evaluation results');
+    expect(fs.readdirSync(path.join(temp, 'comparison'))).toEqual([
+      'healguard-original-18.json',
+      'healguard-original-18.md',
+    ]);
+    const demo = path.join('tests', 'fixtures', 'external', 'synthetic-demo');
+    const published = fs.readFileSync(fromRoot('docs', 'EXTERNAL_COMPARISON.md'), 'utf8');
+    const refused = cli('compare', '--submission', demo, '--accept', '--output', temp);
+    expect(refused.status).toBe(1);
+    expect(refused.stderr + refused.stdout).toContain('synthetic data is never published');
+    expect(fs.readFileSync(fromRoot('docs', 'EXTERNAL_COMPARISON.md'), 'utf8')).toBe(published);
+  });
+
+  it('tc186 evidence needs a file and refuses one with another checksum', () => {
+    expect(cli('evidence').status).toBe(2);
+    const wrong = path.join(temp, 'wrong.zip');
+    fs.writeFileSync(wrong, 'x');
+    const result = cli('evidence', '--artifact', wrong);
+    expect(result.status).toBe(1);
+    expect(result.stderr + result.stdout).toContain('checksum');
+  });
 });

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../datasets/schemas/submission.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "synthetic-demo",
+  "origin": "synthetic",
+  "subject": {
+    "repository": "https://github.com/niranjankagri/healenium-self-healing-tests",
+    "commit": "3eb32e3e96f61ebe0d763969094b148210be61f2"
+  },
+  "evaluator": "Nobody: invented data",
+  "executedAt": "2026-01-01",
+  "tool": {
+    "name": "invented data, not HealGuard",
+    "version": "0.0.0",
+    "commit": null
+  },
+  "environment": {
+    "browser": "none"
+  },
+  "raw": {
+    "file": "invented-results.json",
+    "sha256": "07d1e31484ab57c8e9f31002f79e2a4fce37581b5bba18cc762d7055f407b183"
+  },
+  "mapping": [
+    {
+      "externalId": "LoginPage#errorText",
+      "scenarioId": "HLM-06"
+    }
+  ],
+  "outOfScope": [
+    {
+      "externalId": "demo-extra",
+      "reason": "shows how an entry is left out"
+    }
+  ]
+}

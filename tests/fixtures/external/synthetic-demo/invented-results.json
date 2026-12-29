@@ -1,0 +1,136 @@
+{
+  "notice": "Invented for tests and the demonstration. These are not HealGuard's answers.",
+  "results": [
+    {
+      "id": "HLM-01",
+      "verdict": "uncertain",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-02",
+      "verdict": "uncertain",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-03",
+      "verdict": "uncertain",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-04",
+      "verdict": "uncertain",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-05",
+      "verdict": "different",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "LoginPage#errorText",
+      "verdict": "different",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-07",
+      "verdict": "same",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-08",
+      "verdict": "same",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-09",
+      "verdict": "same",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-10",
+      "verdict": "different",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-11",
+      "verdict": "same",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-12",
+      "verdict": "uncertain",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-13",
+      "verdict": "same",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-13",
+      "verdict": "different",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-15",
+      "verdict": "uncertain",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-16",
+      "verdict": "different",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-17",
+      "verdict": "same",
+      "reasons": [
+        "invented reason"
+      ]
+    },
+    {
+      "id": "HLM-18",
+      "verdict": null,
+      "reasons": []
+    },
+    {
+      "id": "demo-extra",
+      "verdict": "same",
+      "reasons": [
+        "invented reason"
+      ]
+    }
+  ]
+}
