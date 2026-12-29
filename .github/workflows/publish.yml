@@ -1,0 +1,147 @@
+name: Full benchmark and dashboard
+
+# Everything the dashboard shows comes from one run of this workflow: three browsers, repeats, durations and a
+# live Healenium. The site is deployed only when all of them succeeded.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', '.github/ISSUE_TEMPLATE/**', 'docs/**']
+  schedule:
+    - cron: '17 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  browser:
+    name: Recorded benchmark (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Repeats measure whether verdicts are stable; the counts use the first one
+          - { browser: chromium, repeat: 5 }
+          - { browser: firefox, repeat: 1 }
+          - { browser: webkit, repeat: 1 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          browsers: ${{ matrix.browser }}
+      - run: |
+          set -o pipefail
+          npm run --silent benchmark -- --browser "$BROWSER" --repeat "$REPEAT" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          BROWSER: ${{ matrix.browser }}
+          REPEAT: ${{ matrix.repeat }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: output-${{ matrix.browser }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
+
+  performance:
+    name: Durations
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      - run: |
+          set -o pipefail
+          npm run --silent benchmark:performance | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: output-performance
+          path: output/results/
+          if-no-files-found: error
+          retention-days: 30
+
+  live:
+    name: Live Healenium
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+          cache-dependency-path: live/harness/pom.xml
+      - run: |
+          set -o pipefail
+          npm run --silent benchmark:live | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: output-live
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
+
+  report:
+    name: Build and test the dashboard
+    needs: [browser, performance, live]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: output-{chromium,firefox,webkit,live}
+          path: output
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: output-performance
+          path: output/results
+      - name: Every part of the run is there
+        run: |
+          for file in recorded-chromium recorded-firefox recorded-webkit live-chromium live-comparison performance-chromium; do
+            test -s "output/results/$file.json" || { echo "::error::$file.json is missing"; exit 1; }
+          done
+      - run: npm run report
+      - run: npx playwright test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: dashboard-test-report
+          path: playwright-report/
+          retention-days: 14
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
