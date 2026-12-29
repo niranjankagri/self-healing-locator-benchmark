@@ -48,23 +48,24 @@ commit, runs both Java suites, evaluates the answers and removes the containers 
 
 ## All commands
 
-| Command                                                  | What it does                                                        |
-| -------------------------------------------------------- | ------------------------------------------------------------------- |
-| `npm run validate`                                       | Schemas, labels, checksums, upstream comparison; no browser         |
-| `npm run record`                                         | Record the baselines; `-- --check` only compares them               |
-| `npm run benchmark`                                      | All recorded datasets                                               |
-| `npm run benchmark:original`, `:extended`, `:holdout`    | One dataset                                                         |
-| `npm run benchmark:behaviour`                            | Strategy E only                                                     |
-| `npm run benchmark:repeat`                               | Every case five times                                               |
-| `npm run benchmark:performance`                          | Durations, one lookup at a time                                     |
-| `npm run benchmark:live`                                 | Fresh Healenium proposals                                           |
-| `npm run report`, `npm run report:serve`                 | Build and open the dashboard                                        |
-| `npm run compare`, `npm run compare:demo`                | External results against the preserved run; demo with invented data |
-| `npm run evidence -- --artifact <zip>`                   | Check the artifact of the preserved run                             |
-| `npm run examples:healguard`                             | HealGuard's answers on minimal pages                                |
-| `npm run test:unit`, `test:integration`, `test:coverage` | Tests; the dashboard part needs a built report                      |
-| `npm run lint`, `format:check`, `typecheck`              | Static checks                                                       |
-| `npm run clean`                                          | Delete `output`, `site` and `coverage`                              |
+| Command                                                  | What it does                                                              |
+| -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `npm run validate`                                       | Schemas, labels, checksums, upstream comparison; no browser               |
+| `npm run record`                                         | Record the baselines; `-- --check` only compares them                     |
+| `npm run benchmark`                                      | All recorded datasets                                                     |
+| `npm run benchmark:original`, `:extended`, `:holdout`    | One dataset                                                               |
+| `npm run benchmark:behaviour`                            | Strategy E only                                                           |
+| `npm run benchmark:repeat`                               | Every case five times                                                     |
+| `npm run benchmark:performance`                          | Durations, one lookup at a time                                           |
+| `npm run benchmark:live`                                 | Fresh Healenium proposals                                                 |
+| `npm run report`, `npm run report:serve`                 | Build and open the dashboard                                              |
+| `npm run compare`, `npm run compare:demo`                | External results against the preserved run; demo with invented data       |
+| `npm run compare:private`                                | The same for the results in `private/external`, with a short summary only |
+| `npm run evidence -- --artifact <zip>`                   | Check the artifact of the preserved run                                   |
+| `npm run examples:healguard`                             | HealGuard's answers on minimal pages                                      |
+| `npm run test:unit`, `test:integration`, `test:coverage` | Tests; the dashboard part needs a built report                            |
+| `npm run lint`, `format:check`, `typecheck`              | Static checks                                                             |
+| `npm run clean`                                          | Delete `output`, `site` and `coverage`                                    |
 
 Options go after `--`:
 

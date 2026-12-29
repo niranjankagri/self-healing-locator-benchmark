@@ -101,7 +101,7 @@ flowchart LR
 
 **Status: Awaiting external evaluation results.** HealGuard's answers for the 18 original heals can be compared with those of
 another evaluator, scenario by scenario. [How it works](docs/EXTERNAL_EVALUATION.md) ·
-[Current report](docs/EXTERNAL_COMPARISON.md)
+[Current report](docs/EXTERNAL_COMPARISON.md). Files from an evaluator stay private; only a reviewed summary is published.
 
 ## Quick start
 
