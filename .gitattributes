@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+# Upstream copies are compared byte for byte with the pinned commit
+fixtures/toolbox-shop/** -text
+datasets/healenium/upstream/** -text

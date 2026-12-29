@@ -1,0 +1,16 @@
+output/
+site/
+coverage/
+.cache/
+playwright-report/
+test-results/
+target/
+live/
+package-lock.json
+fixtures/toolbox-shop/
+datasets/healenium/upstream/
+# Written by the tools, checked by their own schema or checksum
+baselines/
+datasets/**/*.json
+reports/reviewed/
+docs/BENCHMARK_RESULTS.md

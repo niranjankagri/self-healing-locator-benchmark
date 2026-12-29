@@ -1,0 +1,14 @@
+node_modules/
+coverage/
+output/
+site/
+.cache/
+target/
+playwright-report/
+test-results/
+.healguard/
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/

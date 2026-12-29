@@ -1,0 +1,56 @@
+{
+  "name": "self-healing-locator-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An independent, reproducible benchmark evaluating self-healing test automation using Healenium and HealGuard.",
+  "license": "MIT",
+  "author": "Niranjan Kumar Agri",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/niranjankagri/self-healing-locator-benchmark.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.ts",
+    "validate": "node src/cli.ts validate",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration && playwright test",
+    "test:coverage": "vitest run --coverage",
+    "record": "node src/cli.ts record",
+    "benchmark": "node src/cli.ts benchmark",
+    "benchmark:original": "node src/cli.ts benchmark --dataset original",
+    "benchmark:extended": "node src/cli.ts benchmark --dataset extended",
+    "benchmark:holdout": "node src/cli.ts benchmark --dataset holdout",
+    "benchmark:live": "node src/cli.ts live",
+    "benchmark:behaviour": "node src/cli.ts benchmark --strategy E",
+    "benchmark:performance": "node src/cli.ts performance",
+    "benchmark:repeat": "node src/cli.ts benchmark --repeat 5",
+    "report": "node src/cli.ts report",
+    "report:serve": "node src/cli.ts serve",
+    "clean": "node src/cli.ts clean"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "ajv": "8.21.0",
+    "healguard": "1.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  }
+}
