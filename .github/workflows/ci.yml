@@ -26,6 +26,8 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run validate
+      - name: External evaluation status and comparison
+        run: npm run --silent compare >> "$GITHUB_STEP_SUMMARY"
 
   tests:
     name: Unit and integration tests

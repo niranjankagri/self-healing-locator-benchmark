@@ -1,0 +1,173 @@
+import type { Metrics } from '../metrics/metrics.ts';
+import type { Verdict } from '../models/types.ts';
+import { number, share, table } from '../reporting/format.ts';
+import { STATUS, type Comparison, type ErrorLists, type Relation, type Side } from './model.ts';
+
+const RELATION: Record<Relation, string> = {
+  agree: 'agree',
+  opposite: 'opposite verdicts',
+  certainty: 'one side is uncertain',
+  'not-compared': 'not compared',
+};
+
+/** Text from another person's file as plain code: no markup, link or mention in it can take effect. */
+const quoted = (text: string): string => `\`${text.replaceAll('`', "'").replace(/\s+/g, ' ')}\``;
+const verdict = (s: Side | null): string => (s ? s.verdict : '-');
+const list = (ids: string[]): string => (ids.length ? ids.join(', ') : 'none');
+
+function metricsTable(columns: [string, Metrics][]): string {
+  const row = (label: string, value: (m: Metrics) => string | number): (string | number)[] => [
+    label,
+    ...columns.map(([, m]) => value(m)),
+  ];
+  return table(
+    ['Against the ground truth', ...columns.map(([name]) => name)],
+    [
+      row('Scenarios', (m) => m.counts.total),
+      row('Wrong repairs rejected', (m) => share(m.overall.detectionRate)),
+      row('Wrong repairs accepted (missed)', (m) => share(m.overall.escapeRate)),
+      row('Correct repairs accepted', (m) => share(m.overall.verifiedRepairRate)),
+      row('Correct repairs rejected (false positive)', (m) => share(m.overall.blockedRepairRate)),
+      row('Uncertain', (m) => share(m.overall.uncertainRate)),
+      row('Precision', (m) => number(m.decisive.precision.value)),
+      row('Recall', (m) => number(m.decisive.recall.value)),
+    ],
+  );
+}
+
+const errorTable = (columns: [string, ErrorLists][]): string =>
+  table(
+    ['Errors', ...columns.map(([name]) => name)],
+    [
+      ['False positives: correct repair rejected', ...columns.map(([, e]) => list(e.falsePositives))],
+      ['Missed: wrong repair accepted', ...columns.map(([, e]) => list(e.missed))],
+      ['Wrong repair left uncertain', ...columns.map(([, e]) => list(e.undecidedWrong))],
+    ],
+  );
+
+function agreementSection(c: Comparison): string[] {
+  if (!c.agreement || !c.common) return [];
+  const a = c.agreement;
+  const verdicts: Verdict[] = ['same', 'uncertain', 'different'];
+  const apart = c.scenarios.filter((s) => s.relation === 'opposite' || s.relation === 'certainty');
+  const reasons = c.scenarios.filter((s) => s.relation === 'agree' && s.sameReasons === false);
+  const open = c.scenarios.filter((s) => s.relation === 'not-compared');
+  return [
+    '## Agreement',
+    `${a.agree} of ${a.compared} compared scenarios have the same verdict, ${a.opposite} have opposite verdicts, and in ${a.certainty} one side is uncertain. ${a.notCompared} could not be compared.`,
+    table(
+      ['Benchmark verdict', ...verdicts.map((v) => `External: ${v}`)],
+      verdicts.map((ours) => [ours, ...verdicts.map((theirs) => a.table[ours][theirs])]),
+    ),
+    '## Disagreements',
+    apart.length
+      ? table(
+          ['Scenario', 'Label', 'Benchmark', 'External', 'Kind', 'Label supports', 'External reason'],
+          apart.map((s) => [
+            s.scenarioId,
+            s.truth,
+            verdict(s.benchmark),
+            verdict(s.external),
+            RELATION[s.relation],
+            s.supportedByLabel ?? 'neither alone',
+            quoted(s.external?.reasons.join('; ') ?? ''),
+          ]),
+        )
+      : 'None.',
+    ...(reasons.length
+      ? [`Same verdict for another reason: ${list(reasons.map((s) => s.scenarioId))}.`]
+      : []),
+    ...(open.length
+      ? [
+          '## Not compared',
+          table(
+            ['Scenario', 'Why'],
+            open.map((s) => [s.scenarioId, s.note ?? '']),
+          ),
+        ]
+      : []),
+    '## Both sides against the ground truth',
+    'Only scenarios that both sides evaluated.',
+    metricsTable([
+      ['Benchmark', c.common.benchmark],
+      ['External', c.common.external],
+    ]),
+    errorTable([['External', c.common.errors]]),
+  ];
+}
+
+function externalFacts(c: Comparison): string[][] {
+  const e = c.external;
+  if (!e) return [['External results', 'none yet']];
+  return [
+    ['Evaluator', quoted(e.evaluator ?? 'not given')],
+    ['Executed', e.executedAt ?? 'not given'],
+    ['Tool', quoted(e.tool ? `${e.tool.name} ${e.tool.version}` : 'not given')],
+    ['Raw file', `${e.format} format, SHA-256 \`${e.rawSha256}\``],
+    ['Differences in conditions', c.conditions.length ? quoted(c.conditions.join('; ')) : 'none known'],
+    ...e.outOfScope.map((o) => ['Left out', quoted(`${o.externalId}: ${o.reason}`)]),
+  ];
+}
+
+/** The comparison as a document. It has no date of its own, so the same input always gives the same text. */
+export function comparisonMarkdown(c: Comparison): string {
+  const { run, artifact, dataset } = c.reference;
+  const compared = c.external !== null;
+  const parts = [
+    '# External HealGuard evaluation',
+    'Generated by `npm run compare`; do not edit by hand.',
+    `**Status: ${c.status}**`,
+    ...(c.status === STATUS.synthetic
+      ? [
+          '> The external side of this report is invented. It shows how the comparison works and says nothing about HealGuard.',
+        ]
+      : []),
+    ...(c.status === STATUS.awaiting
+      ? [
+          'No external result has been received, so this report has the benchmark side only. How the comparison works: [External evaluation](EXTERNAL_EVALUATION.md).',
+        ]
+      : []),
+    table(
+      ['Source', ''],
+      [
+        ['Heals under test', `${c.subject.repository} at \`${c.subject.commit}\``],
+        ['Benchmark run', `${run.url} at \`${run.commit}\``],
+        [
+          'Benchmark conditions',
+          `HealGuard ${run.dependencies.healguard}, ${run.browser.name} ${run.browser.version}, ${run.platform}, ${run.repeats} repeats with the same verdicts`,
+        ],
+        ['Benchmark artifact', `${artifact.name}, SHA-256 \`${artifact.sha256}\``],
+        ['Ground truth', `SHA-256 \`${dataset.groundTruth}\`, unchanged since the run`],
+        ...externalFacts(c),
+      ],
+    ),
+    '## Scenarios',
+    table(
+      [
+        'Scenario',
+        'Heal',
+        'Label',
+        'Benchmark',
+        ...(compared ? ['External', 'Result'] : []),
+        'Benchmark reason',
+      ],
+      c.scenarios.map((s) => [
+        s.scenarioId,
+        s.title,
+        s.truth,
+        `${s.benchmark.verdict} (${s.benchmark.outcome})`,
+        ...(compared
+          ? [s.external ? `${s.external.verdict} (${s.external.outcome})` : '-', RELATION[s.relation]]
+          : []),
+        quoted(s.benchmark.reasons.join('; ')),
+      ]),
+    ),
+    'TP: wrong repair rejected. FN: wrong repair accepted. FP: correct repair rejected. TN: correct repair accepted.',
+    ...agreementSection(c),
+    '## Benchmark side on all scenarios',
+    metricsTable([['Benchmark', c.benchmark.all]]),
+    errorTable([['Benchmark', c.benchmark.errors]]),
+    'The scenarios come from one small shop and only 2 of the 18 heals are wrong. The shares describe these scenarios and are not failure rates.',
+  ];
+  return `${parts.join('\n\n')}\n`;
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "external-results",
+  "title": "Raw files an external HealGuard evaluation may consist of",
+  "$defs": {
+    "benchmark": {
+      "type": "object",
+      "required": [
+        "results"
+      ],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "verdict"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "verdict": {
+                "enum": [
+                  "same",
+                  "different",
+                  "uncertain",
+                  null
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "score": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "healguard-report": {
+      "type": "object",
+      "required": [
+        "summary",
+        "results"
+      ],
+      "properties": {
+        "summary": {
+          "type": "object",
+          "required": [
+            "checks",
+            "recorded",
+            "same",
+            "uncertain",
+            "different"
+          ],
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "recorded",
+              "verdict",
+              "reasons",
+              "score"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recorded": {
+                "type": "boolean"
+              },
+              "verdict": {
+                "enum": [
+                  "same",
+                  "different",
+                  "uncertain"
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "score": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "healguard-verdicts": {
+      "type": "object",
+      "required": [
+        "healguard_version",
+        "rows"
+      ],
+      "properties": {
+        "healguard_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "anyOf": [
+              {
+                "required": [
+                  "id"
+                ]
+              },
+              {
+                "required": [
+                  "pageObject",
+                  "locator",
+                  "healedTo"
+                ]
+              }
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pageObject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "healedTo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "healguard_verdict": {
+                "enum": [
+                  "same",
+                  "different",
+                  "uncertain"
+                ]
+              },
+              "healguard_reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

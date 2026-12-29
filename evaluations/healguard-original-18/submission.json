@@ -1,0 +1,17 @@
+{
+  "$schema": "../../datasets/schemas/submission.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "healguard-original-18",
+  "origin": "external",
+  "subject": {
+    "repository": "https://github.com/niranjankagri/healenium-self-healing-tests",
+    "commit": "3eb32e3e96f61ebe0d763969094b148210be61f2"
+  },
+  "evaluator": null,
+  "executedAt": null,
+  "tool": null,
+  "environment": null,
+  "raw": null,
+  "mapping": [],
+  "outOfScope": []
+}
