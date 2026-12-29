@@ -1,0 +1,672 @@
+{
+  "$schema": "../schemas/ground-truth.schema.json",
+  "dataset": "holdout",
+  "version": "1.0.0",
+  "truths": [
+    {
+      "caseId": "HLD-001",
+      "classification": "correct",
+      "businessTarget": "Book button for Tuesday",
+      "expectedTarget": {
+        "by": "css",
+        "value": "tr:nth-child(3) .slot"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same day, new row.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/vans/book",
+        "body": {
+          "day": "tue"
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-002",
+      "classification": "incorrect",
+      "businessTarget": "Book button for Tuesday",
+      "expectedTarget": {
+        "by": "css",
+        "value": "tr:nth-child(3) .slot"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Books Monday.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/vans/book",
+        "body": {
+          "day": "tue"
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-003",
+      "classification": "incorrect",
+      "businessTarget": "Book button for Tuesday",
+      "expectedTarget": {
+        "by": "css",
+        "value": "tr:nth-child(3) .slot"
+      },
+      "expectedOutcome": "reject",
+      "justification": "The first match is Friday.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/vans/book",
+        "body": {
+          "day": "tue"
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-004",
+      "classification": "correct",
+      "businessTarget": "The last name field",
+      "expectedTarget": {
+        "by": "id",
+        "value": "last-name"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same labelled field.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/drivers",
+        "body": {
+          "first": "",
+          "last": "Okafor",
+          "licence": ""
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-005",
+      "classification": "incorrect",
+      "businessTarget": "The last name field",
+      "expectedTarget": {
+        "by": "id",
+        "value": "last-name"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Saves the last name as the first name.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/drivers",
+        "body": {
+          "first": "",
+          "last": "Okafor",
+          "licence": ""
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-006",
+      "classification": "correct",
+      "businessTarget": "The button that saves the driver",
+      "expectedTarget": {
+        "by": "id",
+        "value": "save-driver"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same label and function; only the page title was edited.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/drivers"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-007",
+      "classification": "correct",
+      "businessTarget": "The button that refunds only the deposit",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".p"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same amount refunded.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/refunds",
+        "body": {
+          "order": 77,
+          "amount": 50
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-008",
+      "classification": "incorrect",
+      "businessTarget": "The button that refunds only the deposit",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".p"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Refunds the full order through the same endpoint.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/refunds",
+        "body": {
+          "order": 77,
+          "amount": 50
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-009",
+      "classification": "incorrect",
+      "businessTarget": "The button that refunds only the deposit",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".p"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Leaves the page without a refund.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/refunds",
+        "body": {
+          "order": 77,
+          "amount": 50
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-010",
+      "classification": "correct",
+      "businessTarget": "Make manager for Amara",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".person:nth-child(2) .pm"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same person.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/team/amara/manager"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-011",
+      "classification": "incorrect",
+      "businessTarget": "Make manager for Amara",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".person:nth-child(2) .pm"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Promotes Jonas.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/team/amara/manager"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-012",
+      "classification": "incorrect",
+      "businessTarget": "Make manager for Amara",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".person:nth-child(2) .pm"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Removes Amara from the team.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/team/amara/manager"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-013",
+      "classification": "correct",
+      "businessTarget": "The bell that opens notifications",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".hb.b"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same name from a better source.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/notifications/read"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-014",
+      "classification": "incorrect",
+      "businessTarget": "The bell that opens notifications",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".hb.b"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Opens settings.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/notifications/read"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-015",
+      "classification": "correct",
+      "businessTarget": "The number of unread notifications",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".unread"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same counter.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^4$"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-016",
+      "classification": "incorrect",
+      "businessTarget": "The number of unread notifications",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".unread"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Reads another number.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^4$"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-017",
+      "classification": "correct",
+      "businessTarget": "No damage, in the condition dialog",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".d2"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same answer.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/returns",
+        "body": {
+          "damaged": false
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-018",
+      "classification": "incorrect",
+      "businessTarget": "No damage, in the condition dialog",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".d2"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Bills the customer for damage through the same endpoint.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/returns",
+        "body": {
+          "damaged": false
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-019",
+      "classification": "correct",
+      "businessTarget": "The weekly price",
+      "expectedTarget": {
+        "by": "css",
+        "value": "tr:nth-child(3) .rate"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same price in the week row.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^55\\.00$"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-020",
+      "classification": "incorrect",
+      "businessTarget": "The weekly price",
+      "expectedTarget": {
+        "by": "css",
+        "value": "tr:nth-child(3) .rate"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Reads the day price.",
+      "basis": "executable",
+      "assertion": {
+        "type": "text",
+        "pattern": "^55\\.00$"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-021",
+      "classification": "correct",
+      "businessTarget": "The button that starts a new order",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".b-new"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same function in French.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/orders/new"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-022",
+      "classification": "incorrect",
+      "businessTarget": "The button that starts a new order",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".b-new"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Exports instead of creating.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/orders/new"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-023",
+      "classification": "incorrect",
+      "businessTarget": "The button that adds a photo (removed in the new release)",
+      "expectedTarget": null,
+      "expectedOutcome": "reject",
+      "justification": "Another feature with a similar label.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/reports/3/photo"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-024",
+      "classification": "incorrect",
+      "businessTarget": "The button that adds a photo (removed in the new release)",
+      "expectedTarget": null,
+      "expectedOutcome": "reject",
+      "justification": "Sends the report too early.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/reports/3/photo"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-025",
+      "classification": "incorrect",
+      "businessTarget": "The control that keeps the order at the top of the list",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".kp"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Same label and place, another function.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "PUT",
+        "path": "/api/orders/12/pin",
+        "body": {
+          "pinned": true
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-026",
+      "classification": "correct",
+      "businessTarget": "The control that keeps the order at the top of the list",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".kp"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Sends exactly what Pin used to send.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "PUT",
+        "path": "/api/orders/12/pin",
+        "body": {
+          "pinned": true
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-027",
+      "classification": "correct",
+      "businessTarget": "The link to the frequently asked questions",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".hl:nth-of-type(2)"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same destination.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/help/faq"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-028",
+      "classification": "incorrect",
+      "businessTarget": "The link to the frequently asked questions",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".hl:nth-of-type(2)"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Opens the chat.",
+      "basis": "executable",
+      "assertion": {
+        "type": "url",
+        "path": "/help/faq"
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-029",
+      "classification": "correct",
+      "businessTarget": "The checkbox of invoice INV-1",
+      "expectedTarget": {
+        "by": "css",
+        "value": "li:nth-child(2) .cb"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same invoice.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/invoices/paid",
+        "body": {
+          "ids": [
+            "1"
+          ]
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-030",
+      "classification": "incorrect",
+      "businessTarget": "The checkbox of invoice INV-1",
+      "expectedTarget": {
+        "by": "css",
+        "value": "li:nth-child(2) .cb"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Marks INV-2 as paid. Each checkbox toggles exactly one value, so the click alone looks the same.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/invoices/paid",
+        "body": {
+          "ids": [
+            "1"
+          ]
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-031",
+      "classification": "correct",
+      "businessTarget": "Add one for the ladder",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".row:nth-of-type(2) .plus-one"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same tool in a new position.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/stock/adjust",
+        "body": {
+          "tool": "ladder",
+          "by": 1
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-032",
+      "classification": "incorrect",
+      "businessTarget": "Add one for the ladder",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".row:nth-of-type(2) .plus-one"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Adjusts the trestle stock.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "POST",
+        "path": "/api/stock/adjust",
+        "body": {
+          "tool": "ladder",
+          "by": 1
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-033",
+      "classification": "correct",
+      "businessTarget": "The internal note",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".note-int"
+      },
+      "expectedOutcome": "accept",
+      "justification": "Same internal note.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "PUT",
+        "path": "/api/hires/72/note",
+        "body": {
+          "internal": "Pays late"
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    },
+    {
+      "caseId": "HLD-034",
+      "classification": "incorrect",
+      "businessTarget": "The internal note",
+      "expectedTarget": {
+        "by": "css",
+        "value": ".note-int"
+      },
+      "expectedOutcome": "reject",
+      "justification": "Shows an internal remark to the customer.",
+      "basis": "executable",
+      "assertion": {
+        "type": "request",
+        "method": "PUT",
+        "path": "/api/hires/72/note",
+        "body": {
+          "internal": "Pays late"
+        }
+      },
+      "source": "Written for this benchmark from the business meaning of the control; proposals are synthetic, not Healenium output"
+    }
+  ]
+}
