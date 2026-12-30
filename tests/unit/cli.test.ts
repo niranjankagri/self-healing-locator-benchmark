@@ -47,7 +47,7 @@ describe('command-line options', () => {
     });
   });
 
-  it('tc351 compare: the published report is shown alone, and a pair of folders is read', () => {
+  it('tc382 compare: the published report is shown alone, and a pair of folders is read', () => {
     expect(parseCli(['compare', '--submission', 'a', '--against', 'b'], {})).toMatchObject({
       submission: 'a',
       against: 'b',
