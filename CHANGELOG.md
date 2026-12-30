@@ -4,6 +4,8 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
+- The version report shows HealGuard 1.0.0 and 1.1.0 side by side and lists every issue found with its status and reason.
+  Two of them have no benchmark case and are kept as tests on their own pages
 - `npm run benchmark -- --healguard 1.1.0` runs the complete benchmark with the newer release. `npm run compare:releases` and
   a CI job per browser check the [result](docs/HEALGUARD_1.1.0_BENCHMARK.md)
 - `npm run compare:versions` checks 186 repairs with HealGuard 1.0.0 and 1.1.0 in Chromium. CI compares the result with the

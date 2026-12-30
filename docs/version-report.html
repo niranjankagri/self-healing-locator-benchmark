@@ -601,6 +601,108 @@
         font-size: 0.9rem;
         font-weight: 630;
       }
+
+      .words td {
+        font-family: inherit;
+        font-size: 0.9rem;
+        text-align: left;
+        width: 38%;
+      }
+      .words th {
+        text-align: left;
+        vertical-align: top;
+      }
+      .words td {
+        vertical-align: top;
+      }
+      code {
+        font-size: 0.88em;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      .sub-title {
+        margin: 34px 0 12px;
+        font-size: 1.3rem;
+      }
+      .counts {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+      }
+      .counts li {
+        background: white;
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--mark);
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
+      .counts strong {
+        font-size: 1.2rem;
+        margin-right: 5px;
+      }
+      .good {
+        --mark: #17866f;
+      }
+      .warn {
+        --mark: #d99f39;
+      }
+      .open {
+        --mark: #b4482f;
+      }
+      .design {
+        --mark: #4a6fae;
+      }
+      .other {
+        --mark: #7b8d97;
+      }
+      .issues {
+        border-left: 5px solid var(--mark);
+      }
+      .issues article {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 26px;
+        border-top: 1px solid var(--line);
+        scroll-margin-top: 12px;
+      }
+      .issues article:first-child {
+        border-top: none;
+      }
+      h4 {
+        margin: 5px 0 8px;
+        font-size: 1.02rem;
+        line-height: 1.35;
+      }
+      .kind {
+        font-size: 0.86rem;
+        font-weight: 640;
+      }
+      .cases {
+        font: 0.8rem/1.5 var(--mono);
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .issues dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 22px;
+        align-content: start;
+      }
+      .issues .why {
+        grid-column: 1 / -1;
+      }
+      .issues dt {
+        font-size: 0.78rem;
+        font-weight: 680;
+        color: var(--muted);
+      }
+      .issues dd {
+        font-size: 0.925rem;
+      }
       @media (max-width: 930px) {
         .hero {
           gap: 28px;
@@ -632,6 +734,18 @@
         }
       }
       @media (max-width: 760px) {
+        .issues article {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding: 18px 15px;
+        }
+        .words td {
+          width: 36%;
+        }
+        .panel.words th:first-child {
+          width: 28%;
+        }
+
         .wrap {
           width: 90%;
         }
@@ -961,6 +1075,19 @@
         summary:after {
           display: none;
         }
+        .issues article {
+          padding: 8pt;
+          gap: 12pt;
+        }
+        .issues dd,
+        .issues p,
+        .issues h4,
+        .counts li {
+          font-size: 8.5pt;
+        }
+        .sub-title {
+          margin: 12pt 0 6pt;
+        }
         details p {
           margin: 0 0 7pt;
         }
@@ -970,7 +1097,7 @@
         .timeline div {
           display: grid;
           grid-template-columns: 1fr 2fr;
-          padding-block: 8pt;
+          padding-block: 5pt;
           gap: 10pt;
         }
         .timeline time {
@@ -1040,7 +1167,15 @@
           font-size: 8pt;
         }
         footer {
-          padding: 12pt 0;
+          padding: 4pt 0 0;
+          break-before: avoid;
+        }
+        #sources {
+          padding-bottom: 4pt;
+        }
+        /* Longer than a page, so it may only break between two issues */
+        .issues {
+          break-inside: auto;
         }
       }
     </style>
@@ -1092,7 +1227,8 @@
           <h1>Self-healing locator benchmark</h1>
           <p class="lead">
             Healenium chose the wrong element for <strong>14 of 90 repairs</strong>. Checking what the action
-            did caught four mistakes that inspecting the element alone missed.
+            did caught four mistakes that inspecting the element alone missed. HealGuard 1.1.0 resolved two of
+            the issues we found and improved a third. <a href="#issues">See all issues</a>
           </p>
           <p class="byline">
             <strong>Niranjan Kumar Agri</strong>
@@ -1103,7 +1239,7 @@
           </p>
         </div>
         <figure class="score">
-          <figcaption class="eyebrow">HealGuard 1.0.0 · Browser results</figcaption>
+          <figcaption class="eyebrow">HealGuard 1.0.0 and 1.1.0 · Browser results</figcaption>
           <div class="hero-stat">12<span>/ 14</span></div>
           <p>wrong repairs rejected with both checks</p>
           <div class="score-row">
@@ -1134,16 +1270,750 @@
       </div>
       <nav aria-label="In this report">
         <div class="wrap jump">
-          <a href="#versions">Version comparison</a><a href="#benchmark">Browser results</a
+          <a href="#releases">Releases</a><a href="#issues">All issues</a
+          ><a href="#versions">Identity check</a><a href="#benchmark">Browser results</a
           ><a href="#findings">Case findings</a><a href="#replication">Independent replay</a
           ><a href="#history">History &amp; next steps</a><a href="#sources">Evidence</a>
         </div>
       </nav>
       <div class="wrap">
+        <section id="releases" aria-labelledby="rel-title">
+          <p class="chapter">01 &nbsp; / &nbsp; Releases</p>
+          <h2 id="rel-title">HealGuard 1.0.0 and 1.1.0 side by side</h2>
+          <p class="intro">
+            Both releases ran the complete benchmark with the same cases and the same baselines. With 1.1.0,
+            one more wrong repair is rejected and one false alarm is gone. All other verdicts are the same.
+          </p>
+          <div class="panel words">
+            <table aria-label="What each release does">
+              <thead>
+                <tr>
+                  <th scope="col">Part</th>
+                  <th scope="col">1.0.0</th>
+                  <th scope="col">1.1.0</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Published on npm</th>
+                  <td>24 Dec 2026</td>
+                  <td>30 Dec 2026</td>
+                </tr>
+                <tr>
+                  <th scope="row">Identity check</th>
+                  <td>Compares role, name, form field, link target, row or container, icon and heading</td>
+                  <td>Same check, with three changes to names, live messages and explanations</td>
+                </tr>
+                <tr>
+                  <th scope="row">Names made only of symbols</th>
+                  <td>Always counted as overlapping: plus to minus was <code>uncertain</code></td>
+                  <td>Compared as written: plus to minus is <code>different</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Message that gains an alert, status or log role</th>
+                  <td><code>different</code>, so the right message was rejected</td>
+                  <td>
+                    <code>same</code>, or <code>uncertain</code> if its heading or container changed too
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Reason for a box around the element</th>
+                  <td>“possible copy edit”</td>
+                  <td>“possibly a container around the element”, verdict still <code>uncertain</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Effect check</th>
+                  <td>Compares requests by method and path, navigation, dialogs and page structure</td>
+                  <td>Same code</td>
+                </tr>
+                <tr>
+                  <th scope="row">HealGuard’s own healing</th>
+                  <td>Proposes, verifies, and abstains when unsure</td>
+                  <td>
+                    Same decisions in our 92 lookups. The maintainer reports faster candidate search: 552 to
+                    210 ms on a 100-row table. We did not measure it
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Baseline file</th>
+                  <td>Recorded by 1.0.0 in all our runs</td>
+                  <td>Same format; baselines of 1.0.0 work unchanged</td>
+                </tr>
+                <tr>
+                  <th scope="row">Known cost of the update</th>
+                  <td>–</td>
+                  <td>
+                    A symbol swapped for a similar one, such as × for ✕, is now <code>different</code> too
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">What we ran</th>
+                  <td>
+                    All 258 cases with actions, 92 own heals, three browsers, timings, independent replay of
+                    18 cases
+                  </td>
+                  <td>All 258 cases with actions, 92 own heals, three browsers. Timings were not compared</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="sub-title">Results of both releases</h3>
+          <p class="intro">
+            All 258 cases with identity and effect check, and 92 lookups of HealGuard’s own healing. The
+            numbers are the same in Chromium, Firefox and WebKit.
+          </p>
+          <div class="panel">
+            <table aria-label="Complete results by release">
+              <thead>
+                <tr>
+                  <th scope="col">Outcome</th>
+                  <th scope="col">1.0.0</th>
+                  <th scope="col">1.1.0</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Wrong repairs rejected</th>
+                  <td>99/110</td>
+                  <td>100/110</td>
+                  <td><em>+1</em></td>
+                </tr>
+                <tr>
+                  <th scope="row">Wrong repairs uncertain</th>
+                  <td>7/110</td>
+                  <td>6/110</td>
+                  <td><em>−1</em></td>
+                </tr>
+                <tr>
+                  <th scope="row">Wrong repairs accepted</th>
+                  <td>3/110</td>
+                  <td>3/110</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Wrong repairs, action failed</th>
+                  <td>1/110</td>
+                  <td>1/110</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Correct repairs rejected</th>
+                  <td>35/148</td>
+                  <td>34/148</td>
+                  <td><em>−1</em></td>
+                </tr>
+                <tr>
+                  <th scope="row">Correct repairs uncertain</th>
+                  <td>36/148</td>
+                  <td>37/148</td>
+                  <td><em>+1</em></td>
+                </tr>
+                <tr>
+                  <th scope="row">Correct repairs accepted</th>
+                  <td>77/148</td>
+                  <td>77/148</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Own healing: right element</th>
+                  <td>42/92</td>
+                  <td>42/92</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Own healing: wrong element</th>
+                  <td>4/92</td>
+                  <td>4/92</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Own healing: left to a person</th>
+                  <td>30/92</td>
+                  <td>30/92</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Own healing: rejected</th>
+                  <td>16/92</td>
+                  <td>16/92</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="issues" aria-labelledby="i-title">
+          <p class="chapter">02 &nbsp; / &nbsp; Issues</p>
+          <h2 id="i-title">All issues: resolved, pending and why</h2>
+          <p class="intro">
+            Issue status on 30 December 2026. F-03 and F-20 are open issues upstream. The other pending ones
+            are not reported there. With both checks, 1.1.0 leaves
+            <strong>10 of 110 wrong repairs</strong> unrejected: F-03 has two, F-04 three, F-05 two, F-06 two
+            and F-07 one.
+          </p>
+          <ul class="counts">
+            <li class="good"><strong>2</strong> Resolved in 1.1.0</li>
+            <li class="warn"><strong>1</strong> Partly resolved</li>
+            <li class="open"><strong>9</strong> Pending</li>
+            <li class="design"><strong>4</strong> Works as designed</li>
+            <li class="other"><strong>4</strong> Outside HealGuard</li>
+          </ul>
+          <h3 class="sub-title">Resolved in 1.1.0</h3>
+          <div class="panel issues good">
+            <article id="f-01">
+              <div>
+                <span class="id">F-01</span>
+                <h4>Plus and minus counted as the same name</h4>
+                <p class="kind">Defect</p>
+                <p class="cases">EXT-076</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>Wrong repair <code>uncertain</code>, passes by default</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd><code>different</code>, rejected</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    Names without letters or digits gave two empty word lists, and two empty lists counted as
+                    equal. Fixed in <a href="https://github.com/SuneetMalhotra/healguard/pull/5">#5</a> after
+                    this benchmark reported the case.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-02">
+              <div>
+                <span class="id">F-02</span>
+                <h4>The right error message was rejected for a new alert role</h4>
+                <p class="kind">False alarm</p>
+                <p class="cases">EXT-129</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd><code>different</code>, rejected</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd><code>uncertain</code>, passes by default</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    Fixed in <a href="https://github.com/SuneetMalhotra/healguard/pull/8">#8</a>. It is not
+                    <code>same</code> because the heading above the message changed too, which still deserves
+                    a look.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <h3 class="sub-title">Partly resolved</h3>
+          <div class="panel issues warn">
+            <article id="f-03">
+              <div>
+                <span class="id">F-03</span>
+                <h4>A box around the message passes for the message</h4>
+                <p class="kind">Limit</p>
+                <p class="cases">HLM-06, EXT-023, EXT-094</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd><code>uncertain</code>, “possible copy edit”</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd><code>uncertain</code>, now with a warning about a container</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    The explanation improved, the verdict stays <code>uncertain</code>. The maintainer decided
+                    to add neither proposed rule: on our synthetic pages, rule A rejects the correct message
+                    in WR-04 and rule B the one in WR-05. The rules are described in
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/9">issue #9</a>. The effect
+                    check rejects EXT-094; the other two only read text, so there is no action to check.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <h3 class="sub-title">Pending</h3>
+          <div class="panel issues open">
+            <article id="f-19">
+              <div>
+                <span class="id">F-19</span>
+                <h4>Loss of container context can cause a false heal</h4>
+                <p class="kind">Defect</p>
+                <p class="cases">No benchmark case, own test pages</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd><code>same</code>, own healing accepts it</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Unchanged, tested again with 1.1.0</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    When the original element belongs to a specific row or form, HealGuard can accept a
+                    matching button outside that container. After Bob’s row is removed,
+                    <code>heal()</code> accepts an unrelated “Delete” button outside the table. The same
+                    happens with forms. Strict mode does not prevent this because the identity verdict is
+                    <code>same</code>. No matching upstream issue was found as of 30 December 2026.
+                    <a
+                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/tests/integration/known-issues.test.ts"
+                      >Test</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-20">
+              <div>
+                <span class="id">F-20</span>
+                <h4>A message that gains a Dismiss button can be rejected</h4>
+                <p class="kind">False alarm</p>
+                <p class="cases">
+                  Found by the maintainer, after our suggestion to test a message with a Dismiss button
+                </p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd><code>uncertain</code> or <code>different</code>, depending on the markup</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Unchanged</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    With the text in a span, HealGuard reads “saveddismiss” as one word. A new alert role is
+                    accepted since 1.1.0, but only if the name stays the same, and the button changes it.
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/11">Issue #11</a> is open and
+                    names our suggestion as the starting point. A fix could change recorded baselines, so the
+                    maintainer wants to measure first. We get the same verdicts.
+                    <a
+                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/tests/integration/known-issues.test.ts"
+                      >Test</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-04">
+              <div>
+                <span class="id">F-04</span>
+                <h4>Same request path, other content</h4>
+                <p class="kind">Documented limit</p>
+                <p class="cases">EXT-122, HLD-032, HEX-confirm-cash</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>Accepted by both checks</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Accepted by both checks</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    The effect check compares method and path, not the body. “Confirm cash” and “confirm bank
+                    deposit” look and act alike to it. Assert the product, amount or step in the test.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-05">
+              <div>
+                <span class="id">F-05</span>
+                <h4>The same button of another product</h4>
+                <p class="kind">Limit</p>
+                <p class="cases">EXT-045, EXT-046</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd><code>uncertain</code>, effect <code>same</code></dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Unchanged</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    The button has the same name under another heading. HealGuard doubts it but does not
+                    reject it, and the request path is the same for every product. In HLD-011 and
+                    HEX-promote-amara the path differs, so the effect check rejects them.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-06">
+              <div>
+                <span class="id">F-06</span>
+                <h4>Another control that shares words</h4>
+                <p class="kind">Limit</p>
+                <p class="cases">EXT-063, EXT-104</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd><code>uncertain</code> with both checks</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Unchanged</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    “Search customers” shares a word with “Search”, like a small copy edit would. The effect
+                    check rejects four similar cases (EXT-016, EXT-091, EXT-113, HEX-send-fax), but gives no
+                    clear difference in these two.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-07">
+              <div>
+                <span class="id">F-07</span>
+                <h4>A hidden copy of the button</h4>
+                <p class="kind">Limit</p>
+                <p class="cases">EXT-096</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd><code>uncertain</code>, then the click times out</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Unchanged</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    The proposal is the hidden mobile checkout button. No effect could be observed, so we
+                    count a failed action and not a rejection.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-08">
+              <div>
+                <span class="id">F-08</span>
+                <h4>Own healing picked a wrong element</h4>
+                <p class="kind">Limit</p>
+                <p class="cases">submit-request, confirm-cash, pin-order, adjust-ladder</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>4 of 92 lookups</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>4 of 92 lookups</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    <code>heal()</code> verifies identity only. In all four, a button with the same look now
+                    does something else. The effect check tells two of them apart (submit-request, pin-order).
+                    In the other two only the request body differs, as in F-04.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-09">
+              <div>
+                <span class="id">F-09</span>
+                <h4>Effect capture waits 3 seconds</h4>
+                <p class="kind">Small defect</p>
+                <p class="cases">No benchmark case</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>About 3.4 s instead of 0.4 s</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Unchanged, measured again with 1.1.0</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    Only in Chromium, when a response has <code>cache-control: no-store</code> and the page
+                    never reads it. The verdict stays right. The effect code is the same in both releases.
+                    <a
+                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/PERFORMANCE.md#one-slow-case"
+                      >Measurements</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-10">
+              <div>
+                <span class="id">F-10</span>
+                <h4>The reason does not name the changed heading</h4>
+                <p class="kind">Enhancement</p>
+                <p class="cases">HLM-11, EXT-131</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>Wrong and right button get the same kind of reason</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Unchanged</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    Both are rejected for a new label. Only the heading tells the spirit level from the torque
+                    wrench, and the reason leaves it out.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <h3 class="sub-title">Works as designed</h3>
+          <div class="panel issues design">
+            <article id="f-11">
+              <div>
+                <span class="id">F-11</span>
+                <h4>Correct repairs rejected</h4>
+                <p class="kind">Documented behaviour</p>
+                <p class="cases">34 cases with 1.1.0</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>35 of 148 rejected</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>34 of 148 rejected</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    18 controls have a new label, 8 a new container, 6 another element type or role, and 2
+                    lost their name. A softer rule would let wrong repairs in: 1.1.0 rejects 46 repairs for a
+                    new name under the same heading, and 40 of them are wrong (1.0.0: 39 of 45). Record the
+                    baseline again after an intended change.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-12">
+              <div>
+                <span class="id">F-12</span>
+                <h4>Same look, other function</h4>
+                <p class="kind">Needs the effect check</p>
+                <p class="cases">EXT-120, HLD-025, HEX-submit-request, HEX-pin-order</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>Identity <code>same</code>, effect <code>different</code></dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Unchanged</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    Nothing about the element shows the change. The effect check rejects all four in both
+                    releases, so use both checks for actions.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-13">
+              <div>
+                <span class="id">F-13</span>
+                <h4>Page text is not compared</h4>
+                <p class="kind">Documented limit</p>
+                <p class="cases">Found by the maintainer</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>Not documented</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Documented in <a href="https://github.com/SuneetMalhotra/healguard/pull/6">#6</a></dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    Two buttons with the same toast and another status text have the same effect for
+                    HealGuard. A fix needs a new field in the stored effect.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-14">
+              <div>
+                <span class="id">F-14</span>
+                <h4>A renamed form field is rejected</h4>
+                <p class="kind">Documented limit</p>
+                <p class="cases">Found by the maintainer</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>Not documented</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Documented in <a href="https://github.com/SuneetMalhotra/healguard/pull/6">#6</a></dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    Sometimes a false alarm. The maintainer keeps the rule because a softer one would let two
+                    wrong heals in their own data pass.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <h3 class="sub-title">Outside HealGuard</h3>
+          <div class="panel issues other">
+            <article id="f-15">
+              <div>
+                <span class="id">F-15</span>
+                <h4>Healenium chose the wrong element</h4>
+                <p class="kind">Healenium 3.7.0</p>
+                <p class="cases">14 of 90 proposals</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>14 wrong proposals</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Same saved proposals</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    8 of the 14 are caught by asking for a score of 0.5 and a lead of 0.05, the other 6 are
+                    not. Only this Healenium version was tested, and it was not run again for 1.1.0.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-16">
+              <div>
+                <span class="id">F-16</span>
+                <h4>The basket counter disagreed in the replay</h4>
+                <p class="kind">Our method, resolved</p>
+                <p class="cases">HLM-07</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>
+                    Fixed in
+                    <a href="https://github.com/niranjankagri/self-healing-locator-benchmark/pull/16"
+                      >PR #16</a
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>–</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    One baseline came from the last page state and not from the same step. Compared at the
+                    same step, all 18 verdicts match.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-17">
+              <div>
+                <span class="id">F-17</span>
+                <h4>WebKit gives other effects on Windows</h4>
+                <p class="kind">Our setup, known</p>
+                <p class="cases">EXT-092, HEX-confirm-delete</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>Effect <code>uncertain</code> on Windows</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Same with 1.1.0</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    WebKit on Windows does not focus a clicked button. All published numbers come from Linux,
+                    where the browsers agree.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+            <article id="f-18">
+              <div>
+                <span class="id">F-18</span>
+                <h4>Weak evidence for the rules of issue #9</h4>
+                <p class="kind">Our test pages, pending</p>
+                <p class="cases">WR-01 to WR-06</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>1.0.0</dt>
+                  <dd>–</dd>
+                </div>
+                <div>
+                  <dt>1.1.0</dt>
+                  <dd>Simulated only</dd>
+                </div>
+                <div class="why">
+                  <dt>Reason</dt>
+                  <dd>
+                    Every synthetic panel has a control inside, and only four correct recorded repairs could
+                    have been rejected at all. Panels without controls are the next test.
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </section>
         <section id="versions" aria-labelledby="v-title">
-          <p class="chapter">01 &nbsp; / &nbsp; Offline replay</p>
+          <p class="chapter">03 &nbsp; / &nbsp; Offline replay</p>
           <div class="line">
-            <h2 id="v-title">What changed in 1.1.0?</h2>
+            <h2 id="v-title">Which verdicts changed in 1.1.0?</h2>
             <div class="tabs" role="group" aria-label="Comparison dataset" hidden>
               <button type="button" aria-pressed="true">186 upstream</button>
               <button type="button" aria-pressed="false">90 Healenium</button>
@@ -1254,7 +2124,7 @@
           </p>
         </section>
         <section id="benchmark" aria-labelledby="b-title">
-          <p class="chapter">02 &nbsp; / &nbsp; HealGuard 1.0.0</p>
+          <p class="chapter">04 &nbsp; / &nbsp; HealGuard 1.0.0</p>
           <h2 id="b-title">What happened in the browser?</h2>
           <p class="intro">
             Each proposal is a replacement for a broken locator. A proposal counts as correct if it still
@@ -1357,7 +2227,7 @@
           </p>
         </section>
         <section id="findings" aria-labelledby="f-title">
-          <p class="chapter">03 &nbsp; / &nbsp; Failure analysis</p>
+          <p class="chapter">05 &nbsp; / &nbsp; Failure analysis</p>
           <div class="line">
             <h2 id="f-title">What the failures taught us</h2>
             <button type="button" class="linkbutton" aria-controls="examples" hidden>Expand all</button>
@@ -1421,7 +2291,7 @@
           </div>
         </section>
         <section id="replication" aria-labelledby="r-title">
-          <p class="chapter">04 &nbsp; / &nbsp; Independent replay</p>
+          <p class="chapter">06 &nbsp; / &nbsp; Independent replay</p>
           <h2 id="r-title">All 18 verdicts matched at the same step</h2>
           <p class="intro">
             The evaluator replayed six journeys with saved proposals and visible review labels. This tested
@@ -1462,7 +2332,7 @@
           </p>
         </section>
         <section id="history" aria-labelledby="h-title">
-          <p class="chapter">05 &nbsp; / &nbsp; History &amp; next steps</p>
+          <p class="chapter">07 &nbsp; / &nbsp; History &amp; next steps</p>
           <h2 id="h-title">From the first benchmark to 1.1.0</h2>
           <dl class="timeline">
             <div>
@@ -1526,20 +2396,22 @@
               <p>
                 On six synthetic pages, the first rule caught 2 of 6 wrong panels and the second all 6. Each
                 also rejected one correct message: a longer text without its heading, and a message with a new
-                Dismiss button.
+                Dismiss button. The maintainer decided to add neither rule, so the verdict stays
+                <code>uncertain</code>.
               </p>
             </div>
             <div class="panel card">
               <h3>What to test next</h3>
               <p>
-                Check whether the proposed element still contains the message as an element of its own. That
-                was true for all six wrong panels and no correct message. Try panels without any control.
+                Panels without any control. Another idea does not work on its own: all six wrong panels
+                contain the message as an element of its own, but a correct message with a Dismiss button can
+                do so too (<a href="https://github.com/SuneetMalhotra/healguard/issues/11">issue #11</a>).
               </p>
             </div>
           </div>
         </section>
         <section id="sources" aria-labelledby="s-title">
-          <p class="chapter">06 &nbsp; / &nbsp; Evidence</p>
+          <p class="chapter">08 &nbsp; / &nbsp; Evidence</p>
           <h2 id="s-title">How to verify the results</h2>
           <div class="grid">
             <div>

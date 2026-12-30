@@ -209,7 +209,9 @@ test('tc351 the version report compares cohorts and expands case notes @phone', 
   await page.getByRole('link', { name: 'Version report', exact: true }).click();
   await expect(page).toHaveURL(/\/version-report\.html$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Self-healing locator benchmark');
-  const row = page.getByRole('row', { name: /Wrong repairs rejected/ });
+  const row = page
+    .getByRole('table', { name: 'Identity checks by HealGuard version' })
+    .getByRole('row', { name: /Wrong repairs rejected/ });
   for (const [scope, oldCount, newCount] of [
     ['186 upstream', '81/98', '82/98'],
     ['90 Healenium', '8/14', '8/14'],
@@ -221,6 +223,8 @@ test('tc351 the version report compares cohorts and expands case notes @phone', 
     await expect(row.getByRole('cell').nth(0)).toHaveText(oldCount);
     await expect(row.getByRole('cell').nth(1)).toHaveText(newCount);
   }
+  await page.getByRole('link', { name: 'All issues', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'All issues: resolved, pending and why' })).toBeInViewport();
   await page.getByRole('button', { name: 'Expand all' }).click();
   await expect(page.getByText('Verify where the request goes.')).toBeVisible();
   const overflow = await page.evaluate(
