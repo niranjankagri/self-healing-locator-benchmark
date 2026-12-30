@@ -60,6 +60,8 @@ commit, runs both Java suites, evaluates the answers and removes the containers 
 | `npm run benchmark:live`                                 | Fresh Healenium proposals                                                 |
 | `npm run report`, `npm run report:serve`                 | Build and open the dashboard                                              |
 | `npm run compare`, `npm run compare:demo`                | External results against the preserved run; demo with invented data       |
+| `npm run benchmark -- --healguard 1.1.0`                 | The complete benchmark with another release, in its own output folder     |
+| `npm run compare:releases`                               | Both complete runs of each browser, against the stored report             |
 | `npm run compare:versions`                               | HealGuard 1.0.0 and 1.1.0 on the same elements, against the stored report |
 | `npm run compare:published`                              | Checks and shows the published comparison                                 |
 | `npm run compare:baselines`                              | Pairs a private replay with the last-recorded baseline with the first one |

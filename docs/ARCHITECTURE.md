@@ -51,7 +51,7 @@ sequenceDiagram
 | Folder                              | Job                                                                                 |
 | ----------------------------------- | ----------------------------------------------------------------------------------- |
 | `src/application`                   | Serves both applications; a release is switched at the same URL, as in a deployment |
-| `src/adapters/healguard`            | Thin wrapper around the public API of `healguard`                                   |
+| `src/adapters/healguard`            | Thin wrapper around the public API of `healguard`, for either release               |
 | `src/adapters/healenium`            | Locator conversion, live run, pinned upstream checkout                              |
 | `src/baseline`                      | Records fingerprints and effects on the original release                            |
 | `src/benchmark`                     | Page state, workers, execution, audit, gates, performance                           |
@@ -59,7 +59,7 @@ sequenceDiagram
 | `src/classification`, `src/metrics` | Strategies and formulas, pure functions                                             |
 | `src/evidence`                      | Run manifest and annotated screenshots                                              |
 | `src/comparison`                    | Imports external HealGuard results, compares them, and publishes a reviewed summary |
-| `src/versions`                      | Runs two HealGuard releases on the same elements and simulates the proposed rules   |
+| `src/versions`                      | Compares two HealGuard releases and simulates the proposed rules                    |
 | `src/reporting`                     | Evaluation, findings, exports, dashboard                                            |
 | `live/harness`                      | Java, Selenium and Healenium: asks for proposals, judges nothing                    |
 | `infrastructure`                    | The Healenium backend for live runs                                                 |

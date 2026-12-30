@@ -35,6 +35,8 @@ export interface HealChange {
 
 /** Both releases on the complete benchmark in one browser. */
 export interface BrowserComparison {
+  /** Part of the result: WebKit gives a clicked button the focus on Linux, and not on Windows. */
+  platform: string;
   cases: number;
   lookups: number;
   /** D: identity alone. E: identity and effect. */
@@ -105,6 +107,9 @@ export function runProblems(browser: BrowserName, runs: PerRelease<RunResults>, 
   if (a.manifest.browser.version !== b.manifest.browser.version) {
     problems.push(`${browser}: the runs used two browser versions`);
   }
+  if (a.manifest.platform !== b.manifest.platform) {
+    problems.push(`${browser}: the runs were made on ${a.manifest.platform} and ${b.manifest.platform}`);
+  }
   if (!isDeepStrictEqual(a.manifest.datasets, b.manifest.datasets)) {
     problems.push(`${browser}: the runs used other datasets`);
   }
@@ -114,6 +119,7 @@ export function runProblems(browser: BrowserName, runs: PerRelease<RunResults>, 
     problems.push(`${browser}: the runs have other cases or lookups`);
   }
   const later = new Map(firstExecutions(b).map((e) => [e.caseId, e]));
+  const moved: string[] = [];
   for (const e of firstExecutions(a)) {
     const other = later.get(e.caseId);
     const facts = (x: Execution | undefined) => [
@@ -122,9 +128,12 @@ export function runProblems(browser: BrowserName, runs: PerRelease<RunResults>, 
       withoutBox(x?.identity?.actual),
       x?.effect?.baseline ?? null,
     ];
-    if (!isDeepStrictEqual(facts(e), facts(other))) {
-      problems.push(`${browser}: ${e.caseId} was not the same element with the same baseline in both runs`);
-    }
+    if (!isDeepStrictEqual(facts(e), facts(other))) moved.push(e.caseId);
+  }
+  if (moved.length) {
+    problems.push(
+      `${browser}: not the same element with the same baseline in both runs: ${moved.join(', ')}`,
+    );
   }
   return problems;
 }
@@ -185,6 +194,7 @@ export function compareRuns(runs: PerRelease<RunResults>): BrowserComparison {
   });
 
   return {
+    platform: old.manifest.platform,
     cases: old.cases.length,
     lookups: firstHeals(old).length,
     strategies: {

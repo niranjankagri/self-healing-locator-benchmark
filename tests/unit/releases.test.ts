@@ -79,6 +79,7 @@ function run(release: ReleaseId, first: Verdict, second: Verdict): RunResults {
     manifest: {
       mode: 'recorded',
       browser: { name: 'chromium', version: '1' },
+      platform: 'linux-x64',
       dependencies: { healguard: release },
       datasets: [{ name: 'extended', version: '1', cases: 2, sha256: 'x' }],
     } as unknown as RunResults['manifest'],
@@ -141,9 +142,10 @@ describe('two releases on the complete benchmark', () => {
   it.each<[string, (r: RunResults) => void, string]>([
     ['another release', (r) => (r.manifest.dependencies.healguard = '1.0.0'), 'the run used HealGuard 1.0.0'],
     ['another browser version', (r) => (r.manifest.browser.version = '2'), 'two browser versions'],
+    ['another platform', (r) => (r.manifest.platform = 'win32-x64'), 'linux-x64 and win32-x64'],
     ['another dataset', (r) => (at(r.manifest.datasets).sha256 = 'y'), 'other datasets'],
     ['a missing lookup', (r) => (r.heals = []), 'other cases or lookups'],
-    ['another element', (r) => (at(r.executions).proposedPath = 'x'), 'EXT-076 was not the same element'],
+    ['another element', (r) => (at(r.executions).proposedPath = 'x'), 'same baseline in both runs: EXT-076'],
     ['a failed step', (r) => (at(r.executions).status = 'execution-error'), 'EXT-076 (repeat 1)'],
     [
       'an unstable repeat',

@@ -172,6 +172,7 @@ export function benchmarkMarkdown(comparison: BenchmarkComparison): string {
       '- Both runs of a browser compare with baselines recorded by 1.0.0. Chromium uses the committed ones. Firefox and WebKit record their own, as in the published benchmark.',
       '- The comparison stops if a step failed, a repeat gave another answer, or the two runs did not check the same element with the same baseline.',
       '- The code of the effect check is the same in both packages, so its answers were not expected to change.',
+      `- The platform is ${[...new Set(all.map(([, b]) => b.platform))].join(', ')}. It matters for effects: WebKit gives a clicked button the focus on Linux and not on Windows, which changes the effect answer of EXT-092 and HEX-confirm-delete with either release.`,
       '- Durations are not compared: two runs on a shared machine cannot show a small difference.',
       '- Two small applications and mostly synthetic repairs. The counts are not rates for other projects ([Limitations](LIMITATIONS.md)).',
     ].join('\n'),

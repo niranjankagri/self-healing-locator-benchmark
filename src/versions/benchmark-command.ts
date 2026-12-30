@@ -5,7 +5,7 @@ import { fromRoot } from '../configuration/config.ts';
 import type { BrowserName, RunResults } from '../models/types.ts';
 import { readJson, writeJson, writeText } from '../utilities/files.ts';
 import { benchmarkMarkdown } from './benchmark-report.ts';
-import { compareRuns, runProblems, type BenchmarkComparison } from './benchmark.ts';
+import { compareRuns, runProblems, type BenchmarkComparison, type BrowserComparison } from './benchmark.ts';
 
 export const REVIEWED_BENCHMARK = {
   json: fromRoot('reports', 'comparison', 'healguard-1.1.0-benchmark.json'),
@@ -54,9 +54,13 @@ export function compareReleases(options: {
   const stored = readJson<BenchmarkComparison>(reviewed.json);
   for (const browser of browsers) {
     const [now, before] = [comparison[browser], stored[browser]];
-    for (const part of Object.keys(now ?? {}) as (keyof NonNullable<typeof now>)[]) {
-      if (!same(now?.[part], before?.[part])) problems.push(`${browser}: "${part}" is not what was reviewed`);
-    }
+    const parts = Object.keys(now ?? {}) as (keyof BrowserComparison)[];
+    const changed = parts.filter((p) => p !== 'platform' && !same(now?.[p], before?.[p]));
+    const where =
+      before && now && before.platform !== now.platform
+        ? ` (reviewed on ${before.platform}, this run is from ${now.platform})`
+        : '';
+    problems.push(...changed.map((p) => `${browser}: "${p}" is not what was reviewed${where}`));
   }
   if (fs.readFileSync(reviewed.markdown, 'utf8').replaceAll('\r\n', '\n') !== benchmarkMarkdown(stored)) {
     problems.push('the reviewed report does not belong to the reviewed numbers');
