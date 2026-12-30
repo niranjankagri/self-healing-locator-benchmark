@@ -13,6 +13,8 @@ Both releases checked the same 186 proposed repairs on the same opened pages, 5 
 
 `uncertain` passes in the default mode and stops in strict mode.
 
+Where the verdict changed, these fields changed too: EXT-076 (reasons, kind, score), EXT-129 (reasons, score).
+
 ### Same verdict, other explanation
 
 | Case | Repair | Label | 1.0.0 | 1.1.0 | Reason in 1.0.0 | Reason in 1.1.0 |
@@ -134,9 +136,12 @@ Neither rule is part of HealGuard. They were proposed in [issue #9](https://gith
 | Uncertain answers | 36 | 36 |
 | With all facts the rule needs | 36 | 36 |
 | Facts missing | none | none |
+| Old text plus more: wrong / right repairs | 6 / 4 | 6 / 4 |
 | Wrong repairs newly rejected | 3: HLM-06, EXT-023, EXT-094 | 2: HLM-06, EXT-023 |
 | Right repairs newly rejected | 0: none | 0: none |
 | Wrong repairs newly rejected, as reported upstream | HLM-06, EXT-023, EXT-094 | HLM-06, EXT-023 |
+
+Only 4 right repairs (EXT-062, EXT-071, HLD-007, HLD-027) could have been rejected at all: in the others the text did not grow. So the missing false alarms here are weak evidence for both rules.
 
 ### On the synthetic pages
 
@@ -145,12 +150,19 @@ Neither rule is part of HealGuard. They were proposed in [issue #9](https://gith
 | Uncertain answers | 9 | 9 |
 | With all facts the rule needs | 9 | 9 |
 | Facts missing | none | none |
+| Old text plus more: wrong / right repairs | 6 / 3 | 6 / 3 |
 | Wrong repairs newly rejected | 2: WR-03-panel, WR-04-panel | 6: WR-01-panel, WR-02-panel, WR-03-panel, WR-04-panel, WR-05-panel, WR-06-panel |
 | Right repairs newly rejected | 1: WR-04-message | 1: WR-05-message |
 
 Every panel here has a control inside, so rule B can see all of them. A box without any control would escape it; these pages do not test that.
 
 Rule B needs the number of controls inside the old element. No baseline has it, so it was counted on the original pages. A control is a visible link, button, field or element with such a role. A baseline recorded by either release cannot answer rule B.
+
+## Whose limit is it?
+
+- **HealGuard.** With 1.1.0, 4 of 98 wrong repairs are accepted, 12 are uncertain and pass in the default mode, and 22 of 88 right ones are rejected. These are results of the release. They are not all defects: an identity check cannot see that a button with the same look does something else.
+- **The simulated rules.** The right messages that A and B reject are only `uncertain` in HealGuard itself. Those false alarms belong to the rules, not to a release.
+- **The synthetic pages.** They are short, and every panel has a checkbox. That rule B catches all of them says little about panels without controls, and nothing about how often a case happens.
 
 ## How it was measured
 

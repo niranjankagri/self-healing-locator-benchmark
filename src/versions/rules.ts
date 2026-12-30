@@ -48,6 +48,8 @@ export interface RuleEffect {
   /** Of these, the ones with every fact the rule needs. */
   decidable: number;
   unknown: string[];
+  /** Uncertain answers whose text holds the old one and more. Both rules need that, so only these can be rejected. */
+  grown: Record<Classification, string[]>;
   wrongCaught: string[];
   rightRejected: string[];
 }
@@ -63,10 +65,18 @@ export function ruleEffect(
   const unknown = answers.filter((a) => a.answer === null).map((a) => a.caseId);
   const rejected = (truth: Classification): string[] =>
     answers.filter((a) => a.answer === true && truths.get(a.caseId) === truth).map((a) => a.caseId);
+  const grown = (truth: Classification): string[] =>
+    cases
+      .filter(({ caseId, input: { verdict, before, after } }) => {
+        const more = holdsOldTextAndMore(before.name ?? '', after.name ?? '');
+        return verdict === 'uncertain' && more && truths.get(caseId) === truth;
+      })
+      .map((c) => c.caseId);
   return {
     uncertain,
     decidable: uncertain - unknown.length,
     unknown,
+    grown: { correct: grown('correct'), incorrect: grown('incorrect') },
     wrongCaught: rejected('incorrect'),
     rightRejected: rejected('correct'),
   };

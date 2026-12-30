@@ -1040,6 +1040,22 @@
         "uncertain": 36,
         "decidable": 36,
         "unknown": [],
+        "grown": {
+          "correct": [
+            "EXT-062",
+            "EXT-071",
+            "HLD-007",
+            "HLD-027"
+          ],
+          "incorrect": [
+            "HLM-06",
+            "EXT-016",
+            "EXT-023",
+            "EXT-063",
+            "EXT-091",
+            "EXT-094"
+          ]
+        },
         "wrongCaught": [
           "HLM-06",
           "EXT-023",
@@ -1051,6 +1067,21 @@
         "uncertain": 9,
         "decidable": 9,
         "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-02-message",
+            "WR-04-message",
+            "WR-05-message"
+          ],
+          "incorrect": [
+            "WR-01-panel",
+            "WR-02-panel",
+            "WR-03-panel",
+            "WR-04-panel",
+            "WR-05-panel",
+            "WR-06-panel"
+          ]
+        },
         "wrongCaught": [
           "WR-03-panel",
           "WR-04-panel"
@@ -1065,6 +1096,22 @@
         "uncertain": 36,
         "decidable": 36,
         "unknown": [],
+        "grown": {
+          "correct": [
+            "EXT-062",
+            "EXT-071",
+            "HLD-007",
+            "HLD-027"
+          ],
+          "incorrect": [
+            "HLM-06",
+            "EXT-016",
+            "EXT-023",
+            "EXT-063",
+            "EXT-091",
+            "EXT-094"
+          ]
+        },
         "wrongCaught": [
           "HLM-06",
           "EXT-023"
@@ -1075,6 +1122,21 @@
         "uncertain": 9,
         "decidable": 9,
         "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-02-message",
+            "WR-04-message",
+            "WR-05-message"
+          ],
+          "incorrect": [
+            "WR-01-panel",
+            "WR-02-panel",
+            "WR-03-panel",
+            "WR-04-panel",
+            "WR-05-panel",
+            "WR-06-panel"
+          ]
+        },
         "wrongCaught": [
           "WR-01-panel",
           "WR-02-panel",

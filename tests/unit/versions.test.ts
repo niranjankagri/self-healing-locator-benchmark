@@ -243,6 +243,7 @@ describe('simulated rules', () => {
       uncertain: 3,
       decidable: 2,
       unknown: ['open'],
+      grown: { correct: ['right'], incorrect: ['wrong', 'open'] },
       wrongCaught: ['wrong'],
       rightRejected: ['right'],
     });

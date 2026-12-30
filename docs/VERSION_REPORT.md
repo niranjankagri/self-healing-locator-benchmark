@@ -156,6 +156,7 @@ that contains the original text. The maintainer reported these experiments on th
 
 Neither rule produced another false alarm on those 186 cases. The two counterexamples fall outside that set.
 Both rules were then simulated on the browser answers of 1.1.0. On the 186 cases the result is the one in the table.
+Only four correct repairs there have a text that grew, so the missing false alarms are weak evidence.
 
 Six synthetic pages score the intended message and its surrounding panel separately. They are outside all totals above.
 
