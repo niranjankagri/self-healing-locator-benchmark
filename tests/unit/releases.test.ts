@@ -273,7 +273,7 @@ describe('version report', () => {
       .split('\n')
       .filter((line) => /^\| F-\d+ \|/.test(line))
       .map((line) => plain(line.replace(/\|/g, ' ')));
-    expect(fromHtml.length).toBe(18);
+    expect(fromHtml.length).toBe(20);
     expect(fromHtml).toEqual(fromMarkdown);
     const section = (text: string, title: string) => text.indexOf(title);
     for (const text of [
