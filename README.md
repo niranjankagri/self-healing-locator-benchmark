@@ -11,7 +11,7 @@ element, and the test still passes. This benchmark measures how often
 [HealGuard](https://github.com/SuneetMalhotra/healguard) notices.
 
 **[Open the results](https://niranjankagri.github.io/self-healing-locator-benchmark/)** ·
-[Result tables](docs/BENCHMARK_RESULTS.md) · [Method](docs/METHODOLOGY.md) · [Limitations](docs/LIMITATIONS.md)
+[Report by version](docs/VERSION_REPORT.md) · [Result tables](docs/BENCHMARK_RESULTS.md) · [Method](docs/METHODOLOGY.md) · [Limitations](docs/LIMITATIONS.md)
 
 ![The dashboard: outcome of each strategy for the four datasets](docs/images/overview.png)
 
@@ -20,12 +20,16 @@ element, and the test still passes. This benchmark measures how often
 Healenium proposed 90 real repairs: 18 in an existing Selenium suite and 72 on the pages of this benchmark.
 14 of them point at the wrong element.
 
-| On these 90 real heals         | Wrong repairs used | Wrong repairs rejected | Wrong, left to a person | Correct repairs rejected | Correct, left to a person |
-| ------------------------------ | ------------------ | ---------------------- | ----------------------- | ------------------------ | ------------------------- |
-| Healenium alone                | 14 of 14           | 0                      | 0                       | 0 of 76                  | 0                         |
-| Score and margin rule          | 6 of 14            | 0                      | 8                       | 0 of 76                  | 21                        |
-| HealGuard, identity            | 3 of 14            | 8                      | 3                       | 15 of 76                 | 21                        |
-| HealGuard, identity and effect | 1 of 14            | 12                     | 1                       | 15 of 76                 | 21                        |
+| On these 90 real heals         | Wrong repairs accepted | Wrong repairs rejected | Wrong, deferred or uncertain | Correct repairs rejected | Correct, deferred or uncertain |
+| ------------------------------ | ---------------------- | ---------------------- | ---------------------------- | ------------------------ | ------------------------------ |
+| Healenium alone                | 14 of 14               | 0                      | 0                            | 0 of 76                  | 0                              |
+| Score and margin rule          | 6 of 14                | 0                      | 8                            | 0 of 76                  | 21                             |
+| HealGuard, identity            | 3 of 14                | 8                      | 3                            | 15 of 76                 | 21                             |
+| HealGuard, identity and effect | 1 of 14                | 12                     | 1                            | 15 of 76                 | 21                             |
+
+The table counts explicit acceptances separately from uncertain verdicts. HealGuard lets both through by default,
+so identity and effect together would let **2 of 14** wrong repairs continue. Strict mode would let **1 of 14**
+continue while stopping **36 of 76** correct repairs.
 
 - **HealGuard found most wrong heals, also confident ones.** It rejected the torque wrench heal, which scored 0.897
   with a clear lead.
@@ -134,7 +138,7 @@ and Chrome. All commands and options: [Reproducibility](docs/REPRODUCIBILITY.md)
 
 ## Documents
 
-[Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOLOGY.md) · [Datasets](docs/DATASET.md) ·
+[Version history and findings](docs/VERSION_REPORT.md) · [Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOLOGY.md) · [Datasets](docs/DATASET.md) ·
 [Metrics](docs/METRICS.md) · [Results](docs/BENCHMARK_RESULTS.md) · [Wrong heals](docs/WRONG_HEAL_ANALYSIS.md) ·
 [Single cases](docs/HEALGUARD_INVESTIGATION.md) · [External evaluation](docs/EXTERNAL_EVALUATION.md) ·
 [Performance](docs/PERFORMANCE.md) · [Reproducibility](docs/REPRODUCIBILITY.md) ·

@@ -4,8 +4,10 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
-- Import, validation and scenario-level comparison of external HealGuard results, with Markdown and JSON reports. No external
-  results have arrived yet
+- [Version report](docs/VERSION_REPORT.md) covering the browser benchmark, independent replay, upstream fixes and
+  outstanding questions. The offline comparison of HealGuard 1.0.0 and 1.1.0 leaves the browser dependency at 1.0.0.
+- [Reviewed external results](docs/EXTERNAL_COMPARISON.md) for the original 18 repairs. All verdicts and reasons
+  agreed on matching page states. The [evaluation guide](docs/EXTERNAL_EVALUATION.md) explains the two baselines and controls.
 - External rows are assigned by id, mapping and heal, each checked on its own. Contradictions are refused with the row
 - Files from an evaluator stay in the ignored `private/` folder. Publishing takes a reviewed summary of allowed fields only
 - The verdicts of run 52470985613 for the 18 original heals, kept with the checksums of its artifact
