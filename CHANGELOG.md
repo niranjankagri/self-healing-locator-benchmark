@@ -4,7 +4,8 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
-- [Version report](docs/VERSION_REPORT.md) covering the browser benchmark, independent replay, upstream fixes and
+- [HTML version report](https://niranjankagri.github.io/self-healing-locator-benchmark/version-report.html) linked from the dashboard, with dataset selection, case studies and a print layout.
+- [Version notes](docs/VERSION_REPORT.md) covering the browser benchmark, independent replay, upstream fixes and
   outstanding questions. The offline comparison of HealGuard 1.0.0 and 1.1.0 leaves the browser dependency at 1.0.0.
 - [Reviewed external results](docs/EXTERNAL_COMPARISON.md) for the original 18 repairs. All verdicts and reasons
   agreed on matching page states. The [evaluation guide](docs/EXTERNAL_EVALUATION.md) explains the two baselines and controls.

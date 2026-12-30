@@ -11,7 +11,7 @@ element, and the test still passes. This benchmark measures how often
 [HealGuard](https://github.com/SuneetMalhotra/healguard) notices.
 
 **[Open the results](https://niranjankagri.github.io/self-healing-locator-benchmark/)** ·
-[Report by version](docs/VERSION_REPORT.md) · [Result tables](docs/BENCHMARK_RESULTS.md) · [Method](docs/METHODOLOGY.md) · [Limitations](docs/LIMITATIONS.md)
+**[HTML version report](https://niranjankagri.github.io/self-healing-locator-benchmark/version-report.html)** · [Version notes](docs/VERSION_REPORT.md) · [Result tables](docs/BENCHMARK_RESULTS.md) · [Method](docs/METHODOLOGY.md) · [Limitations](docs/LIMITATIONS.md)
 
 ![The dashboard: outcome of each strategy for the four datasets](docs/images/overview.png)
 

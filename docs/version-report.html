@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Self-healing locator benchmark | HealGuard 1.0.0 and 1.1.0</title>
+    <meta
+      name="description"
+      content="Which wrong locator repairs did HealGuard catch? Compare 258 proposals, review the two changed verdicts and see what the independent replay confirmed."
+    />
+    <meta name="author" content="Niranjan Kumar Agri" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006e63'/%3E%3Ccircle cx='16' cy='16' r='9' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --ink: #132d36;
+        --muted: #4d636e;
+        --line: #d6e1e0;
+        --teal: #006e63;
+        --soft: #e3f4ee;
+        --amber: #885012;
+        --paper: #f5f8f7;
+        --navy: #123842;
+        --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      dl,
+      dd {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 5vw, 4.15rem);
+        letter-spacing: -0.055em;
+        margin: 16px 0 20px;
+      }
+      h2 {
+        font-size: clamp(1.7rem, 3vw, 2.25rem);
+        letter-spacing: -0.04em;
+      }
+      h3 {
+        font-size: 1.15rem;
+        letter-spacing: -0.022em;
+        line-height: 1.35;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid #1472be;
+        outline-offset: 4px;
+      }
+      .wrap {
+        width: min(1120px, 92%);
+        margin-inline: auto;
+      }
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -8rem;
+        background: white;
+        padding: 12px;
+        z-index: 4;
+      }
+      .skip:focus {
+        top: 1rem;
+      }
+      header,
+      nav {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .top,
+      .actions,
+      .brand,
+      .jump,
+      .line,
+      .legend,
+      .tags,
+      .bottom {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .top,
+      .line,
+      .bottom {
+        justify-content: space-between;
+      }
+      .top {
+        min-height: 72px;
+        padding-block: 12px;
+      }
+      .brand {
+        gap: 10px;
+        font-size: 1.04rem;
+        font-weight: 750;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+      .actions {
+        font-size: 0.875rem;
+        font-weight: 650;
+        gap: 22px;
+      }
+      .actions a,
+      .jump a,
+      .brand {
+        text-decoration: none;
+      }
+      .actions a:hover,
+      .jump a:hover {
+        text-decoration: underline;
+      }
+      .print {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        border-radius: 8px;
+        padding: 8px 14px;
+        background: var(--navy);
+        color: white;
+        border: none;
+      }
+      .print:hover {
+        background: var(--teal);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5%;
+        align-items: center;
+        padding-block: 55px;
+      }
+      .eyebrow,
+      .chapter,
+      .badge,
+      code,
+      .id {
+        font-family: var(--mono);
+        font-weight: 650;
+      }
+      .eyebrow,
+      .chapter {
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 0.105em;
+        font-size: 0.78rem;
+      }
+      .eyebrow {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .eyebrow:before {
+        content: '';
+        height: 3px;
+        background: var(--teal);
+        width: 28px;
+      }
+      .lead {
+        font-size: 1.13rem;
+        line-height: 1.55;
+        color: #3c5761;
+        max-width: 53ch;
+      }
+      .byline {
+        font-size: 0.875rem;
+        margin-top: 22px;
+        color: var(--muted);
+      }
+      .byline strong {
+        color: var(--ink);
+      }
+      .score {
+        padding: 30px 32px 28px;
+        border-radius: 20px;
+        background: radial-gradient(circle at 95% 0%, #1c5057, transparent 55%), #10343f;
+        color: white;
+        box-shadow: 0 12px 34px #122f3910;
+        --muted: #c1dbdd;
+      }
+      .score .eyebrow {
+        color: #b9f2e6;
+        font-size: 0.73rem;
+      }
+      .score .eyebrow:before {
+        display: none;
+      }
+      .hero-stat {
+        display: flex;
+        align-items: baseline;
+        font-size: 3.6rem;
+        line-height: 1.1;
+        font-weight: 760;
+        letter-spacing: -0.045em;
+        margin-top: 10px;
+      }
+      .hero-stat span {
+        font-size: 1.9rem;
+        color: var(--muted);
+        margin-left: 10px;
+        font-weight: 500;
+      }
+      .score p {
+        font-size: 0.94rem;
+        color: #e5f5f4;
+      }
+      .score-row {
+        margin-top: 20px;
+      }
+      .score-row .line {
+        font-size: 0.88rem;
+        font-weight: 620;
+        margin-bottom: 7px;
+      }
+      .cells {
+        display: grid;
+        grid-template-columns: repeat(14, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .cells i {
+        height: 22px;
+        border-radius: 4px;
+      }
+      .caught {
+        background: #5de0bf;
+      }
+      .uncertain {
+        background: repeating-linear-gradient(135deg, #f8cd78 0 4px, #d99f39 4px 6px);
+      }
+      .accepted {
+        background: #92a6b5;
+      }
+      .legend {
+        gap: 12px 21px;
+        color: var(--muted);
+        margin-top: 20px;
+        font-size: 0.78rem;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend i {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+      }
+      .jump {
+        padding-block: 14px;
+        gap: 12px 28px;
+        font-weight: 630;
+        font-size: 0.88rem;
+      }
+      .jump a {
+        color: #33535d;
+      }
+      .jump a:hover {
+        color: var(--teal);
+      }
+      section {
+        padding-block: 48px;
+        border-bottom: 1px solid #cad8d8;
+      }
+      .chapter {
+        margin-bottom: 9px;
+      }
+      .intro {
+        margin: 12px 0 24px;
+        max-width: 78ch;
+        color: var(--muted);
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        background: #e5edec;
+        padding: 4px;
+        border-radius: 10px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        font-size: 0.83rem;
+        font-weight: 650;
+        border-radius: 7px;
+        padding: 8px 12px;
+        border: none;
+        background: transparent;
+      }
+      .tabs button[aria-pressed='true'] {
+        background: white;
+        box-shadow: 0 1px 4px #142e3919;
+        color: var(--teal);
+      }
+      .tabs button:hover {
+        background: #fff;
+      }
+      .scope {
+        padding: 16px 22px;
+        background: #e7f3f0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.92rem;
+      }
+      .scope strong {
+        color: #005b53;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.925rem;
+        text-align: right;
+      }
+      th,
+      td {
+        padding: 13px 22px;
+        border-bottom: 1px solid #e3ebeb;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      thead th {
+        background: #f9fbfb;
+        color: #49626c;
+        font-size: 0.805rem;
+        line-height: 1.4;
+      }
+      tbody th {
+        font-weight: 550;
+      }
+      tbody tr:last-child td,
+      tbody tr:last-child th {
+        border-bottom: none;
+      }
+      td {
+        font-family: var(--mono);
+        font-weight: 520;
+        font-size: 0.91rem;
+      }
+      td small {
+        font: inherit;
+        color: var(--muted);
+      }
+      td em {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 5px;
+        color: #046056;
+        background: var(--soft);
+        font-style: normal;
+        font-weight: 700;
+      }
+      .caption {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 13px 0 0;
+      }
+      .caption strong {
+        color: var(--ink);
+      }
+      .trio {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+      }
+      article,
+      .card {
+        padding: 22px 23px;
+      }
+      .trio h3 {
+        margin: 14px 0 7px;
+      }
+      .trio p,
+      .grid p,
+      .timeline dd,
+      .sub {
+        font-size: 0.925rem;
+        color: var(--muted);
+      }
+      .badge,
+      .id {
+        font-size: 0.77rem;
+        letter-spacing: 0.02em;
+      }
+      .badge {
+        background: var(--soft);
+        color: #045b53;
+        border-radius: 5px;
+        padding: 4px 8px;
+        display: inline-block;
+      }
+      .amber {
+        background: #fff1db;
+        color: var(--amber);
+      }
+      .blue {
+        background: #e9f0fd;
+        color: #2f5292;
+      }
+      .tags {
+        font-size: 0.79rem;
+        gap: 7px;
+        margin-top: 14px;
+        font-family: var(--mono);
+      }
+      .tags b {
+        color: var(--teal);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-top: 22px;
+      }
+      .grid h3 {
+        margin-bottom: 9px;
+      }
+      .grid p + p,
+      .sub + .sub {
+        margin-top: 9px;
+      }
+      .callout {
+        border-left: 4px solid var(--teal);
+        padding: 16px 22px;
+        background: #e4f2ee;
+        color: #163f42;
+        font-size: 0.95rem;
+        margin-top: 20px;
+        border-radius: 0 10px 10px 0;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 22px;
+      }
+      .kpis div {
+        padding: 18px 22px;
+        border-right: 1px solid var(--line);
+      }
+      .kpis div:last-child {
+        border: none;
+      }
+      .kpis dt {
+        font-size: 0.84rem;
+        color: var(--muted);
+        font-weight: 580;
+      }
+      .kpis dd {
+        font-size: 1.65rem;
+        font-weight: 730;
+        letter-spacing: -0.03em;
+        margin-top: 2px;
+      }
+      .kpis small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.83rem;
+        letter-spacing: 0;
+        font-weight: 440;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 0 22px;
+      }
+      details:first-child {
+        border: none;
+      }
+      summary {
+        cursor: pointer;
+        padding: 18px 0;
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        list-style: none;
+        font-weight: 660;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: '+';
+        margin-left: auto;
+        color: var(--teal);
+        font: 1.3rem var(--mono);
+      }
+      details[open] summary:after {
+        content: '−';
+      }
+      .id {
+        min-width: 77px;
+        color: var(--teal);
+      }
+      details p {
+        color: var(--muted);
+        max-width: 88ch;
+        margin: 0 0 18px 95px;
+        font-size: 0.95rem;
+      }
+      details strong {
+        color: var(--ink);
+      }
+      .linkbutton {
+        border: 0;
+        background: none;
+        font-weight: 650;
+        font-size: 0.87rem;
+        color: var(--teal);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 6px 0;
+      }
+      .timeline {
+        margin-top: 22px;
+      }
+      .timeline div {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 20px;
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      .timeline dt {
+        font-weight: 670;
+      }
+      .timeline time {
+        display: block;
+        color: var(--muted);
+        font: 0.79rem var(--mono);
+        margin-bottom: 5px;
+      }
+      footer {
+        background: white;
+        padding: 26px 0 35px;
+      }
+      .bottom {
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      .sources {
+        display: flex;
+        gap: 10px 20px;
+        flex-wrap: wrap;
+        margin: 24px 0 0;
+        font-size: 0.9rem;
+        font-weight: 630;
+      }
+      @media (max-width: 930px) {
+        .hero {
+          gap: 28px;
+          padding-block: 35px;
+        }
+        .score {
+          padding: 24px;
+        }
+        h1 {
+          font-size: clamp(2.25rem, 5vw, 3.5rem);
+        }
+        .trio {
+          grid-template-columns: 1fr;
+        }
+        .trio article {
+          padding: 19px 22px;
+        }
+        .trio h3 {
+          margin-top: 10px;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+        .kpis div:nth-child(2) {
+          border-right: none;
+        }
+        .kpis div:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--line);
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          width: 90%;
+        }
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-block: 33px;
+          gap: 24px;
+        }
+        .hero h1 {
+          font-size: clamp(2.25rem, 8.8vw, 3.2rem);
+        }
+        .lead {
+          font-size: 1.02rem;
+        }
+        .jump {
+          gap: 9px 19px;
+          font-size: 0.84rem;
+        }
+        .byline {
+          margin-top: 15px;
+        }
+        .legend {
+          gap: 9px 16px;
+        }
+        .top {
+          gap: 12px;
+          min-height: 62px;
+        }
+        .brand {
+          font-size: 0.93rem;
+        }
+        .actions {
+          gap: 14px;
+          font-size: 0.82rem;
+        }
+        .print {
+          padding: 7px 10px;
+        }
+        section {
+          padding-block: 33px;
+        }
+        .grid {
+          gap: 13px;
+        }
+        .kpis div {
+          padding: 14px;
+        }
+        .panel th,
+        .panel td {
+          padding: 11px 12px;
+          font-size: 0.825rem;
+        }
+        .panel thead th {
+          font-size: 0.76rem;
+        }
+        .scope {
+          padding: 14px 15px;
+        }
+        .panel th:first-child {
+          width: 41%;
+        }
+        .tabs button {
+          padding: 7px 9px;
+          font-size: 0.8rem;
+        }
+        summary {
+          gap: 9px;
+          line-height: 1.45;
+          font-size: 0.94rem;
+        }
+        .id {
+          min-width: 55px;
+        }
+        details {
+          padding-inline: 15px;
+        }
+        details p {
+          margin-left: 0;
+        }
+        .timeline div {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .caption {
+          font-size: 0.86rem;
+        }
+      }
+      @media (max-width: 540px) {
+        .actions .source-top {
+          display: none;
+        }
+        .print svg {
+          display: none;
+        }
+        .score {
+          padding: 20px;
+        }
+        .score .eyebrow {
+          font-size: 0.69rem;
+        }
+        .score-row .line {
+          font-size: 0.8rem;
+        }
+        .cells {
+          gap: 3px;
+        }
+        .cells i {
+          height: 18px;
+        }
+        .kpis dt,
+        .kpis small {
+          font-size: 0.77rem;
+        }
+        .kpis dd {
+          font-size: 1.36rem;
+        }
+        .panel th,
+        .panel td {
+          padding: 10px 7px;
+          font-size: 0.79rem;
+        }
+        td em {
+          padding: 2px 5px;
+        }
+        .byline strong {
+          display: block;
+        }
+        .byline .sep {
+          display: none;
+        }
+        .legend {
+          font-size: 0.72rem;
+        }
+        .top .brand {
+          font-size: 0.86rem;
+        }
+      }
+      @media (max-width: 390px) {
+        .actions {
+          gap: 9px;
+        }
+        .top {
+          gap: 9px;
+        }
+        .top .brand {
+          font-size: 0.8rem;
+        }
+        .wrap {
+          width: 92%;
+        }
+        .tabs button {
+          padding: 7px;
+          font-size: 0.74rem;
+        }
+        .panel th,
+        .panel td {
+          font-size: 0.75rem;
+        }
+      }
+      @media screen and (max-width: 420px) {
+        #benchmark th,
+        #benchmark td {
+          padding-inline: 4px;
+        }
+        #benchmark th:first-child {
+          width: auto;
+        }
+      }
+      @media screen and (max-width: 355px) {
+        #benchmark th,
+        #benchmark td {
+          font-size: 0.69rem;
+          padding-inline: 3px;
+        }
+        #benchmark td em {
+          padding-inline: 2px;
+        }
+        .top .brand {
+          flex-basis: 100%;
+        }
+        .actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .tabs {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .tabs button {
+          padding-inline: 5px;
+        }
+      }
+      @media print {
+        @page {
+          margin: 12mm;
+          size: A4;
+        }
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        body {
+          background: white;
+          font-size: 10pt;
+        }
+        header,
+        nav,
+        .tabs,
+        .linkbutton,
+        .actions,
+        .skip {
+          display: none !important;
+        }
+        .wrap {
+          width: 100%;
+        }
+        .hero {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12pt;
+          padding-block: 10pt 15pt;
+        }
+        .hero h1 {
+          font-size: 25pt;
+        }
+        .lead,
+        .intro,
+        .score p,
+        .byline,
+        .caption,
+        .grid p,
+        .sub,
+        details p,
+        .trio p,
+        .timeline dd,
+        .scope,
+        .callout {
+          font-size: 9pt;
+          line-height: 1.4;
+        }
+        section {
+          padding-block: 14pt;
+        }
+        .score,
+        .card,
+        .trio article {
+          padding: 10pt;
+          box-shadow: none;
+        }
+        .score-row {
+          margin-top: 8pt;
+        }
+        .score-row .line {
+          font-size: 8pt;
+        }
+        .hero-stat {
+          font-size: 26pt;
+        }
+        .cells i {
+          height: 11px;
+        }
+        .legend {
+          margin-top: 7pt;
+          font-size: 7pt;
+        }
+        .trio {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8pt;
+          margin-top: 10pt;
+        }
+        h2 {
+          font-size: 18pt;
+        }
+        h3 {
+          font-size: 11pt;
+        }
+        .intro,
+        .trio h3 {
+          margin: 6pt 0;
+        }
+        .grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10pt;
+          margin-top: 10pt;
+        }
+        .panel th,
+        .panel td,
+        .panel thead th {
+          font-size: 8pt;
+          padding: 5pt 7pt;
+        }
+        .scope,
+        .callout {
+          padding: 7pt 10pt;
+        }
+        .kpis {
+          grid-template-columns: repeat(4, 1fr);
+          margin-top: 8pt;
+        }
+        .kpis div {
+          padding: 7pt;
+          border: 0 !important;
+        }
+        .kpis dd {
+          font-size: 14pt;
+        }
+        .kpis small,
+        .kpis dt,
+        .tags,
+        .badge,
+        .eyebrow,
+        .chapter {
+          font-size: 7.5pt;
+        }
+        details {
+          padding: 0 8pt;
+        }
+        summary {
+          font-size: 10pt;
+          padding: 6pt 0;
+        }
+        summary:after {
+          display: none;
+        }
+        details p {
+          margin: 0 0 7pt;
+        }
+        .id {
+          min-width: auto;
+        }
+        .timeline div {
+          display: grid;
+          grid-template-columns: 1fr 2fr;
+          padding-block: 8pt;
+          gap: 10pt;
+        }
+        .timeline time {
+          font-size: 8pt;
+        }
+        .panel,
+        details,
+        .callout,
+        tr,
+        .timeline div,
+        .grid,
+        article {
+          break-inside: avoid;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        #benchmark,
+        #findings,
+        #history {
+          break-before: page;
+        }
+        #benchmark .intro,
+        #benchmark .grid p,
+        #benchmark .caption,
+        #benchmark .callout {
+          font-size: 10pt;
+          line-height: 1.45;
+        }
+        #benchmark .intro {
+          margin-block: 11pt;
+        }
+        #benchmark th,
+        #benchmark td {
+          padding: 9pt;
+          font-size: 9pt;
+        }
+        #findings details p {
+          font-size: 9pt;
+          margin-bottom: 5pt;
+        }
+        #findings summary {
+          padding-block: 5pt;
+        }
+        #findings,
+        #replication {
+          padding-block: 9pt;
+        }
+        #findings .intro,
+        #replication .intro {
+          max-width: none;
+        }
+        .byline time {
+          white-space: nowrap;
+        }
+        #history .grid p,
+        #sources .grid p,
+        .timeline dd {
+          font-size: 9.6pt;
+        }
+        .sources {
+          font-size: 8pt;
+          margin-top: 9pt;
+        }
+        .bottom {
+          font-size: 8pt;
+        }
+        footer {
+          padding: 12pt 0;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to the report</a>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#006e63" />
+            <path
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              d="M7 12V7h5m8 0h5v5m0 8v5h-5m-8 0H7v-5"
+            />
+            <circle cx="16" cy="16" r="4" fill="#baf9e3" /></svg
+          >Locator benchmark
+        </div>
+        <div class="actions">
+          <a class="item-dashboard" href="./index.html">Dashboard</a>
+          <a
+            class="source-top"
+            href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/VERSION_REPORT.md"
+            >Markdown</a
+          >
+          <button type="button" class="print" hidden>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1.5" /></svg
+            >Print / PDF
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content">
+      <div class="wrap hero">
+        <div>
+          <p class="eyebrow">Version report &nbsp; / &nbsp; HealGuard</p>
+          <h1>Self-healing locator benchmark</h1>
+          <p class="lead">
+            Healenium chose the wrong element for <strong>14 of 90 repairs</strong>. Checking what the action
+            did caught four mistakes that inspecting the element alone missed.
+          </p>
+          <p class="byline">
+            <strong>Niranjan Kumar Agri</strong>
+            <span
+              ><span class="sep"> · </span>Independent study ·
+              <time datetime="2026-12-30">30 Dec 2026</time></span
+            >
+          </p>
+        </div>
+        <figure class="score">
+          <figcaption class="eyebrow">HealGuard 1.0.0 · Browser results</figcaption>
+          <div class="hero-stat">12<span>/ 14</span></div>
+          <p>wrong repairs rejected with both checks</p>
+          <div class="score-row">
+            <div class="line"><span>Identity only</span><span>8 of 14 rejected</span></div>
+            <div class="cells" aria-hidden="true">
+              <i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i
+              ><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i
+              ><i class="uncertain"></i><i class="uncertain"></i><i class="uncertain"></i
+              ><i class="accepted"></i><i class="accepted"></i><i class="accepted"></i>
+            </div>
+            <span class="sr">3 uncertain and 3 accepted</span>
+          </div>
+          <div class="score-row">
+            <div class="line"><span>Identity + effect</span><span>12 of 14 rejected</span></div>
+            <div class="cells" aria-hidden="true">
+              <i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i
+              ><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i
+              ><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i
+              ><i class="uncertain"></i><i class="accepted"></i>
+            </div>
+            <span class="sr">1 uncertain and 1 accepted</span>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="caught"></i>Rejected</span><span><i class="uncertain"></i>Uncertain</span
+            ><span><i class="accepted"></i>Accepted</span>
+          </div>
+        </figure>
+      </div>
+      <nav aria-label="In this report">
+        <div class="wrap jump">
+          <a href="#versions">Version comparison</a><a href="#benchmark">Browser results</a
+          ><a href="#findings">Case findings</a><a href="#replication">Independent replay</a
+          ><a href="#history">History &amp; next steps</a><a href="#sources">Evidence</a>
+        </div>
+      </nav>
+      <div class="wrap">
+        <section id="versions" aria-labelledby="v-title">
+          <p class="chapter">01 &nbsp; / &nbsp; Offline replay</p>
+          <div class="line">
+            <h2 id="v-title">What changed in 1.1.0?</h2>
+            <div class="tabs" role="group" aria-label="Comparison dataset" hidden>
+              <button type="button" aria-pressed="true">186 upstream</button>
+              <button type="button" aria-pressed="false">90 Healenium</button>
+              <button type="button" aria-pressed="false">All 258</button>
+            </div>
+          </div>
+          <p class="intro">
+            Two of 258 identity verdicts changed. One wrong repair was caught and one correct repair moved to
+            uncertain. All 90 Healenium verdicts stayed the same.
+          </p>
+          <div class="panel" id="comparison">
+            <p class="scope" aria-live="polite">
+              <strong>186 cases</strong> · The upstream comparison includes 18 original repairs and 168
+              hand-written proposals.
+            </p>
+            <table aria-label="Identity checks by HealGuard version">
+              <thead>
+                <tr>
+                  <th scope="col">Outcome</th>
+                  <th scope="col">1.0.0</th>
+                  <th scope="col">1.1.0</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Wrong repairs rejected</th>
+                  <td>81/98</td>
+                  <td>82/98</td>
+                  <td><em>+1</em></td>
+                </tr>
+                <tr>
+                  <th scope="row">Wrong repairs uncertain</th>
+                  <td>13/98</td>
+                  <td>12/98</td>
+                  <td><em>−1</em></td>
+                </tr>
+                <tr>
+                  <th scope="row">Wrong repairs accepted</th>
+                  <td>4/98</td>
+                  <td>4/98</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Correct repairs rejected</th>
+                  <td>23/88</td>
+                  <td>22/88</td>
+                  <td><em>−1</em></td>
+                </tr>
+                <tr>
+                  <th scope="row">Correct repairs uncertain</th>
+                  <td>23/88</td>
+                  <td>24/88</td>
+                  <td><em>+1</em></td>
+                </tr>
+                <tr>
+                  <th scope="row">Correct repairs accepted</th>
+                  <td>42/88</td>
+                  <td>42/88</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption" id="policy">
+            <strong>Default mode lets accepted and uncertain repairs continue.</strong> On these inputs, 17 of
+            98 wrong repairs would continue in 1.0.0 and 16 in 1.1.0.
+          </p>
+          <div class="trio">
+            <article class="panel">
+              <span class="badge">EXT-076 · Wrong repair</span>
+              <h3>Minus replaced plus</h3>
+              <p>
+                Both symbols used to produce empty word lists. The
+                <a href="https://github.com/SuneetMalhotra/healguard/pull/5">symbol fix</a> now distinguishes
+                the two operations.
+              </p>
+              <div class="tags">uncertain → <b>different</b></div>
+            </article>
+            <article class="panel">
+              <span class="badge blue">EXT-129 · Correct repair</span>
+              <h3>The error gained an alert role</h3>
+              <p>
+                The <a href="https://github.com/SuneetMalhotra/healguard/pull/8">live-region fix</a> allows a
+                new alert role on the correct login message. A changed heading still calls for review.
+              </p>
+              <div class="tags">different → <b>uncertain</b></div>
+            </article>
+            <article class="panel">
+              <span class="badge amber">3 new explanations</span>
+              <h3>The warning changed</h3>
+              <p>
+                HLM-06, EXT-023 and EXT-094 now warn about an enclosing element. In EXT-094, a dialog actually
+                obscures the button.
+              </p>
+              <div class="tags">uncertain → <b>uncertain</b></div>
+            </article>
+          </div>
+          <p class="caption">
+            <strong>How to read the comparison.</strong> Both releases ran <code>compare()</code> on the same
+            saved element descriptions. Across the 186 cases, both returned 46 same, 36 uncertain and 104
+            different. The two verdict changes cancel out in those totals. A fresh 1.1.0 browser run is
+            pending.
+          </p>
+        </section>
+        <section id="benchmark" aria-labelledby="b-title">
+          <p class="chapter">02 &nbsp; / &nbsp; HealGuard 1.0.0</p>
+          <h2 id="b-title">What happened in the browser?</h2>
+          <p class="intro">
+            Each proposal is a replacement for a broken locator. A proposal counts as correct if it still
+            serves the original business purpose. The benchmark recorded each verdict before loading the
+            labels.
+          </p>
+          <dl class="kpis panel">
+            <div>
+              <dt>Original · HLM</dt>
+              <dd>18<small>16 correct · 2 wrong</small></dd>
+            </div>
+            <div>
+              <dt>Healenium extended · HEX</dt>
+              <dd>72<small>60 correct · 12 wrong</small></dd>
+            </div>
+            <div>
+              <dt>Hand-written · EXT</dt>
+              <dd>134<small>57 correct · 77 wrong</small></dd>
+            </div>
+            <div>
+              <dt>Frozen holdout · HLD</dt>
+              <dd>34<small>15 correct · 19 wrong</small></dd>
+            </div>
+          </dl>
+          <p class="intro">
+            The table covers the 90 Healenium proposals. They include 18 from the Toolbox shop and 72 from 74
+            Depot lookups. Two Depot lookups had no proposal. The original 18 also appear in the 186-case
+            comparison.
+          </p>
+          <div class="panel">
+            <table aria-label="Browser strategies on 90 Healenium proposals">
+              <thead>
+                <tr>
+                  <th scope="col">Strategy</th>
+                  <th scope="col">Wrong accepted</th>
+                  <th scope="col">Wrong uncertain</th>
+                  <th scope="col">Wrong rejected</th>
+                  <th scope="col">Correct rejected</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A · Use every proposal</th>
+                  <td>14/14</td>
+                  <td>0/14</td>
+                  <td>0/14</td>
+                  <td>0/76</td>
+                </tr>
+                <tr>
+                  <th scope="row">B · Score and lead</th>
+                  <td>6/14</td>
+                  <td>8/14</td>
+                  <td>0/14</td>
+                  <td>0/76</td>
+                </tr>
+                <tr>
+                  <th scope="row">D · Identity</th>
+                  <td>3/14</td>
+                  <td>3/14</td>
+                  <td>8/14</td>
+                  <td>15/76</td>
+                </tr>
+                <tr>
+                  <th scope="row">E · Identity + effect</th>
+                  <td>1/14</td>
+                  <td>1/14</td>
+                  <td><em>12/14</em></td>
+                  <td>15/76</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">
+            B requires a score of at least 0.5 and a lead of at least 0.05 over the next candidate. It sends
+            uncertain cases to a person. C is the human reference for the original 18. E rejects if either
+            check says different. Read-only lookups have no action to check.
+          </p>
+          <div class="grid">
+            <div class="panel card">
+              <h3>How strict should a test be?</h3>
+              <p>
+                With identity alone, 6 wrong repairs would continue by default. Adding effects cuts that to 2,
+                including one explicit acceptance. Strict mode lets only that one through, but stops 36
+                correct repairs instead of 15.
+              </p>
+            </div>
+            <div class="panel card">
+              <h3>What if HealGuard chooses the repair?</h3>
+              <p>
+                Strategy F let HealGuard find its own replacement. Across 92 lookups it chose 42 correct and 4
+                wrong elements, abstained 30 times and rejected 16 candidates. The intended target was missing
+                in 2 of those 16.
+              </p>
+            </div>
+          </div>
+          <p class="callout">
+            <strong>A trade-off worth testing.</strong> Requiring both B and E to accept would have passed 31
+            correct repairs and no wrong ones. That leaves 59 reviews, including 45 correct repairs. We
+            identified this combination after seeing the results. It needs new cases.
+          </p>
+        </section>
+        <section id="findings" aria-labelledby="f-title">
+          <p class="chapter">03 &nbsp; / &nbsp; Failure analysis</p>
+          <div class="line">
+            <h2 id="f-title">What the failures taught us</h2>
+            <button type="button" class="linkbutton" aria-controls="examples" hidden>Expand all</button>
+          </div>
+          <p class="intro">
+            Across all four datasets, adding effects raised the number of wrong repairs caught from 88 to 99
+            out of 110. Three were accepted, seven were uncertain and one action failed. In 33 wrong repairs
+            the effect appeared unchanged. Checking the request body or stored value distinguished all 33 on
+            these pages.
+          </p>
+          <div class="panel" id="examples">
+            <details open>
+              <summary><span class="id">HLM-11</span>The wrong product ranked first</summary>
+              <p>
+                The spirit level scored 0.897 and the intended torque wrench scored 0.781. HealGuard rejected
+                the wrong button. In EXT-131 it also rejected the renamed correct one.
+                <strong>Assert the product and the action together.</strong>
+              </p>
+            </details>
+            <details>
+              <summary><span class="id">HLM-06</span>The whole form matched the message</summary>
+              <p>
+                The proposed panel contained the expected login error, so a text search could pass. The
+                identity check stayed uncertain in HLM-06 and EXT-023.
+                <strong>Check the message node directly.</strong>
+              </p>
+            </details>
+            <details>
+              <summary><span class="id">HLM-03</span>Valid wording changes raised false alarms</summary>
+              <p>
+                Renaming the sign-in, sign-out and checkout controls caused all three original false alarms in
+                HLM-03, HLM-10 and HLM-16.
+                <strong>Review intended copy changes before replacing saved element descriptions.</strong>
+              </p>
+            </details>
+            <details>
+              <summary><span class="id">EXT-120</span>Submit now initiated payment</summary>
+              <p>
+                The label still read Submit in EXT-120 and HEX-submit-request. The request path revealed a
+                different business action. <strong>Verify where the request goes.</strong>
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="id">EXT-122</span>The same endpoint carried a different operation
+              </summary>
+              <p>
+                Both checks accepted EXT-122, HLD-032 and HEX-confirm-cash. Only the request body or stored
+                value exposed the mistake.
+                <strong>Assert the expected product, amount or workflow step.</strong>
+              </p>
+            </details>
+            <details>
+              <summary><span class="id">EXT-096</span>The replacement was hidden</summary>
+              <p>
+                The locator selected a hidden mobile checkout button. The click timed out after five seconds,
+                so no effect could be verified.
+                <strong>Count failed actions separately from rejected repairs.</strong>
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="replication" aria-labelledby="r-title">
+          <p class="chapter">04 &nbsp; / &nbsp; Independent replay</p>
+          <h2 id="r-title">All 18 verdicts matched at the same step</h2>
+          <p class="intro">
+            The evaluator replayed six journeys with saved proposals and visible review labels. This tested
+            whether HealGuard 1.0.0 repeated its identity checks. It did not rerun Healenium or action
+            effects.
+          </p>
+          <div class="panel">
+            <table aria-label="Independent replay results by baseline">
+              <thead>
+                <tr>
+                  <th scope="col">Baseline</th>
+                  <th scope="col">Matched rows</th>
+                  <th scope="col">Repairs covered</th>
+                  <th scope="col">Verdicts agreed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Same journey step</th>
+                  <td>38/42</td>
+                  <td>18/18</td>
+                  <td>18/18</td>
+                </tr>
+                <tr>
+                  <th scope="row">Last recorded state</th>
+                  <td>37/42</td>
+                  <td>17/18</td>
+                  <td>17/17</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">
+            Each file included two unscored controls. Only HLM-07 changed between runs. The basket counter
+            matched when both values were 2. A baseline of 0 against 2 returned different and had no
+            equivalent reference state. Agreement measures repeatability. Both sides caught one of the two
+            wrong repairs and left the other uncertain.
+          </p>
+        </section>
+        <section id="history" aria-labelledby="h-title">
+          <p class="chapter">05 &nbsp; / &nbsp; History &amp; next steps</p>
+          <h2 id="h-title">From the first benchmark to 1.1.0</h2>
+          <dl class="timeline">
+            <div>
+              <dt><time datetime="2026-12-29">29 Dec 2026</time>Benchmark 1.0.0</dt>
+              <dd>
+                The
+                <a
+                  href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/BENCHMARK_RESULTS.md"
+                  >browser benchmark</a
+                >
+                covered six strategies. All four datasets are at 1.0.0.
+                <a href="https://github.com/niranjankagri/self-healing-locator-benchmark/pull/15">PR #15</a>
+                preserved the original 18 cases for independent review.
+              </dd>
+            </div>
+            <div>
+              <dt><time datetime="2026-12-30">30 Dec 2026</time>Independent review</dt>
+              <dd>
+                <a href="https://github.com/niranjankagri/self-healing-locator-benchmark/pull/16">PR #16</a>
+                published the reviewed comparison. Matching the exact journey step explained the discrepancy
+                in the basket counter.
+              </dd>
+            </div>
+            <div>
+              <dt><time datetime="2026-12-30">30 Dec 2026</time>HealGuard 1.1.0</dt>
+              <dd>
+                The
+                <a href="https://github.com/SuneetMalhotra/healguard/releases/tag/v1.1.0">release</a> credits
+                the benchmark. The offline replay confirmed two changed verdicts and three changed
+                explanations. The browser suite still pins HealGuard 1.0.0.
+              </dd>
+            </div>
+          </dl>
+          <div class="grid">
+            <div class="panel card">
+              <h3>When is a larger element wrong?</h3>
+              <p>
+                In <a href="https://github.com/SuneetMalhotra/healguard/issues/9">HealGuard issue #9</a>,
+                checking for extra words and lost context caught three more wrong repairs. Requiring newly
+                nested controls instead caught two. Neither rule added a false alarm on the 186 cases.
+              </p>
+            </div>
+            <div class="panel card">
+              <h3>What to test next</h3>
+              <p>
+                Try a longer confirmation with a removed heading and a valid message with a new Dismiss
+                button. Score the message and its enclosing panel separately. Keep those cases outside the
+                historical totals and rerun 1.1.0 in browsers.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="sources" aria-labelledby="s-title">
+          <p class="chapter">06 &nbsp; / &nbsp; Evidence</p>
+          <h2 id="s-title">How to verify the results</h2>
+          <div class="grid">
+            <div>
+              <h3>Browser setup</h3>
+              <p>
+                Healenium Web 3.7.0, backend 4.0.0, selector imitator 1.6, Playwright 1.66.1 and Node 24.24.0.
+                All 258 cases agreed across five Chromium repeats and with Firefox and WebKit.
+              </p>
+              <p>
+                On one runner, the median identity check took 30.6 ms. The median action took 49.2 ms alone
+                and 333.6 ms with effect capture.
+              </p>
+            </div>
+            <div>
+              <h3>Replay and limits</h3>
+              <p>
+                All 1,290 saved Chromium observations reproduced the 1.0.0 verdict, reasons, kind and score.
+                Both versions were stable over five repeats. The replay excludes browser capture, effects,
+                healing and timing for 1.1.0.
+              </p>
+              <p>
+                Two small applications supplied selected cases. The author had read the tool’s source before
+                evaluating the frozen holdout. These counts cannot estimate a production failure rate.
+              </p>
+            </div>
+          </div>
+          <div class="sources">
+            <a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/VERSION_REPORT.md#evidence-and-reproduction"
+              >Reproduction steps</a
+            ><a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/actions/runs/52470985613"
+              >Archived run</a
+            ><a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/EXTERNAL_COMPARISON.md"
+              >Independent results</a
+            ><a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/WRONG_HEAL_ANALYSIS.md"
+              >Case evidence</a
+            ><a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/PERFORMANCE.md"
+              >Timings</a
+            ><a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/LIMITATIONS.md"
+              >Limitations</a
+            ><a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/reports/reviewed/verdicts.json"
+              >Reviewed verdicts</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <span>Independent evaluation by <strong>Niranjan Kumar Agri</strong> · 30 Dec 2026</span>
+        <div class="actions">
+          <a href="./index.html">Live dashboard</a
+          ><a href="https://github.com/niranjankagri/self-healing-locator-benchmark">GitHub</a
+          ><a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const tabs = document.querySelector('.tabs');
+      const buttons = Array.from(tabs.querySelectorAll('button'));
+      const rows = document.querySelectorAll('#comparison tbody tr');
+      const panel = document.querySelector('.scope');
+      const policy = document.getElementById('policy');
+      // Counts are ordered as in the table. The two cohorts share the original 18 cases.
+      const cohorts = [
+        {
+          size: 186,
+          summary: 'The upstream comparison includes 18 original repairs and 168 hand-written proposals.',
+          before: [81, 13, 4, 23, 23, 42],
+          after: [82, 12, 4, 22, 24, 42],
+        },
+        {
+          size: 90,
+          summary: 'Healenium proposed these 18 original and 72 additional repairs. None changed verdict.',
+          before: [8, 3, 3, 15, 21, 40],
+          after: [8, 3, 3, 15, 21, 40],
+        },
+        {
+          size: 258,
+          summary: 'All four datasets, counting each Healenium and hand-written proposal once.',
+          before: [88, 15, 7, 35, 36, 77],
+          after: [89, 14, 7, 34, 37, 77],
+        },
+      ];
+      function showCohort(index) {
+        const { size, summary, before, after } = cohorts[index];
+        const wrong = before[0] + before[1] + before[2];
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+        rows.forEach((row, i) => {
+          const total = i < 3 ? wrong : size - wrong;
+          row.cells[1].textContent = before[i] + '/' + total;
+          row.cells[2].textContent = after[i] + '/' + total;
+          const delta = after[i] - before[i];
+          const change = row.cells[3];
+          change.textContent = '0';
+          if (delta !== 0) {
+            const mark = document.createElement('em');
+            mark.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta);
+            change.replaceChildren(mark);
+          }
+        });
+        policy.lastChild.textContent =
+          ' On these inputs, ' +
+          (wrong - before[0]) +
+          ' of ' +
+          wrong +
+          ' wrong repairs would continue in 1.0.0 and ' +
+          (wrong - after[0]) +
+          ' in 1.1.0.';
+        panel.querySelector('strong').textContent = size + ' cases';
+        panel.lastChild.textContent = ' · ' + summary;
+      }
+      buttons.forEach((button, i) => button.addEventListener('click', () => showCohort(i)));
+      tabs.hidden = false;
+      const expand = document.querySelector('.linkbutton');
+      const examples = Array.from(document.querySelectorAll('#examples details'));
+      function allOpen() {
+        return examples.every((example) => example.open);
+      }
+      function updateLabel() {
+        expand.textContent = allOpen() ? 'Collapse all' : 'Expand all';
+      }
+      examples.forEach((example) => example.addEventListener('toggle', updateLabel));
+      expand.addEventListener('click', () => {
+        const open = !allOpen();
+        examples.forEach((example) => {
+          example.open = open;
+        });
+        updateLabel();
+      });
+      expand.hidden = false;
+      const printButton = document.querySelector('.print');
+      printButton.addEventListener('click', () => window.print());
+      printButton.hidden = false;
+      let previous = [];
+      window.addEventListener('beforeprint', () => {
+        previous = examples.map((example) => example.open);
+        examples.forEach((example) => {
+          example.open = true;
+        });
+      });
+      window.addEventListener('afterprint', () => {
+        examples.forEach((example, i) => {
+          example.open = previous[i];
+        });
+      });
+    </script>
+  </body>
+</html>

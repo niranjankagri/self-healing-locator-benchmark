@@ -2,7 +2,7 @@
 
 **Evidence through 30 December 2026**
 
-[Dashboard](https://niranjankagri.github.io/self-healing-locator-benchmark/) · [Full tables](BENCHMARK_RESULTS.md) · [Independent replay](EXTERNAL_COMPARISON.md)
+[Interactive HTML report](https://niranjankagri.github.io/self-healing-locator-benchmark/version-report.html) · [Dashboard](https://niranjankagri.github.io/self-healing-locator-benchmark/) · [Full tables](BENCHMARK_RESULTS.md) · [Independent replay](EXTERNAL_COMPARISON.md)
 
 When a broken locator is repaired, does the test still act on the intended element? On these pages, Healenium
 chose the wrong element for **14 of 90 repairs**. HealGuard 1.0.0 rejected eight of those by inspecting the element.
@@ -82,7 +82,9 @@ This combination was examined after seeing the results. It needs validation on n
 | [EXT-120 and HEX-submit-request](WRONG_HEAL_ANALYSIS.md#same-look-other-function)           | A button still looked like Submit but now initiated payment. The request path exposed the change.                                                                         | Check the business effect of sensitive actions.                                                            |
 | [EXT-122, HLD-032 and HEX-confirm-cash](WRONG_HEAL_ANALYSIS.md#same-endpoint-other-content) | Identity and effect both said `same`. The request body or stored value distinguished the wrong operation.                                                                 | Assert the expected product, amount or workflow step.                                                      |
 
-Across the four datasets, checking effects caught **11 more wrong repairs** than identity alone. In 33 wrong repairs
+Across all four datasets, checking effects caught **11 more wrong repairs** than identity alone (99 of 110, up from 88).
+Three wrong repairs were accepted and seven were uncertain. In EXT-096 a click on a hidden checkout button timed out.
+That counts as a failed action, separate from a rejection. In 33 wrong repairs
 the effect still looked the same. The benchmark's own payload check distinguished all 33 on these deterministic pages.
 Three of them also passed identity, as shown in the last row. [Detailed investigation](HEALGUARD_INVESTIGATION.md)
 
@@ -211,6 +213,6 @@ JS
 
 ### Updating this report
 
-When the next version is tested, add a dated entry with package versions, dataset versions, run link and scope.
+Update this file and [the HTML edition](version-report.html) together. When the next version is tested, add a dated entry with package versions, dataset versions, run link and scope.
 Keep earlier results intact. Record changed case IDs, explanations, false alarms, missed repairs and unresolved
 questions. Link fresh browser runs separately from fingerprint replays.
