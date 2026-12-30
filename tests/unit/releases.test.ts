@@ -275,7 +275,10 @@ describe('version report', () => {
     const fromHtml = [...table.matchAll(/<tr>(.*?)<\/tr>/g)]
       .map(([, cells = '']) =>
         [...cells.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(([, c = '']) =>
-          c.replace(/<[^>]+>/g, '').trim(),
+          c
+            .split(/<[^>]*>/)
+            .join('')
+            .trim(),
         ),
       )
       .slice(1);
