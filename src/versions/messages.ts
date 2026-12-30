@@ -1,0 +1,192 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import type { Browser, Page } from '@playwright/test';
+import { toPlaywright } from '../adapters/healenium/locators.ts';
+import { structuralPath } from '../benchmark/scenario-page.ts';
+import { fromRoot, VIEWPORT } from '../configuration/config.ts';
+import type { IdentityResult, LocatorSpec } from '../models/types.ts';
+import { readJson, sha256Bytes } from '../utilities/files.ts';
+import { CONTROL_SELECTOR, visibleControls } from './controls.ts';
+import { ReleaseGuard } from './packages.ts';
+import type {
+  Answer,
+  MessageManifest,
+  MessagePair,
+  MessageResult,
+  MessageTruths,
+  PerRelease,
+  RuleInput,
+} from './types.ts';
+
+const FOLDER = fromRoot('fixtures', 'message-wrappers');
+const KEY = 'save-message';
+
+export const messageManifest = (): MessageManifest => readJson(path.join(FOLDER, 'manifest.json'));
+export const messageTruths = (): MessageTruths => readJson(path.join(FOLDER, 'ground-truth.json'));
+
+/** Checksum of all pages, proposals and labels together. */
+export const messageChecksum = (): string =>
+  sha256Bytes(
+    Buffer.from(
+      fs
+        .readdirSync(FOLDER)
+        .sort()
+        .map((f) => `${f}\n${fs.readFileSync(path.join(FOLDER, f), 'utf8').replaceAll('\r\n', '\n')}`)
+        .join('\n'),
+    ),
+  );
+
+const answer = ({ verdict, kind, reasons, score }: IdentityResult): Answer => ({
+  verdict,
+  kind,
+  reasons,
+  score,
+});
+
+/** Runs in the browser: the text of an element without the labels of the buttons in it. */
+const textWithoutButtons = (element: Element): string => {
+  const copy = element.cloneNode(true) as Element;
+  for (const button of copy.querySelectorAll('button')) button.remove();
+  return (copy.textContent ?? '').replace(/\s+/g, ' ').trim();
+};
+
+/** One browser page, both releases and one baseline that both read. */
+export class MessageBench {
+  private readonly page: Page;
+  private readonly guards: PerRelease<ReleaseGuard>;
+  private readonly controlsBefore: number;
+  private readonly baseline: { file: string; checksum: string };
+
+  private constructor(
+    page: Page,
+    guards: PerRelease<ReleaseGuard>,
+    controlsBefore: number,
+    baseline: { file: string; checksum: string },
+  ) {
+    this.page = page;
+    this.guards = guards;
+    this.controlsBefore = controlsBefore;
+    this.baseline = baseline;
+  }
+
+  /** Records the message on the original page once, with 1.0.0. */
+  static async open(browser: Browser, folder: string): Promise<MessageBench> {
+    const { before, originalLocator } = messageManifest();
+    const page = await browser.newPage({ viewport: VIEWPORT, locale: 'en-GB' });
+    await page.setContent(fs.readFileSync(path.join(FOLDER, before), 'utf8'));
+    const message = page.locator(toPlaywright(originalLocator));
+    const file = path.join(folder, 'message-baseline.json');
+    fs.rmSync(file, { force: true });
+    const options = (release: string) => ({
+      baselineFile: file,
+      reportFile: path.join(folder, `message-report-${release}.json`),
+    });
+    await new ReleaseGuard('1.0.0', { ...options('record'), mode: 'record' }).record(KEY, message);
+    const controls = await message.evaluate(visibleControls, CONTROL_SELECTOR);
+    const guards = {
+      '1.0.0': new ReleaseGuard('1.0.0', { ...options('1.0.0'), mode: 'verify' }),
+      '1.1.0': new ReleaseGuard('1.1.0', { ...options('1.1.0'), mode: 'verify' }),
+    };
+    const checksum = sha256Bytes(fs.readFileSync(file));
+    return new MessageBench(page, guards, controls, { file, checksum });
+  }
+
+  private locate(locator: LocatorSpec) {
+    return this.page.locator(toPlaywright(locator));
+  }
+
+  private async load(file: string): Promise<void> {
+    await this.page.setContent(fs.readFileSync(path.join(FOLDER, file), 'utf8'));
+  }
+
+  private async check(locator: LocatorSpec): Promise<{ answers: PerRelease<Answer>; input: RuleInput }> {
+    const target = this.locate(locator);
+    const old = await this.guards['1.0.0'].check(KEY, target);
+    const now = await this.guards['1.1.0'].check(KEY, target);
+    if (!isDeepStrictEqual([old.baseline, old.actual], [now.baseline, now.actual])) {
+      throw new Error('The releases saw different fingerprints of a synthetic page');
+    }
+    const facts = ({ name, heading, container }: IdentityResult['actual']) => ({ name, heading, container });
+    return {
+      answers: { '1.0.0': answer(old), '1.1.0': answer(now) },
+      input: {
+        verdict: now.verdict,
+        before: { ...facts(now.baseline), controls: this.controlsBefore },
+        after: { ...facts(now.actual), controls: await target.evaluate(visibleControls, CONTROL_SELECTOR) },
+      },
+    };
+  }
+
+  /** Both releases on both proposals of a page. The labels are read afterwards, by {@link audit}. */
+  async run(pair: MessagePair): Promise<{ results: MessageResult[]; problems: string[] }> {
+    await this.load(pair.page);
+    const checked = [];
+    for (const p of pair.proposals) checked.push({ p, ...(await this.check(p.locator)) });
+    const { problems, contains } = await this.audit(pair);
+    if (sha256Bytes(fs.readFileSync(this.baseline.file)) !== this.baseline.checksum) {
+      problems.push(`${pair.id}: the baseline changed`);
+    }
+    const results = checked.map(({ p, answers, input }) => ({
+      caseId: p.id,
+      pair: pair.id,
+      change: pair.change,
+      answers,
+      input,
+      containsMessage: contains.get(p.id) ?? false,
+    }));
+    return { results, problems };
+  }
+
+  /** The control outside the pairs: only the alert role is new. */
+  async alertOnly(): Promise<PerRelease<Answer>> {
+    const { page, locator } = messageManifest().alertOnly;
+    await this.load(page);
+    return (await this.check(locator)).answers;
+  }
+
+  /** Proves the labels on the page itself: which element is the message, what it says, and what Dismiss removes. */
+  private async audit(pair: MessagePair): Promise<{ problems: string[]; contains: Map<string, boolean> }> {
+    const { target, truths } = messageTruths();
+    const problems: string[] = [];
+    const expect = (ok: boolean, what: string): void => {
+      if (!ok) problems.push(`${pair.id}: ${what}`);
+    };
+    const message = this.locate(target);
+    expect((await message.count()) === 1, 'the page does not have exactly one message');
+    expect(
+      (await this.locate(messageManifest().originalLocator).count()) === 0,
+      'the old selector still works',
+    );
+    const messagePath = await message.evaluate(structuralPath);
+    const contains = new Map<string, boolean>();
+    for (const { id, locator } of pair.proposals) {
+      const truth = truths.find((t) => t.caseId === id);
+      const proposed = this.locate(locator);
+      expect((await proposed.count()) === 1, `${id} does not match exactly one element`);
+      const own = await proposed.evaluate(structuralPath);
+      const passes = own === messagePath && (await proposed.evaluate(textWithoutButtons)) === truth?.text;
+      expect(passes === (truth?.classification === 'correct'), `${id} is labelled ${truth?.classification}`);
+      const holds = messagePath.startsWith(`${own} > `);
+      expect(holds === (truth?.classification === 'incorrect'), `${id}: the containment is not as labelled`);
+      contains.set(id, holds);
+    }
+    const inside = message.getByRole('button', { name: 'Dismiss' });
+    const all = this.page.getByRole('button', { name: 'Dismiss' });
+    expect((await all.count()) === (pair.dismiss ? 1 : 0), 'the number of Dismiss buttons is wrong');
+    expect((await inside.count()) === (pair.dismiss === 'inside' ? 1 : 0), 'Dismiss is in the wrong place');
+    if (pair.dismiss && !problems.length) {
+      await all.click();
+      expect((await message.count()) === 0, 'Dismiss does not remove the message');
+      expect(
+        await this.page.getByRole('checkbox', { name: 'Email' }).isVisible(),
+        'Dismiss removes the panel',
+      );
+    }
+    return { problems, contains };
+  }
+
+  async close(): Promise<void> {
+    await this.page.close();
+  }
+}

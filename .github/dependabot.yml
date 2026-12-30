@@ -10,6 +10,8 @@ updates:
       - { dependency-name: typescript, update-types: ['version-update:semver-major'] }
       # Follows the Node version in .nvmrc
       - { dependency-name: '@types/node', update-types: ['version-update:semver-major'] }
+      # The name says which release it is: the version comparison stops if it is another one
+      - { dependency-name: healguard-v110 }
   - package-ecosystem: github-actions
     directories: [/, /.github/actions/setup]
     schedule: { interval: monthly }
