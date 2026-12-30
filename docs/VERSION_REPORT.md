@@ -25,7 +25,8 @@ and all four datasets are at **1.0.0**. The browser benchmark still pins HealGua
 | 29 Dec 2026 | Benchmark 1.0.0                                                                    | [Published tables](BENCHMARK_RESULTS.md) from [6712cae](https://github.com/niranjankagri/self-healing-locator-benchmark/commit/6712caef748675078ab341e458324a2dbcfed35d) cover six strategies, browser stability and timings.                                                  |
 | 29 Dec 2026 | Preserved comparison                                                               | [PR #15](https://github.com/niranjankagri/self-healing-locator-benchmark/pull/15) preserved the original 18 cases from [run 52470985613](https://github.com/niranjankagri/self-healing-locator-benchmark/actions/runs/52470985613) and added the external comparison workflow. |
 | 30 Dec 2026 | Independent replay of HealGuard 1.0.0                                              | [PR #16](https://github.com/niranjankagri/self-healing-locator-benchmark/pull/16) published the reviewed comparison. All 18 verdicts and reasons matched on equivalent page states.                                                                                            |
-| 30 Dec 2026 | [HealGuard 1.1.0](https://github.com/SuneetMalhotra/healguard/releases/tag/v1.1.0) | Replaying the saved element fingerprints changed two verdicts. Three other cases had new explanations. A fresh browser run with this version is still pending.                                                                                                                 |
+| 30 Dec 2026 | [HealGuard 1.1.0](https://github.com/SuneetMalhotra/healguard/releases/tag/v1.1.0) | Replaying the saved element fingerprints changed two verdicts. Three other cases had new explanations.                                                                                                                                                                         |
+| 30 Dec 2026 | HealGuard 1.1.0 in the browser                                                     | [Identity checks in Chromium](HEALGUARD_VERSION_COMPARISON.md) on the 186 cases, five repeats. The same two verdicts and three explanations changed as in the replay.                                                                                                          |
 
 ## Which cases count
 
@@ -137,6 +138,12 @@ The other 72 proposals kept their verdicts. In total **256 of 258 verdicts were 
 had new explanations. The [1.1.0 release review](https://github.com/SuneetMalhotra/healguard/pull/10) also
 reports the two verdict changes. The release notes credit this benchmark.
 
+### The same comparison in the browser
+
+Both npm releases also checked the 186 cases on the same opened pages in Chromium, five times each. The verdict
+changes, the new explanations and the totals are the ones above. Only identity was checked. Action effects, healing,
+timing, Firefox, WebKit and the 72 HEX cases were not run with 1.1.0. [Browser comparison](HEALGUARD_VERSION_COMPARISON.md)
+
 ### What remains open
 
 [HealGuard issue #9](https://github.com/SuneetMalhotra/healguard/issues/9) asks when to reject a larger element
@@ -148,8 +155,19 @@ that contains the original text. The maintainer reported these experiments on th
 | B · Extra words and newly nested controls       | 2 — HLM-06, EXT-023             | A legitimate message gains a Dismiss button.                                     |
 
 Neither rule produced another false alarm on those 186 cases. The two counterexamples fall outside that set.
-The next browser comparison should score each intended message and its surrounding panel separately,
-record whether the control sits inside the message, and keep these new cases outside the historical totals.
+Both rules were then simulated on the browser answers of 1.1.0. On the 186 cases the result is the one in the table.
+Only four correct repairs there have a text that grew, so the missing false alarms are weak evidence.
+
+Six synthetic pages score the intended message and its surrounding panel separately. They are outside all totals above.
+
+| Proposed rule | Wrong panels newly rejected | Correct messages newly rejected           |
+| ------------- | --------------------------: | ----------------------------------------- |
+| A             |                      2 of 6 | 1 of 6: reworded, and its heading is gone |
+| B             |                      6 of 6 | 1 of 6: it gained a Dismiss button        |
+
+Every panel on these pages contains a checkbox, which favours rule B. In all six pairs the panel holds the message as an
+element of its own. Whether that would make a better rule is untested.
+
 [Upstream notes on page text and renamed fields](https://github.com/SuneetMalhotra/healguard/pull/6) describe
 two further limits.
 

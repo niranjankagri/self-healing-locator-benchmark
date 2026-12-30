@@ -16,6 +16,7 @@ datasets/**/*.json
 reports/reviewed/
 docs/BENCHMARK_RESULTS.md
 docs/EXTERNAL_COMPARISON.md
+docs/HEALGUARD_VERSION_COMPARISON.md
 reports/comparison/
 evaluations/
 private/

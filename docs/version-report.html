@@ -1245,8 +1245,12 @@
           <p class="caption">
             <strong>How to read the comparison.</strong> Both releases ran <code>compare()</code> on the same
             saved element descriptions. Across the 186 cases, both returned 46 same, 36 uncertain and 104
-            different. The two verdict changes cancel out in those totals. A fresh 1.1.0 browser run is
-            pending.
+            different. The two verdict changes cancel out in those totals. A
+            <a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/HEALGUARD_VERSION_COMPARISON.md"
+              >Chromium run of both releases</a
+            >
+            on the 186 cases gave the same changes and totals.
           </p>
         </section>
         <section id="benchmark" aria-labelledby="b-title">
@@ -1491,6 +1495,13 @@
                 explanations. The browser suite still pins HealGuard 1.0.0.
               </dd>
             </div>
+            <div>
+              <dt><time datetime="2026-12-30">30 Dec 2026</time>1.1.0 in the browser</dt>
+              <dd>
+                Both releases ran their identity check on the 186 cases in Chromium, five times each. The same
+                two verdicts and three explanations changed.
+              </dd>
+            </div>
           </dl>
           <div class="grid">
             <div class="panel card">
@@ -1498,15 +1509,21 @@
               <p>
                 In <a href="https://github.com/SuneetMalhotra/healguard/issues/9">HealGuard issue #9</a>,
                 checking for extra words and lost context caught three more wrong repairs. Requiring newly
-                nested controls instead caught two. Neither rule added a false alarm on the 186 cases.
+                nested controls instead caught two. Neither rule added a false alarm on the 186 cases, but
+                only four correct repairs there could have caused one.
+              </p>
+              <p>
+                On six synthetic pages, the first rule caught 2 of 6 wrong panels and the second all 6. Each
+                also rejected one correct message: a longer text without its heading, and a message with a new
+                Dismiss button.
               </p>
             </div>
             <div class="panel card">
               <h3>What to test next</h3>
               <p>
-                Try a longer confirmation with a removed heading and a valid message with a new Dismiss
-                button. Score the message and its enclosing panel separately. Keep those cases outside the
-                historical totals and rerun 1.1.0 in browsers.
+                Check whether the proposed element still contains the message as an element of its own. That
+                was true for all six wrong panels and no correct message. Try panels without any control, and
+                run effects, healing and the other browsers with 1.1.0.
               </p>
             </div>
           </div>
