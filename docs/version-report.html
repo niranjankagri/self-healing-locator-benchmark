@@ -1447,9 +1447,9 @@
           <p class="chapter">02 &nbsp; / &nbsp; Issues</p>
           <h2 id="i-title">All issues: resolved, pending and why</h2>
           <p class="intro">
-            Issue status on 30 December 2026. F-03 and F-20 have an open upstream issue, and F-19 has an open
-            pull request with a fix. The other pending ones are not reported there yet. With both checks,
-            1.1.0 leaves
+            Issue status on 30 December 2026. F-03 and F-19 to F-23 have an open upstream issue, and F-19 also
+            has an open pull request with a fix. The other pending ones are not reported there yet. With both
+            checks, 1.1.0 leaves
             <strong>10 of 110 wrong repairs</strong> unrejected: F-03 has two, F-04 three, F-05 two, F-06 two
             and F-07 one.
           </p>
@@ -1643,7 +1643,8 @@
                     A button with only an icon has no name, so another rule decides, and that rule takes a
                     missing row for a matching one. The fix in PR #12 does not cover it:
                     <code>heal()</code> still accepts an icon button outside the table after Bob’s row is
-                    removed. Not reported upstream yet.
+                    removed. Reported in
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
                       >Results</a
@@ -1675,7 +1676,8 @@
                     inputs it does not read their values. The button in Alice’s row is then
                     <code>same</code> as the one in Bob’s, in strict mode too. If only Alice’s row and a
                     button outside are left, <code>heal()</code> abstains with 1.1.0 and accepts Alice’s
-                    button with PR #12. Not reported upstream yet.
+                    button with PR #12. Reported in
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
                       >Results</a
@@ -1705,8 +1707,8 @@
                   <dd>
                     An article, a group, an element with the listitem role and a section named by another
                     element do not count as containers. Only the position among the buttons is left, and the
-                    next user moves into it when Bob is gone. A heading inside each card prevents this. Not
-                    reported upstream yet.
+                    next user moves into it when Bob is gone. A heading inside each card prevents this.
+                    Reported in <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
                       >Results</a
