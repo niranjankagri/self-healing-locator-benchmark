@@ -1,9 +1,31 @@
 # External evaluation
 
-Someone else runs HealGuard on the 18 original Healenium heals, and this project compares their answers with its own.
-The current state is in [External comparison](EXTERNAL_COMPARISON.md).
+An independent replay reproduced the HealGuard 1.0.0 identity verdicts and reasons for **18 of 18 original repairs**
+on matching page states. See the [scenario results](EXTERNAL_COMPARISON.md) and
+[reviewed JSON](../reports/comparison/healguard-original-18.json).
 
-**Status: Awaiting external evaluation results.** Everything below was tested with invented data only.
+The evaluator replayed six Playwright journeys using the existing Healenium proposals. The review labels were
+visible. The replay measured whether `check()` gave the same answers. It did not rerun Healenium or the effect
+checks. Both runs rejected three correct repairs. Of the two wrong repairs, one was rejected and one was uncertain.
+
+## Why the baseline matters
+
+Each replay contained 42 checks, including two controls. With the baseline recorded at the matching step,
+38 observations matched the reference state and covered all 18 repairs. Every repeat agreed on the reasons.
+Two other observations saw an empty basket on both pages, while the reference for HLM-07 had two items on each.
+
+Keeping only the last recording changed one verdict. For HLM-07, the basket count went from a comparison of
+2 with 2 (`same`) to 0 with 2 (`different`). That left 37 comparable observations covering 17 repairs.
+All 17 agreed. The published comparison uses the matched-state replay alone.
+
+## What the controls showed
+
+The two extra checks tested the intended elements. They add no scored repairs.
+
+- **HLM-06.** The surrounding login form was `uncertain`. The correct error message was `different` after it
+  gained the alert role.
+- **HLM-11.** The wrong product button and the correct torque wrench button both returned `different`.
+  The correct button's wording had changed.
 
 ## What is compared with what
 
