@@ -56,7 +56,7 @@ const REAL_HEALS: DatasetName[] = ['original', 'healenium-extended'];
 /** Text positions depend on fonts and only word one reason. The benchmark leaves them out of baseline checks too. */
 const withoutBox = (fingerprint: object | null | undefined): object => ({ ...fingerprint, box: undefined });
 
-const caseAnswer = (e: Execution) => ({
+export const caseAnswer = (e: Execution) => ({
   identity: e.identity?.verdict ?? e.status,
   'identity reasons': e.identity?.reasons ?? [],
   'identity kind': e.identity?.kind ?? null,
@@ -65,7 +65,7 @@ const caseAnswer = (e: Execution) => ({
   'effect reasons': e.effect?.reasons ?? [],
   payload: e.payload.verdict,
 });
-const healAnswer = (h: HealExecution) => ({
+export const healAnswer = (h: HealExecution) => ({
   status: h.decision?.status ?? h.status,
   element: h.acceptedPath,
   locator: h.decision?.suggestedLocator ?? null,

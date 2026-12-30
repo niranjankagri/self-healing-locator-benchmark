@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util';
 import path from 'node:path';
-import { BENCHMARK_RELEASE, RELEASES, type ReleaseId } from './adapters/healguard/releases.ts';
+import { BENCHMARK_RELEASE, BUILDS, type BuildId } from './adapters/healguard/releases.ts';
 import { maxWorkers, RECORDED_DATASETS, settingsFromEnv, type Settings } from './configuration/config.ts';
 import {
   BROWSERS,
@@ -76,7 +76,7 @@ export interface CliOptions extends Settings {
   category: string | null;
   strategy: StrategyId | null;
   mode: 'recorded' | 'live';
-  healguard: ReleaseId;
+  healguard: BuildId;
   repeats: number;
   screenshots: boolean;
   freshBaseline: boolean;
@@ -152,7 +152,7 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
   if (values.accept && command === 'benchmark' && !complete) {
     throw new UsageError('--accept needs a complete run: leave out scenario, dataset, category and strategy');
   }
-  const healguard = oneOf('healguard', values.healguard, RELEASES);
+  const healguard = oneOf('healguard', values.healguard, BUILDS);
   const other = healguard !== BENCHMARK_RELEASE;
   if (other && (command !== 'benchmark' || values.mode !== 'recorded' || values.accept)) {
     throw new UsageError(`--healguard ${healguard} only works with a recorded benchmark, without --accept`);

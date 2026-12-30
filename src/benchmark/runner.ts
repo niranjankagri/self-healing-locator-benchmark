@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as playwright from '@playwright/test';
 import type { Browser } from '@playwright/test';
-import { BENCHMARK_RELEASE, installedVersion, type ReleaseId } from '../adapters/healguard/releases.ts';
+import { BENCHMARK_RELEASE, buildVersion, type BuildId } from '../adapters/healguard/releases.ts';
 import { HealGuardVerifier } from '../adapters/healguard/verifier.ts';
 import { baselineFiles, recordBaseline, uniqueLookups } from '../baseline/recorder.ts';
 import { datasetFacts, environmentFacts } from '../evidence/manifest.ts';
@@ -41,7 +41,7 @@ export interface RunOptions {
   heal: boolean;
   mode: 'recorded' | 'live';
   /** The release that checks and heals. The baselines always come from the benchmark release. */
-  healguard?: ReleaseId;
+  healguard?: BuildId;
   /** Cases from another source than the dataset files, used by live mode. */
   liveCases?: Partial<Record<DatasetName, CaseInput[]>>;
 }
@@ -141,7 +141,7 @@ export async function runBenchmark(options: RunOptions): Promise<RunResults> {
       repeats: options.repeats,
       workers: options.workers,
       ...environment,
-      dependencies: { ...environment.dependencies, healguard: installedVersion(release) },
+      dependencies: { ...environment.dependencies, healguard: buildVersion(release) },
       datasets: options.datasets
         .filter((d) => cases.some((c) => c.dataset === d))
         .map((d) => datasetFacts(d)),

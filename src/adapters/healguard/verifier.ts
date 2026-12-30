@@ -1,14 +1,14 @@
 import type { Locator, Page } from '@playwright/test';
 import type { CheckResult, Effect, Fingerprint, HealDecision, HealGuard } from 'healguard';
 import type { EffectResult, IdentityResult } from '../../models/types.ts';
-import { BENCHMARK_RELEASE, healGuardApi, type ReleaseId } from './releases.ts';
+import { BENCHMARK_RELEASE, healGuardApi, type BuildId } from './releases.ts';
 
 /**
  * Thin wrapper around the published healguard package. It only calls the public API and copies the answers; no
  * verdict is changed, retried or interpreted here.
  */
 export class HealGuardVerifier {
-  readonly release: ReleaseId;
+  readonly release: BuildId;
   private readonly guard: HealGuard;
 
   /**
@@ -20,7 +20,7 @@ export class HealGuardVerifier {
       strict = false,
       ...options
     }: { baselineFile: string; reportFile: string; mode: 'record' | 'verify'; strict?: boolean },
-    release: ReleaseId = BENCHMARK_RELEASE,
+    release: BuildId = BENCHMARK_RELEASE,
   ) {
     this.release = release;
     this.guard = new (healGuardApi(release).HealGuard)({ ...options, failOnUncertain: strict });
@@ -75,7 +75,7 @@ export async function verifyEffect(
   page: Page,
   baseline: Effect | null,
   action: () => Promise<void>,
-  release: ReleaseId = BENCHMARK_RELEASE,
+  release: BuildId = BENCHMARK_RELEASE,
 ): Promise<EffectResult> {
   if (!baseline) return notApplicable();
   const { captureEffect, compareEffects } = healGuardApi(release);

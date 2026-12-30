@@ -42,6 +42,8 @@
     "compare:releases": "node scripts/compare-releases.ts",
     "compare:versions": "node scripts/compare-versions.ts",
     "compare:wrappers": "node scripts/compare-wrappers.ts",
+    "compare:containers": "node scripts/compare-containers.ts",
+    "compare:candidate": "node scripts/compare-candidate.ts",
     "compare:demo": "node src/cli.ts compare --submission tests/fixtures/external/synthetic-demo",
     "evidence": "node src/cli.ts evidence",
     "examples:healguard": "node scripts/healguard-examples.ts",

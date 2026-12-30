@@ -64,6 +64,8 @@ commit, runs both Java suites, evaluates the answers and removes the containers 
 | `npm run compare:releases`                               | Both complete runs of each browser, against the stored report              |
 | `npm run compare:versions`                               | HealGuard 1.0.0 and 1.1.0 on the same elements, against the stored report  |
 | `npm run compare:wrappers`                               | A message and the panel around it, both releases, modes and three browsers |
+| `npm run compare:containers`                             | A button whose row or form is gone, both releases and three browsers       |
+| `npm run compare:candidate`                              | Two complete runs, HealGuard 1.1.0 against the unreleased fix              |
 | `npm run compare:published`                              | Checks and shows the published comparison                                  |
 | `npm run compare:baselines`                              | Pairs a private replay with the last-recorded baseline with the first one  |
 | `npm run compare:private`                                | The same for the results in `private/external`, with a short summary only  |
@@ -107,3 +109,22 @@ dashboard shows the same with the screenshots.
 2. Look at each one. Then `npm run benchmark -- --accept` stores them as reviewed.
 3. For Healenium, renew the recording: `npm run benchmark:live -- --accept`.
 4. Describe the changes in `CHANGELOG.md`.
+
+## An unreleased HealGuard build
+
+[The report on lost containers](CONTAINER_LOSS.md) also has the answers of [HealGuard PR #12](https://github.com/SuneetMalhotra/healguard/pull/12).
+npm does not have this build. It runs only from a clean checkout of the commit named in `src/adapters/healguard/releases.ts`:
+
+```bash
+git clone https://github.com/SuneetMalhotra/healguard.git ../healguard-pr12
+git -C ../healguard-pr12 fetch origin pull/12/head
+git -C ../healguard-pr12 checkout 3515969d7fe5c607e104291c788450f75ffa5759
+npm --prefix ../healguard-pr12 ci --ignore-scripts
+npm --prefix ../healguard-pr12 run build
+
+export HEALGUARD_CANDIDATE=../healguard-pr12 # PowerShell: $env:HEALGUARD_CANDIDATE = '../healguard-pr12'
+npm run compare:containers
+npm run benchmark -- --healguard 1.1.0
+npm run benchmark -- --healguard 1.1.0+pr12
+npm run compare:candidate
+```

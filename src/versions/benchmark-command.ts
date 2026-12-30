@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { RELEASES, type PerRelease, type ReleaseId } from '../adapters/healguard/releases.ts';
+import { RELEASES, type BuildId, type PerRelease } from '../adapters/healguard/releases.ts';
 import { fromRoot } from '../configuration/config.ts';
 import type { BrowserName, RunResults } from '../models/types.ts';
 import { readJson, writeJson, writeText } from '../utilities/files.ts';
@@ -13,7 +13,7 @@ export const REVIEWED_BENCHMARK = {
 };
 
 /** Where `npm run benchmark` leaves the results of a release. */
-export const runFile = (output: string, release: ReleaseId, browser: BrowserName): string =>
+export const runFile = (output: string, release: BuildId, browser: BrowserName): string =>
   path.join(output, release === '1.0.0' ? '' : `healguard-${release}`, 'results', `recorded-${browser}.json`);
 
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);

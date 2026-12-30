@@ -1,0 +1,4148 @@
+{
+  "schemaVersion": "1.0.0",
+  "builds": [
+    "1.0.0",
+    "1.1.0",
+    "1.1.0+pr12"
+  ],
+  "candidate": {
+    "id": "1.1.0+pr12",
+    "commit": "3515969d7fe5c607e104291c788450f75ffa5759",
+    "url": "https://github.com/SuneetMalhotra/healguard/pull/12"
+  },
+  "browsers": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "results": [
+    {
+      "container": "row",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "row",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "item",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "aria-row",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "fieldset",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "section",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "dialog",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "icon-row",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "different",
+          "kind": null,
+          "stopped": {
+            "default": true,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "icon-item",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "container": "form-in-row",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": "container-lost",
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "container": "input-row",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "section-by-id",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "article",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "group",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "outside"
+        }
+      }
+    },
+    {
+      "container": "aria-item",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "check-kept",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "same",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": false
+          }
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "check-moved",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "check-outside",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "check-other",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "check-next",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        },
+        "1.1.0+pr12": {
+          "verdict": "uncertain",
+          "kind": null,
+          "stopped": {
+            "default": false,
+            "strict": true
+          }
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "heal-kept",
+      "answers": {
+        "1.0.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+pr12": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "heal-moved",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "heal-gone",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "heal-gone-outside",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "heal-one-left",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "container": "card",
+      "question": "heal-none-left",
+      "answers": {
+        "1.0.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+pr12": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    }
+  ]
+}

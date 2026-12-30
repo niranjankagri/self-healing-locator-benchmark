@@ -16,6 +16,7 @@ import {
   type CaseKey,
   type ComparedDataset,
   type ReleaseCheck,
+  type ReleaseId,
 } from './types.ts';
 
 export interface CollectOptions {
@@ -48,7 +49,8 @@ async function checkCase(
   const order = repeat % 2 ? guards : guards.toReversed();
   const blank = (guard: HealGuardVerifier): ReleaseCheck => ({
     ...key,
-    release: guard.release,
+    // Only the two releases are opened here, never the candidate
+    release: guard.release as ReleaseId,
     repeat,
     status: 'completed',
     matchCount: 0,
