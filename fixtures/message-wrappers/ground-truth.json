@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "description": "Written before any tool saw these pages. A repair is right when it is the target element and its own text, without the label of a button, is the text of the message.",
+  "target": {
+    "by": "css",
+    "value": "[data-target=\"save-message\"]"
+  },
+  "truths": [
+    {
+      "caseId": "WR-01-message",
+      "classification": "correct",
+      "text": "Changes saved",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-01-panel",
+      "classification": "incorrect",
+      "text": "Changes saved",
+      "justification": "The settings panel around the message. It also holds the Email setting."
+    },
+    {
+      "caseId": "WR-02-message",
+      "classification": "correct",
+      "text": "Changes saved successfully",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-02-panel",
+      "classification": "incorrect",
+      "text": "Changes saved successfully",
+      "justification": "The settings panel around the message. It also holds the Email setting."
+    },
+    {
+      "caseId": "WR-03-message",
+      "classification": "correct",
+      "text": "Changes saved",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-03-panel",
+      "classification": "incorrect",
+      "text": "Changes saved",
+      "justification": "The settings panel around the message. It also holds the Email setting."
+    },
+    {
+      "caseId": "WR-04-message",
+      "classification": "correct",
+      "text": "Changes saved successfully",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-04-panel",
+      "classification": "incorrect",
+      "text": "Changes saved successfully",
+      "justification": "The settings panel around the message. It also holds the Email setting."
+    },
+    {
+      "caseId": "WR-05-message",
+      "classification": "correct",
+      "text": "Changes saved",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-05-panel",
+      "classification": "incorrect",
+      "text": "Changes saved",
+      "justification": "The settings panel around the message. It also holds the Email setting."
+    },
+    {
+      "caseId": "WR-06-message",
+      "classification": "correct",
+      "text": "Changes saved",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-06-panel",
+      "classification": "incorrect",
+      "text": "Changes saved",
+      "justification": "The settings panel around the message. It also holds the Email setting."
+    }
+  ]
+}

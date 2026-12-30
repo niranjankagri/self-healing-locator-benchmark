@@ -1,0 +1,171 @@
+{
+  "version": "1.0.0",
+  "description": "Synthetic pages: a message in a settings panel. On every changed page two repairs are checked, the message and the panel around it. Expected results are in ground-truth.json.",
+  "before": "before.html",
+  "originalLocator": {
+    "by": "css",
+    "value": "#save-result"
+  },
+  "pairs": [
+    {
+      "id": "WR-01",
+      "page": "WR-01.html",
+      "change": "Only the locator changes",
+      "isolates": "Control for element identity",
+      "dismiss": null,
+      "proposals": [
+        {
+          "id": "WR-01-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-01-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-02",
+      "page": "WR-02.html",
+      "change": "The message becomes \"Changes saved successfully\"",
+      "isolates": "Added words alone",
+      "dismiss": null,
+      "proposals": [
+        {
+          "id": "WR-02-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-02-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-03",
+      "page": "WR-03.html",
+      "change": "The heading above the message is gone",
+      "isolates": "Lost heading alone",
+      "dismiss": null,
+      "proposals": [
+        {
+          "id": "WR-03-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-03-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-04",
+      "page": "WR-04.html",
+      "change": "The message gets longer and the heading is gone",
+      "isolates": "A legitimate edit that could trigger rule A",
+      "dismiss": null,
+      "proposals": [
+        {
+          "id": "WR-04-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-04-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-05",
+      "page": "WR-05.html",
+      "change": "The message gets a Dismiss button",
+      "isolates": "A legitimate new control that could trigger rule B",
+      "dismiss": "inside",
+      "proposals": [
+        {
+          "id": "WR-05-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-05-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-06",
+      "page": "WR-06.html",
+      "change": "The same Dismiss button is beside the message",
+      "isolates": "Control inside against control beside",
+      "dismiss": "beside",
+      "proposals": [
+        {
+          "id": "WR-06-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-06-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    }
+  ],
+  "alertOnly": {
+    "id": "WR-alert",
+    "page": "alert-only.html",
+    "change": "Only role=\"alert\" is added",
+    "locator": {
+      "by": "css",
+      "value": ".message"
+    },
+    "source": "synthetic"
+  }
+}
