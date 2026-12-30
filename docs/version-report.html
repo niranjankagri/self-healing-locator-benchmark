@@ -620,6 +620,14 @@
         color: var(--ink);
         overflow-wrap: anywhere;
       }
+      .advice {
+        margin: 22px 0 0;
+        padding-left: 22px;
+        max-width: 88ch;
+      }
+      .advice li {
+        margin-bottom: 9px;
+      }
       .sub-title {
         margin: 34px 0 12px;
         font-size: 1.3rem;
@@ -956,6 +964,8 @@
         }
         header,
         nav,
+        /* The first page has the same name and date, so the footer never needs a page of its own */
+        footer,
         .tabs,
         .linkbutton,
         .actions,
@@ -1163,16 +1173,6 @@
           font-size: 8pt;
           margin-top: 9pt;
         }
-        .bottom {
-          font-size: 8pt;
-        }
-        footer {
-          padding: 4pt 0 0;
-          break-before: avoid;
-        }
-        #sources {
-          padding-bottom: 4pt;
-        }
         /* Longer than a page, so it may only break between two issues */
         .issues {
           break-inside: auto;
@@ -1270,7 +1270,7 @@
       </div>
       <nav aria-label="In this report">
         <div class="wrap jump">
-          <a href="#releases">Releases</a><a href="#issues">All issues</a
+          <a href="#releases">Releases</a><a href="#issues">All issues</a><a href="#conclusion">Conclusion</a
           ><a href="#versions">Identity check</a><a href="#benchmark">Browser results</a
           ><a href="#findings">Case findings</a><a href="#replication">Independent replay</a
           ><a href="#history">History &amp; next steps</a><a href="#sources">Evidence</a>
@@ -1447,8 +1447,9 @@
           <p class="chapter">02 &nbsp; / &nbsp; Issues</p>
           <h2 id="i-title">All issues: resolved, pending and why</h2>
           <p class="intro">
-            Issue status on 30 December 2026. F-03 and F-20 are open issues upstream. The other pending ones
-            are not reported there. With both checks, 1.1.0 leaves
+            Issue status on 30 December 2026. F-03 and F-20 have an open upstream issue, and the maintainer
+            was informed about F-19. The other pending ones are not reported there yet. With both checks,
+            1.1.0 leaves
             <strong>10 of 110 wrong repairs</strong> unrejected: F-03 has two, F-04 three, F-05 two, F-06 two
             and F-07 one.
           </p>
@@ -1537,7 +1538,8 @@
                   <dd>
                     The explanation improved, the verdict stays <code>uncertain</code>. The maintainer decided
                     to add neither proposed rule: on our synthetic pages, rule A rejects the correct message
-                    in WR-04 and rule B the one in WR-05. The rules are described in
+                    in WR-04 and rule B the one in WR-05. Panels without controls support this: rule B misses
+                    all four. The rules are described in
                     <a href="https://github.com/SuneetMalhotra/healguard/issues/9">issue #9</a>. The effect
                     check rejects EXT-094; the other two only read text, so there is no action to check.
                   </dd>
@@ -1570,7 +1572,8 @@
                     matching button outside that container. After Bob’s row is removed,
                     <code>heal()</code> accepts an unrelated “Delete” button outside the table. The same
                     happens with forms. Strict mode does not prevent this because the identity verdict is
-                    <code>same</code>. No matching upstream issue was found as of 30 December 2026.
+                    <code>same</code>. The maintainer was informed on 30 December 2026; there is no upstream
+                    issue yet.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/tests/integration/known-issues.test.ts"
                       >Test</a
@@ -1585,29 +1588,31 @@
                 <h4>A message that gains a Dismiss button can be rejected</h4>
                 <p class="kind">False alarm</p>
                 <p class="cases">
-                  Found by the maintainer, after our suggestion to test a message with a Dismiss button
+                  WR-05, WR-11, WR-12, WR-13. Found by the maintainer, after our suggestion to test a message
+                  with a Dismiss button
                 </p>
               </div>
               <dl>
                 <div>
                   <dt>1.0.0</dt>
-                  <dd><code>uncertain</code> or <code>different</code>, depending on the markup</dd>
+                  <dd>2 of 4 layouts rejected</dd>
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged</dd>
+                  <dd>2 of 4 layouts rejected</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
                   <dd>
                     With the text in a span, HealGuard reads “saveddismiss” as one word. A new alert role is
-                    accepted since 1.1.0, but only if the name stays the same, and the button changes it.
+                    accepted since 1.1.0, but only if the name stays the same, and the button changes it. In
+                    that layout the wrong panel even passes as <code>uncertain</code>.
                     <a href="https://github.com/SuneetMalhotra/healguard/issues/11">Issue #11</a> is open and
                     names our suggestion as the starting point. A fix could change recorded baselines, so the
-                    maintainer wants to measure first. We get the same verdicts.
+                    maintainer wants to measure first.
                     <a
-                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/tests/integration/known-issues.test.ts"
-                      >Test</a
+                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/WRAPPER_BENCHMARK.md"
+                      >Results</a
                     >
                   </dd>
                 </div>
@@ -1987,31 +1992,128 @@
               <div>
                 <span class="id">F-18</span>
                 <h4>Weak evidence for the rules of issue #9</h4>
-                <p class="kind">Our test pages, pending</p>
-                <p class="cases">WR-01 to WR-06</p>
+                <p class="kind">Our test pages, resolved</p>
+                <p class="cases">WR-01 to WR-13</p>
               </div>
               <dl>
                 <div>
                   <dt>1.0.0</dt>
-                  <dd>–</dd>
+                  <dd>Same verdicts as 1.1.0</dd>
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Simulated only</dd>
+                  <dd>Rules simulated, both modes run</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
                   <dd>
-                    Every synthetic panel has a control inside, and only four correct recorded repairs could
-                    have been rejected at all. Panels without controls are the next test.
+                    Panels without controls are tested now: rule B rejects none of the four, rule A two. With
+                    the Dismiss layouts, each rule also rejects 2 of 13 correct messages. Only four correct
+                    recorded repairs could have been rejected at all, so how often this happens in real
+                    projects stays unknown.
+                    <a
+                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/WRAPPER_BENCHMARK.md"
+                      >Results</a
+                    >
                   </dd>
                 </div>
               </dl>
             </article>
           </div>
         </section>
+        <section id="conclusion" aria-labelledby="c-title">
+          <p class="chapter">03 &nbsp; / &nbsp; Conclusion</p>
+          <h2 id="c-title">Which release and which settings?</h2>
+          <p class="intro">
+            Use 1.1.0. In our tests it was never worse than 1.0.0, and the old baselines still work. The
+            larger difference comes from the settings: this is what they let through with 1.1.0.
+          </p>
+          <div class="panel">
+            <table aria-label="What each setting lets through">
+              <thead>
+                <tr>
+                  <th scope="col">HealGuard 1.1.0</th>
+                  <th scope="col">Wrong repairs that pass</th>
+                  <th scope="col">Correct repairs stopped</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">258 cases, identity check</th>
+                  <td>21/110</td>
+                  <td>34/148</td>
+                </tr>
+                <tr>
+                  <th scope="row">258 cases, identity check, strict mode</th>
+                  <td>7/110</td>
+                  <td>71/148</td>
+                </tr>
+                <tr>
+                  <th scope="row">258 cases, identity and effect check</th>
+                  <td>9/110</td>
+                  <td>34/148</td>
+                </tr>
+                <tr>
+                  <th scope="row">258 cases, identity and effect check, strict mode</th>
+                  <td>3/110</td>
+                  <td>71/148</td>
+                </tr>
+                <tr>
+                  <th scope="row">26 messages and panels</th>
+                  <td>12/13</td>
+                  <td>2/13</td>
+                </tr>
+                <tr>
+                  <th scope="row">26 messages and panels, rule A simulated</th>
+                  <td>8/13</td>
+                  <td>4/13</td>
+                </tr>
+                <tr>
+                  <th scope="row">26 messages and panels, rule B simulated</th>
+                  <td>4/13</td>
+                  <td>4/13</td>
+                </tr>
+                <tr>
+                  <th scope="row">26 messages and panels, strict mode</th>
+                  <td>0/13</td>
+                  <td>8/13</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="advice">
+            <li>
+              <strong>Use both checks for every action.</strong> Together they reject 11 more wrong repairs
+              than the identity check alone, and no further correct one.
+            </li>
+            <li>
+              <strong>Use strict mode where a wrong repair costs more than a stopped test.</strong> It stops
+              about half of the correct repairs of the 258 cases, so plan time for the review.
+            </li>
+            <li>
+              <strong>Assert the text or business value too.</strong> The same request with another amount, or
+              a panel around a message, can pass both checks.
+            </li>
+            <li>
+              <strong>Review HealGuard’s own heals.</strong> It chose a wrong element in 4 of 92 lookups, and
+              it can leave the row or form (F-19).
+            </li>
+            <li>
+              <strong>Record the baseline again after an intended change</strong> of a label, container or
+              role.
+            </li>
+          </ul>
+          <p class="caption">
+            The 26 messages and panels are invented and kept apart from the 258 cases. The numbers compare
+            settings on these pages and are not a failure rate for other projects.
+            <a
+              href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/WRAPPER_BENCHMARK.md"
+              >Messages and panels</a
+            >
+          </p>
+        </section>
         <section id="versions" aria-labelledby="v-title">
-          <p class="chapter">03 &nbsp; / &nbsp; Offline replay</p>
+          <p class="chapter">04 &nbsp; / &nbsp; Offline replay</p>
           <div class="line">
             <h2 id="v-title">Which verdicts changed in 1.1.0?</h2>
             <div class="tabs" role="group" aria-label="Comparison dataset" hidden>
@@ -2124,7 +2226,7 @@
           </p>
         </section>
         <section id="benchmark" aria-labelledby="b-title">
-          <p class="chapter">04 &nbsp; / &nbsp; HealGuard 1.0.0</p>
+          <p class="chapter">05 &nbsp; / &nbsp; HealGuard 1.0.0</p>
           <h2 id="b-title">What happened in the browser?</h2>
           <p class="intro">
             Each proposal is a replacement for a broken locator. A proposal counts as correct if it still
@@ -2227,7 +2329,7 @@
           </p>
         </section>
         <section id="findings" aria-labelledby="f-title">
-          <p class="chapter">05 &nbsp; / &nbsp; Failure analysis</p>
+          <p class="chapter">06 &nbsp; / &nbsp; Failure analysis</p>
           <div class="line">
             <h2 id="f-title">What the failures taught us</h2>
             <button type="button" class="linkbutton" aria-controls="examples" hidden>Expand all</button>
@@ -2291,7 +2393,7 @@
           </div>
         </section>
         <section id="replication" aria-labelledby="r-title">
-          <p class="chapter">06 &nbsp; / &nbsp; Independent replay</p>
+          <p class="chapter">07 &nbsp; / &nbsp; Independent replay</p>
           <h2 id="r-title">All 18 verdicts matched at the same step</h2>
           <p class="intro">
             The evaluator replayed six journeys with saved proposals and visible review labels. This tested
@@ -2332,7 +2434,7 @@
           </p>
         </section>
         <section id="history" aria-labelledby="h-title">
-          <p class="chapter">07 &nbsp; / &nbsp; History &amp; next steps</p>
+          <p class="chapter">08 &nbsp; / &nbsp; History &amp; next steps</p>
           <h2 id="h-title">From the first benchmark to 1.1.0</h2>
           <dl class="timeline">
             <div>
@@ -2383,6 +2485,16 @@
                 all 92 healing results stayed the same.
               </dd>
             </div>
+            <div>
+              <dt><time datetime="2026-12-30">30 Dec 2026</time>Messages and panels</dt>
+              <dd>
+                <a
+                  href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/WRAPPER_BENCHMARK.md"
+                  >26 invented repairs</a
+                >
+                ran in default and strict mode, in three browsers. Both releases gave the same verdicts.
+              </dd>
+            </div>
           </dl>
           <div class="grid">
             <div class="panel card">
@@ -2394,24 +2506,24 @@
                 only four correct repairs there could have caused one.
               </p>
               <p>
-                On six synthetic pages, the first rule caught 2 of 6 wrong panels and the second all 6. Each
-                also rejected one correct message: a longer text without its heading, and a message with a new
-                Dismiss button. The maintainer decided to add neither rule, so the verdict stays
-                <code>uncertain</code>.
+                On 13 synthetic pages, the first rule caught 4 of 13 wrong panels and the second 8. The second
+                missed all four panels without a control. Each also rejected 2 of 13 correct messages. The
+                maintainer decided to add neither rule, so the verdict stays <code>uncertain</code>.
               </p>
             </div>
             <div class="panel card">
-              <h3>What to test next</h3>
+              <h3>What stays open</h3>
               <p>
-                Panels without any control. Another idea does not work on its own: all six wrong panels
-                contain the message as an element of its own, but a correct message with a Dismiss button can
-                do so too (<a href="https://github.com/SuneetMalhotra/healguard/issues/11">issue #11</a>).
+                Fixes for the message with a Dismiss button (<a href="#f-20">F-20</a>) and for the button
+                outside its row or form (<a href="#f-19">F-19</a>). Both can be checked with the tests of this
+                benchmark once a new release is out.
               </p>
+              <p>How often such changes happen in real projects. Invented pages cannot show that.</p>
             </div>
           </div>
         </section>
         <section id="sources" aria-labelledby="s-title">
-          <p class="chapter">08 &nbsp; / &nbsp; Evidence</p>
+          <p class="chapter">09 &nbsp; / &nbsp; Evidence</p>
           <h2 id="s-title">How to verify the results</h2>
           <div class="grid">
             <div>

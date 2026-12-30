@@ -4,8 +4,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
+- `npm run compare:wrappers` checks a message and the panel around it: 26 invented repairs, HealGuard 1.0.0 and 1.1.0, default
+  and strict mode, three browsers. New are panels without controls and the Dismiss layouts of HealGuard issue #11.
+  CI compares the result with the [reviewed report](docs/WRAPPER_BENCHMARK.md)
+- The version report has a conclusion: which release and which settings let what through
 - The version report shows HealGuard 1.0.0 and 1.1.0 side by side and lists every issue found with its status and reason.
-  Two of them have no benchmark case and are kept as tests on their own pages
+  Two of them are not in the 258 cases and are kept as tests on their own pages
 - `npm run benchmark -- --healguard 1.1.0` runs the complete benchmark with the newer release. `npm run compare:releases` and
   a CI job per browser check the [result](docs/HEALGUARD_1.1.0_BENCHMARK.md)
 - `npm run compare:versions` checks 186 repairs with HealGuard 1.0.0 and 1.1.0 in Chromium. CI compares the result with the
