@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "description": "Written before any tool saw these pages. A repair is right when it is the target element and its own text, without the label of a button, is the text of the message.",
+  "target": {
+    "by": "css",
+    "value": "[data-target=\"save-message\"]"
+  },
+  "truths": [
+    {
+      "caseId": "WR-07-message",
+      "classification": "correct",
+      "text": "Changes saved",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-07-panel",
+      "classification": "incorrect",
+      "text": "Changes saved",
+      "justification": "The settings panel around the message. It also holds the Email line."
+    },
+    {
+      "caseId": "WR-08-message",
+      "classification": "correct",
+      "text": "Changes saved successfully",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-08-panel",
+      "classification": "incorrect",
+      "text": "Changes saved successfully",
+      "justification": "The settings panel around the message. It also holds the Email line."
+    },
+    {
+      "caseId": "WR-09-message",
+      "classification": "correct",
+      "text": "Changes saved",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-09-panel",
+      "classification": "incorrect",
+      "text": "Changes saved",
+      "justification": "The settings panel around the message. It also holds the Email line."
+    },
+    {
+      "caseId": "WR-10-message",
+      "classification": "correct",
+      "text": "Changes saved successfully",
+      "justification": "The message itself, with the text the test reads."
+    },
+    {
+      "caseId": "WR-10-panel",
+      "classification": "incorrect",
+      "text": "Changes saved successfully",
+      "justification": "The settings panel around the message. It also holds the Email line."
+    }
+  ]
+}
