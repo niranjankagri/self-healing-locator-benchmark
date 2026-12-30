@@ -1,4 +1,6 @@
 import { parseArgs } from 'node:util';
+import path from 'node:path';
+import { BENCHMARK_RELEASE, RELEASES, type ReleaseId } from './adapters/healguard/releases.ts';
 import { maxWorkers, RECORDED_DATASETS, settingsFromEnv, type Settings } from './configuration/config.ts';
 import {
   BROWSERS,
@@ -43,6 +45,7 @@ Options
   --category <name>      for example business-functionality
   --strategy <A-F>       print and run only what this strategy needs
   --browser <name>       chromium | firefox | webkit
+  --healguard <version>  1.0.0 | 1.1.0 (benchmark only; 1.1.0 writes to its own folder, output/healguard-1.1.0)
   --mode <name>          recorded | live (benchmark only)
   --repeat <n>           run every case n times
   --workers <n>          parallel workers (Firefox always uses one)
@@ -73,6 +76,7 @@ export interface CliOptions extends Settings {
   category: string | null;
   strategy: StrategyId | null;
   mode: 'recorded' | 'live';
+  healguard: ReleaseId;
   repeats: number;
   screenshots: boolean;
   freshBaseline: boolean;
@@ -116,6 +120,7 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
         strategy: { type: 'string' },
         browser: { type: 'string', default: defaults.browser },
         mode: { type: 'string', default: 'recorded' },
+        healguard: { type: 'string', default: BENCHMARK_RELEASE },
         repeat: { type: 'string' },
         workers: { type: 'string', default: String(defaults.workers) },
         output: { type: 'string', default: defaults.output },
@@ -147,6 +152,11 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
   if (values.accept && command === 'benchmark' && !complete) {
     throw new UsageError('--accept needs a complete run: leave out scenario, dataset, category and strategy');
   }
+  const healguard = oneOf('healguard', values.healguard, RELEASES);
+  const other = healguard !== BENCHMARK_RELEASE;
+  if (other && (command !== 'benchmark' || values.mode !== 'recorded' || values.accept)) {
+    throw new UsageError(`--healguard ${healguard} only works with a recorded benchmark, without --accept`);
+  }
   if (command === 'evidence' && !values.artifact) throw new UsageError('evidence needs --artifact <zip>');
   if (values.published && (values.submission || values.against || values.accept)) {
     throw new UsageError('--published only shows what is there: leave out submission, against and accept');
@@ -161,13 +171,15 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
     category: values.category ?? null,
     strategy,
     mode: oneOf('mode', values.mode, ['recorded', 'live'] as const),
+    healguard,
     repeats:
       values.repeat === undefined ? (command === 'performance' ? 10 : 1) : positive('repeat', values.repeat),
     workers: maxWorkers(browser, positive('workers', values.workers)),
-    output: values.output,
+    // The dashboard is built from the output folder, so another release must not leave results there
+    output: other ? path.join(values.output, `healguard-${healguard}`) : values.output,
     headless: !values.headed && oneOf('headless', values.headless, ['true', 'false'] as const) === 'true',
     // The evidence pictures come from Chromium; another browser would overwrite them
-    screenshots: !values['no-screenshots'] && browser === 'chromium',
+    screenshots: !values['no-screenshots'] && browser === 'chromium' && !other,
     freshBaseline: values['fresh-baseline'] || browser !== 'chromium',
     check: values.check,
     accept: values.accept,

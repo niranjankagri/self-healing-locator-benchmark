@@ -2,13 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import type { Browser, Page } from '@playwright/test';
+import { HealGuardVerifier } from '../adapters/healguard/verifier.ts';
 import { toPlaywright } from '../adapters/healenium/locators.ts';
 import { structuralPath } from '../benchmark/scenario-page.ts';
 import { fromRoot, VIEWPORT } from '../configuration/config.ts';
 import type { IdentityResult, LocatorSpec } from '../models/types.ts';
 import { readJson, sha256Bytes } from '../utilities/files.ts';
 import { CONTROL_SELECTOR, visibleControls } from './controls.ts';
-import { ReleaseGuard } from './packages.ts';
 import type {
   Answer,
   MessageManifest,
@@ -54,13 +54,13 @@ const textWithoutButtons = (element: Element): string => {
 /** One browser page, both releases and one baseline that both read. */
 export class MessageBench {
   private readonly page: Page;
-  private readonly guards: PerRelease<ReleaseGuard>;
+  private readonly guards: PerRelease<HealGuardVerifier>;
   private readonly controlsBefore: number;
   private readonly baseline: { file: string; checksum: string };
 
   private constructor(
     page: Page,
-    guards: PerRelease<ReleaseGuard>,
+    guards: PerRelease<HealGuardVerifier>,
     controlsBefore: number,
     baseline: { file: string; checksum: string },
   ) {
@@ -82,11 +82,13 @@ export class MessageBench {
       baselineFile: file,
       reportFile: path.join(folder, `message-report-${release}.json`),
     });
-    await new ReleaseGuard('1.0.0', { ...options('record'), mode: 'record' }).record(KEY, message);
+    const recorder = new HealGuardVerifier({ ...options('record'), mode: 'record' }, '1.0.0');
+    await recorder.record(KEY, message);
+    recorder.save();
     const controls = await message.evaluate(visibleControls, CONTROL_SELECTOR);
     const guards = {
-      '1.0.0': new ReleaseGuard('1.0.0', { ...options('1.0.0'), mode: 'verify' }),
-      '1.1.0': new ReleaseGuard('1.1.0', { ...options('1.1.0'), mode: 'verify' }),
+      '1.0.0': new HealGuardVerifier({ ...options('1.0.0'), mode: 'verify' }, '1.0.0'),
+      '1.1.0': new HealGuardVerifier({ ...options('1.1.0'), mode: 'verify' }, '1.1.0'),
     };
     const checksum = sha256Bytes(fs.readFileSync(file));
     return new MessageBench(page, guards, controls, { file, checksum });

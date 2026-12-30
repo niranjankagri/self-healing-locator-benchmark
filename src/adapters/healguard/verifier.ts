@@ -1,18 +1,28 @@
 import type { Locator, Page } from '@playwright/test';
-import { captureEffect, compareEffects, FalseHealError, HealGuard } from 'healguard';
-import type { CheckResult, Effect, HealDecision } from 'healguard';
+import type { CheckResult, Effect, Fingerprint, HealDecision, HealGuard } from 'healguard';
 import type { EffectResult, IdentityResult } from '../../models/types.ts';
+import { BENCHMARK_RELEASE, healGuardApi, type ReleaseId } from './releases.ts';
 
 /**
  * Thin wrapper around the published healguard package. It only calls the public API and copies the answers; no
  * verdict is changed, retried or interpreted here.
  */
 export class HealGuardVerifier {
+  readonly release: ReleaseId;
   private readonly guard: HealGuard;
 
   /** Modes are passed explicitly, so HEALGUARD_MODE and HEALGUARD_STRICT in the environment cannot change a run. */
-  constructor(options: { baselineFile: string; reportFile: string; mode: 'record' | 'verify' }) {
-    this.guard = new HealGuard({ ...options, failOnUncertain: false });
+  constructor(
+    options: { baselineFile: string; reportFile: string; mode: 'record' | 'verify' },
+    release: ReleaseId = BENCHMARK_RELEASE,
+  ) {
+    this.release = release;
+    this.guard = new (healGuardApi(release).HealGuard)({ ...options, failOnUncertain: false });
+  }
+
+  /** What the release that recorded the baselines sees now. */
+  static fingerprint(locator: Locator): Promise<Fingerprint> {
+    return healGuardApi(BENCHMARK_RELEASE).HealGuard.fingerprint(locator);
   }
 
   async record(key: string, locator: Locator): Promise<void> {
@@ -29,7 +39,8 @@ export class HealGuardVerifier {
     try {
       return this.toIdentity(await this.guard.check(key, locator, true), false);
     } catch (error) {
-      if (error instanceof FalseHealError) return this.toIdentity(error.result, true);
+      if (error instanceof healGuardApi(this.release).FalseHealError)
+        return this.toIdentity(error.result, true);
       throw error;
     }
   }
@@ -58,8 +69,10 @@ export async function verifyEffect(
   page: Page,
   baseline: Effect | null,
   action: () => Promise<void>,
+  release: ReleaseId = BENCHMARK_RELEASE,
 ): Promise<EffectResult> {
   if (!baseline) return notApplicable();
+  const { captureEffect, compareEffects } = healGuardApi(release);
   try {
     const actual = await captureEffect(page, action);
     const { verdict, reasons } = compareEffects(baseline, actual);
@@ -78,7 +91,7 @@ export async function verifyEffect(
 }
 
 export const recordEffect = (page: Page, action: () => Promise<void>): Promise<Effect> =>
-  captureEffect(page, action);
+  healGuardApi(BENCHMARK_RELEASE).captureEffect(page, action);
 
 export const notApplicable = (): EffectResult => ({
   status: 'not-applicable',
