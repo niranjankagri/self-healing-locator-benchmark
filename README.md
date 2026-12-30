@@ -118,6 +118,9 @@ The complete benchmark with 1.1.0, with effects and healing in Chromium, Firefox
 [Complete run](docs/HEALGUARD_1.1.0_BENCHMARK.md) · [Which release and which settings](docs/VERSION_REPORT.md#conclusion-which-release-and-which-settings) ·
 [All issues found](docs/VERSION_REPORT.md#all-issues-resolved-pending-and-why)
 
+HealGuard can also accept a button outside the recorded row or form. A fix is proposed but not released. On test pages it covers
+named containers, and leaves icon buttons and containers that look alike open. [Lost containers](docs/CONTAINER_LOSS.md)
+
 ## Quick start
 
 Node 24.12 or newer. The commands are the same in PowerShell, on Linux and on macOS.

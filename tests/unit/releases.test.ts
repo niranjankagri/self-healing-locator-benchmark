@@ -329,7 +329,7 @@ describe('version report', () => {
     expect(fromHtml).toEqual(fromMarkdown);
 
     // Every number is used once, and the counts at the top are the counts of the list
-    const ids = Array.from({ length: 20 }, (_, i) => `F-${String(i + 1).padStart(2, '0')}`);
+    const ids = Array.from({ length: 23 }, (_, i) => `F-${String(i + 1).padStart(2, '0')}`);
     expect(fromHtml.map((issue) => issue.id).sort()).toEqual(ids);
     const shown = [...htmlList.matchAll(/<li class="\w+"> ?<strong>(\d+)<\/strong> ([^<]+?) ?<\/li>/g)].map(
       ([, n, status]) => [status, Number(n)],

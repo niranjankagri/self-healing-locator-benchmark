@@ -24,6 +24,8 @@
   is a separate report. No LLM proposer was used in strategy F.
 - The [messages and panels](WRAPPER_BENCHMARK.md) are 26 invented repairs around one message. They show how the modes and rules
   work, not how often such cases happen.
+- The [pages with a lost row or form](CONTAINER_LOSS.md) are invented, and the containers were chosen to find gaps in one fix.
+  The answers of that unreleased fix come from a local run, not from CI.
 - The baseline was recorded once and never updated. A team that records again after an intended change would see
   fewer rejected repairs.
 - Strategy E combines two checks HealGuard offers separately. Another combination gives other numbers.
