@@ -1,0 +1,111 @@
+{
+  "version": "1.0.0",
+  "description": "Synthetic pages: the same message in a settings panel without any control. WR-07 to WR-10 are WR-01 to WR-04 of message-wrappers with a plain line in place of the checkbox. Expected results are in ground-truth.json.",
+  "before": "before.html",
+  "originalLocator": {
+    "by": "css",
+    "value": "#save-result"
+  },
+  "pairs": [
+    {
+      "id": "WR-07",
+      "page": "WR-07.html",
+      "change": "Only the locator changes",
+      "isolates": "A panel without controls alone",
+      "dismiss": null,
+      "proposals": [
+        {
+          "id": "WR-07-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-07-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-08",
+      "page": "WR-08.html",
+      "change": "The message becomes \"Changes saved successfully\"",
+      "isolates": "Added words in a panel without controls",
+      "dismiss": null,
+      "proposals": [
+        {
+          "id": "WR-08-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-08-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-09",
+      "page": "WR-09.html",
+      "change": "The heading above the message is gone",
+      "isolates": "Lost heading in a panel without controls",
+      "dismiss": null,
+      "proposals": [
+        {
+          "id": "WR-09-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-09-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-10",
+      "page": "WR-10.html",
+      "change": "The message gets longer and the heading is gone",
+      "isolates": "Both changes in a panel without controls",
+      "dismiss": null,
+      "proposals": [
+        {
+          "id": "WR-10-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-10-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    }
+  ]
+}

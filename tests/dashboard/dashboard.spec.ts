@@ -238,3 +238,14 @@ test('tc351 the version report compares cohorts and expands case notes @phone', 
   await page.getByRole('link', { name: 'Live dashboard' }).click();
   await expect(dashboard.heading).toContainText('Healed locators');
 });
+
+test('tc404 the printed version report names author and date once, on the first page', async ({ page }) => {
+  await page.goto('/version-report.html');
+  const footer = page.getByRole('contentinfo');
+  const byline = page.locator('.hero .byline');
+  await expect(footer).toContainText('Niranjan Kumar Agri');
+  await page.emulateMedia({ media: 'print' });
+  await expect(footer).toBeHidden();
+  await expect(byline).toContainText('Niranjan Kumar Agri');
+  await expect(byline).toContainText('30 Dec');
+});

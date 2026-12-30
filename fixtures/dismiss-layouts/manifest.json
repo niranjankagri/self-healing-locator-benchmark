@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "description": "Synthetic pages: the message gets a Dismiss button in the layouts of HealGuard issue #11. The first of the four layouts, text directly beside the button, is WR-05 of message-wrappers. Expected results are in ground-truth.json.",
+  "before": "before.html",
+  "originalLocator": {
+    "by": "css",
+    "value": "#save-result"
+  },
+  "pairs": [
+    {
+      "id": "WR-11",
+      "page": "WR-11.html",
+      "change": "Dismiss button, the text in its own div",
+      "isolates": "The text as a block beside the button",
+      "dismiss": "inside",
+      "proposals": [
+        {
+          "id": "WR-11-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-11-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-12",
+      "page": "WR-12.html",
+      "change": "Dismiss button, the text in its own span",
+      "isolates": "No space between the text and the button",
+      "dismiss": "inside",
+      "proposals": [
+        {
+          "id": "WR-12-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-12-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "WR-13",
+      "page": "WR-13.html",
+      "change": "Dismiss button and role=\"alert\" at the same time",
+      "isolates": "A new role together with a new button",
+      "dismiss": "inside",
+      "proposals": [
+        {
+          "id": "WR-13-message",
+          "locator": {
+            "by": "css",
+            "value": ".message"
+          },
+          "source": "synthetic"
+        },
+        {
+          "id": "WR-13-panel",
+          "locator": {
+            "by": "css",
+            "value": ".settings"
+          },
+          "source": "synthetic"
+        }
+      ]
+    }
+  ]
+}

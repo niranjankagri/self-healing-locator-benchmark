@@ -154,7 +154,7 @@ Only 4 right repairs (EXT-062, EXT-071, HLD-007, HLD-027) could have been reject
 | Wrong repairs newly rejected | 2: WR-03-panel, WR-04-panel | 6: WR-01-panel, WR-02-panel, WR-03-panel, WR-04-panel, WR-05-panel, WR-06-panel |
 | Right repairs newly rejected | 1: WR-04-message | 1: WR-05-message |
 
-Every panel here has a control inside, so rule B can see all of them. A box without any control would escape it; these pages do not test that.
+Every panel here has a control inside, so rule B can see all of them. A box without any control would escape it; these pages do not test that; [WR-07 to WR-10](WRAPPER_BENCHMARK.md) do.
 
 Rule B needs the number of controls inside the old element. No baseline has it, so it was counted on the original pages. A control is a visible link, button, field or element with such a role. A baseline recorded by either release cannot answer rule B.
 

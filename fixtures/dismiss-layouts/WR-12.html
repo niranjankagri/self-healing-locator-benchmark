@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Settings</title>
+  </head>
+  <body>
+    <main>
+      <h1>Settings</h1>
+      <div class="settings">
+        <div class="message" data-target="save-message"><span>Changes saved</span><button type="button">Dismiss</button></div>
+        <label><input type="checkbox"> Email</label>
+      </div>
+    </main>
+    <script>
+      document.querySelector('button').addEventListener('click', () => {
+        document.querySelector('[data-target="save-message"]').remove();
+      });
+    </script>
+  </body>
+</html>

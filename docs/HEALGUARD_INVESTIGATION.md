@@ -124,6 +124,9 @@ twelve repairs, made for this question, both have a cost:
 
 In all six pairs, the wrong element contains the message as an element of its own, and the right one does not. Neither rule looks at that. On its own such a check would not work either: in two layouts of [issue #11](https://github.com/SuneetMalhotra/healguard/issues/11) a correct message with a Dismiss button is an element of its own too.
 
+Panels without any control show the blind spot of rule B: it catches none of the four, and rule A two.
+[All 26 repairs, in both modes and three browsers](WRAPPER_BENCHMARK.md)
+
 The maintainer decided to add neither rule, so the verdict stays `uncertain`.
 
 EXT-076 is not one of the 18 original heals, so it plays no part in the [external comparison](EXTERNAL_COMPARISON.md).

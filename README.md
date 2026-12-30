@@ -112,11 +112,11 @@ the page states matched. Both runs rejected three correct repairs and left one o
 
 The benchmark stays on 1.0.0. On the same 186 recorded repairs, 1.1.0 changes two verdicts: the plus button healed to minus is
 now rejected, and the error box that became an alert is no longer rejected but `uncertain`. The login error healed to the whole
-form still passes by default. Two stricter rules for that case were simulated: both catch it, and on synthetic pages each also
-rejects a legitimate message. [Comparison](docs/HEALGUARD_VERSION_COMPARISON.md)
+form still passes by default. Two stricter rules for that case were simulated: both catch it, but on synthetic pages each misses wrong panels and rejects correct messages. [Messages and panels](docs/WRAPPER_BENCHMARK.md) · [Comparison](docs/HEALGUARD_VERSION_COMPARISON.md)
 
 The complete benchmark with 1.1.0, with effects and healing in Chromium, Firefox and WebKit, changes no other verdict.
-[Complete run](docs/HEALGUARD_1.1.0_BENCHMARK.md)
+[Complete run](docs/HEALGUARD_1.1.0_BENCHMARK.md) · [Which release and which settings](docs/VERSION_REPORT.md#conclusion-which-release-and-which-settings) ·
+[All issues found](docs/VERSION_REPORT.md#all-issues-resolved-pending-and-why)
 
 ## Quick start
 

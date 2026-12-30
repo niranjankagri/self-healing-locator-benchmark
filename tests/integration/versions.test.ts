@@ -9,7 +9,7 @@ import { HealGuardVerifier } from '../../src/adapters/healguard/verifier.ts';
 import { launch } from '../../src/benchmark/runner.ts';
 import { collectChecks, countOriginalControls, selectedCases } from '../../src/versions/collect.ts';
 import { CONTROL_SELECTOR, visibleControls } from '../../src/versions/controls.ts';
-import { MessageBench, messageManifest } from '../../src/versions/messages.ts';
+import { MessageBench, messageManifest, messageTruths } from '../../src/versions/messages.ts';
 import { pairChecks } from '../../src/versions/pairs.ts';
 import { RELEASES, type MessageResult, type ReleaseCheck } from '../../src/versions/types.ts';
 
@@ -134,5 +134,35 @@ describe('message and panel pages', () => {
     if (!message || !panel) throw new Error('no proposals');
     const swapped = { ...pair, proposals: [{ ...message, locator: panel.locator }, panel] };
     expect((await bench.run(swapped)).problems.join()).toContain('WR-01-message is labelled correct');
+  });
+});
+
+describe.each(['panels-without-controls', 'dismiss-layouts'] as const)('%s', (set) => {
+  it.each(messageManifest(set).pairs)('tc402 $id: $change; the page proves both labels', async (pair) => {
+    const folder = fs.mkdtempSync(path.join(temp, `${set}-`));
+    const bench = await MessageBench.open(browser, folder, { set });
+    const { results, problems } = await bench.run(pair);
+    await bench.close();
+    expect(problems).toEqual([]);
+    const controls = results.map((r) => r.input.after.controls);
+    expect(controls).toEqual(set === 'panels-without-controls' ? [0, 0] : [1, 2]);
+  });
+
+  it('tc403 strict mode stops the uncertain answers, and the verdicts stay the same', async () => {
+    const [pair] = messageManifest(set).pairs;
+    if (!pair) throw new Error('no pair');
+    const panel = messageTruths(set).truths.find((t) => t.classification === 'incorrect')?.caseId ?? '';
+    const run = async (strict: boolean) => {
+      const folder = fs.mkdtempSync(path.join(temp, `${set}-mode-`));
+      const bench = await MessageBench.open(browser, folder, { set, strict });
+      const answer = await bench.run(pair);
+      await bench.close();
+      return answer;
+    };
+    const [normal, strict] = [await run(false), await run(true)];
+    expect(strict.results).toEqual(normal.results);
+    expect(normal.results.find((r) => r.caseId === panel)?.answers['1.1.0'].verdict).toBe('uncertain');
+    expect(normal.stopped.get(panel)).toEqual({ '1.0.0': false, '1.1.0': false });
+    expect(strict.stopped.get(panel)).toEqual({ '1.0.0': true, '1.1.0': true });
   });
 });

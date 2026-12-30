@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { healGuardApi, RELEASES } from '../../src/adapters/healguard/releases.ts';
 import { launch } from '../../src/benchmark/runner.ts';
 
-// Issues F-19 and F-20 of docs/VERSION_REPORT.md. No benchmark case covers them, so these pages are the evidence.
+// Issues F-19 and F-20 of docs/VERSION_REPORT.md. None of the 258 cases covers them. These pages also test strict mode.
 // A failure with a new release means the report is outdated
 let browser: Browser;
 let page: Page;

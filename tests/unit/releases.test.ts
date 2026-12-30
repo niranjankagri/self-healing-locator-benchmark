@@ -21,6 +21,7 @@ import {
 } from '../../src/versions/benchmark.ts';
 import { REVIEWED } from '../../src/versions/command.ts';
 import type { VersionSummary } from '../../src/versions/summary.ts';
+import { REVIEWED_WRAPPERS, type WrapperSummary } from '../../src/versions/wrappers.ts';
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'bench-releases-'));
 afterAll(() => fs.rmSync(temp, { recursive: true, force: true }));
@@ -243,6 +244,32 @@ describe('version report', () => {
       .replace(/&amp;/g, '&')
       .replace(/[\s`]+/g, '');
 
+  /** The cells of a table, without its header. */
+  const htmlRows = (label: string): string[][] => {
+    const table = html.split(`aria-label="${label}"`)[1]?.split('</table>')[0] ?? '';
+    return [...table.matchAll(/<tr>(.*?)<\/tr>/g)]
+      .map(([, cells = '']) =>
+        [...cells.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(([, c = '']) =>
+          c
+            .split(/<[^>]*>/)
+            .join('')
+            .trim(),
+        ),
+      )
+      .slice(1);
+  };
+  const markdownRows = (heading: string): string[][] =>
+    (markdown.split(heading)[1]?.split('\n## ')[0] ?? '')
+      .split('\n')
+      .filter((line) => line.startsWith('|'))
+      .map((line) =>
+        line
+          .split('|')
+          .slice(1, -1)
+          .map((c) => c.trim()),
+      )
+      .slice(2);
+
   it('tc392 both editions show every stored result of both releases and its change', () => {
     const { chromium } = readJson<BenchmarkComparison>(REVIEWED_BENCHMARK.json);
     if (!chromium) throw new Error('No Chromium results');
@@ -271,29 +298,8 @@ describe('version report', () => {
       return [label, `${before}/${total}`, `${now}/${total}`, change];
     });
 
-    const table = /aria-label="Complete results by release">.*?<\/table>/.exec(html)?.[0] ?? '';
-    const fromHtml = [...table.matchAll(/<tr>(.*?)<\/tr>/g)]
-      .map(([, cells = '']) =>
-        [...cells.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(([, c = '']) =>
-          c
-            .split(/<[^>]*>/)
-            .join('')
-            .trim(),
-        ),
-      )
-      .slice(1);
-    const fromMarkdown = (markdown.split('### Results of both releases')[1]?.split('\n## ')[0] ?? '')
-      .split('\n')
-      .filter((line) => line.startsWith('|'))
-      .map((line) =>
-        line
-          .split('|')
-          .slice(1, -1)
-          .map((c) => c.trim()),
-      )
-      .slice(2);
-    expect(fromHtml).toEqual(expected);
-    expect(fromMarkdown).toEqual(expected);
+    expect(htmlRows('Complete results by release')).toEqual(expected);
+    expect(markdownRows('### Results of both releases')).toEqual(expected);
   });
 
   it('tc393 both editions list the same issues with the same status, answers and reason', () => {
@@ -331,5 +337,41 @@ describe('version report', () => {
     const listed = new Map<string, number>();
     for (const { status } of fromHtml) listed.set(status, (listed.get(status) ?? 0) + 1);
     expect(shown).toEqual([...listed]);
+  });
+
+  it('tc397 the conclusion shows the stored numbers in both editions', () => {
+    const { chromium } = readJson<BenchmarkComparison>(REVIEWED_BENCHMARK.json);
+    if (!chromium) throw new Error('No Chromium results');
+    const recorded = (strategy: 'D' | 'E', strict: boolean) => {
+      const { incorrect, correct } = chromium.strategies[strategy].all['1.1.0'];
+      const passes = (incorrect.accept ?? 0) + (strict ? 0 : (incorrect.uncertain ?? 0));
+      const stops = (correct.reject ?? 0) + (strict ? (correct.uncertain ?? 0) : 0);
+      return [`${passes}/110`, `${stops}/148`];
+    };
+    const wrappers = readJson<WrapperSummary>(REVIEWED_WRAPPERS.json);
+    const { modes, wrong, right } = wrappers.outcomes.all['1.1.0'];
+    const panels = ({ wrongPassed, rightStopped }: typeof modes.default) => [
+      `${wrongPassed}/${wrong.total}`,
+      `${rightStopped}/${right.total}`,
+    ];
+    const withRule = (rule: 'A' | 'B') => {
+      const { wrongCaught, rightRejected } = wrappers.rules[rule].all;
+      return panels({
+        wrongPassed: modes.default.wrongPassed - wrongCaught.length,
+        rightStopped: modes.default.rightStopped + rightRejected.length,
+      });
+    };
+    const expected = [
+      ['258 cases, identity check', ...recorded('D', false)],
+      ['258 cases, identity check, strict mode', ...recorded('D', true)],
+      ['258 cases, identity and effect check', ...recorded('E', false)],
+      ['258 cases, identity and effect check, strict mode', ...recorded('E', true)],
+      ['26 messages and panels', ...panels(modes.default)],
+      ['26 messages and panels, rule A simulated', ...withRule('A')],
+      ['26 messages and panels, rule B simulated', ...withRule('B')],
+      ['26 messages and panels, strict mode', ...panels(modes.strict)],
+    ];
+    expect(htmlRows('What each setting lets through')).toEqual(expected);
+    expect(markdownRows('## Conclusion')).toEqual(expected);
   });
 });
