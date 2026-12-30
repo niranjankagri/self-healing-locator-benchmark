@@ -4,6 +4,8 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
+- `npm run benchmark -- --healguard 1.1.0` runs the complete benchmark with the newer release. `npm run compare:releases` and
+  a CI job per browser check the [result](docs/HEALGUARD_1.1.0_BENCHMARK.md)
 - `npm run compare:versions` checks 186 repairs with HealGuard 1.0.0 and 1.1.0 in Chromium. CI compares the result with the
   [reviewed report](docs/HEALGUARD_VERSION_COMPARISON.md), which also simulates the two rules of HealGuard issue #9
 - [HTML version report](https://niranjankagri.github.io/self-healing-locator-benchmark/version-report.html) linked from the dashboard, with dataset selection, case studies and a print layout.

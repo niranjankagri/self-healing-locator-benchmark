@@ -115,11 +115,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # Repeats show whether an answer is stable
-          - { browser: chromium, repeat: 3 }
-          - { browser: firefox, repeat: 1 }
-          - { browser: webkit, repeat: 1 }
+        # Repeats show whether an answer is stable. Firefox needs one worker and over 20 minutes, so pull requests
+        # leave it to the run on main or one started by hand
+        include: >-
+          ${{ fromJSON(github.event_name == 'pull_request'
+          && '[{"browser":"chromium","repeat":3},{"browser":"webkit","repeat":1}]'
+          || '[{"browser":"chromium","repeat":3},{"browser":"webkit","repeat":1},{"browser":"firefox","repeat":1}]') }}
     env:
       BROWSER: ${{ matrix.browser }}
       REPEAT: ${{ matrix.repeat }}

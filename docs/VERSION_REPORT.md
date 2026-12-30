@@ -27,6 +27,7 @@ and all four datasets are at **1.0.0**. The browser benchmark still pins HealGua
 | 30 Dec 2026 | Independent replay of HealGuard 1.0.0                                              | [PR #16](https://github.com/niranjankagri/self-healing-locator-benchmark/pull/16) published the reviewed comparison. All 18 verdicts and reasons matched on equivalent page states.                                                                                            |
 | 30 Dec 2026 | [HealGuard 1.1.0](https://github.com/SuneetMalhotra/healguard/releases/tag/v1.1.0) | Replaying the saved element fingerprints changed two verdicts. Three other cases had new explanations.                                                                                                                                                                         |
 | 30 Dec 2026 | HealGuard 1.1.0 in the browser                                                     | [Identity checks in Chromium](HEALGUARD_VERSION_COMPARISON.md) on the 186 cases, five repeats. The same two verdicts and three explanations changed as in the replay.                                                                                                          |
+| 30 Dec 2026 | HealGuard 1.1.0 on the complete benchmark                                          | [All 258 cases with effects and healing](HEALGUARD_1.1.0_BENCHMARK.md) in Chromium, Firefox and WebKit. No other verdict changed.                                                                                                                                              |
 
 ## Which cases count
 
@@ -141,8 +142,14 @@ reports the two verdict changes. The release notes credit this benchmark.
 ### The same comparison in the browser
 
 Both npm releases also checked the 186 cases on the same opened pages in Chromium, five times each. The verdict
-changes, the new explanations and the totals are the ones above. Only identity was checked. Action effects, healing,
-timing, Firefox, WebKit and the 72 HEX cases were not run with 1.1.0. [Browser comparison](HEALGUARD_VERSION_COMPARISON.md)
+changes, the new explanations and the totals are the ones above. Only identity was checked. [Browser comparison](HEALGUARD_VERSION_COMPARISON.md)
+
+### The complete benchmark with 1.1.0
+
+A separate run covered all 258 cases with action effects, and HealGuard's own healing on 92 lookups, in Chromium, Firefox
+and WebKit. EXT-076 and EXT-129 are again the only changed verdicts. With identity and effect together, 100 of 110 wrong
+repairs are rejected in every browser (99 with 1.0.0) and 34 of 148 correct ones (35 with 1.0.0). No effect answer changed, and
+every lookup had the same healing result. Durations were not compared. [Complete run](HEALGUARD_1.1.0_BENCHMARK.md)
 
 ### What remains open
 
