@@ -1,0 +1,218 @@
+# Self-healing locator benchmark by version
+
+**Evidence through 30 December 2026**
+
+[Interactive HTML report](https://niranjankagri.github.io/self-healing-locator-benchmark/version-report.html) · [Dashboard](https://niranjankagri.github.io/self-healing-locator-benchmark/) · [Full tables](BENCHMARK_RESULTS.md) · [Independent replay](EXTERNAL_COMPARISON.md)
+
+When a broken locator is repaired, does the test still act on the intended element? On these pages, Healenium
+chose the wrong element for **14 of 90 repairs**. HealGuard 1.0.0 rejected eight of those by inspecting the element.
+Checking the action as well raised that to **12 of 14**. Both strategies also rejected **15 of 76 correct repairs**.
+
+HealGuard 1.1.0 changed two decisions on the saved inputs. It caught a repair that targeted minus instead of plus
+and stopped rejecting a valid error message. Both proposals were hand-written. **All 90 Healenium proposals kept
+their identity verdicts.**
+
+[Version history](#version-history) · [Browser results](#healguard-100-in-the-browser) ·
+[What changed in 1.1.0](#what-changed) · [Open questions](#what-remains-open) · [Reproduction](#evidence-and-reproduction)
+
+## Version history
+
+The benchmark, the applications it tests and the HealGuard package have separate versions. The benchmark package
+and all four datasets are at **1.0.0**. The browser benchmark still pins HealGuard **1.0.0**.
+
+| Date        | Milestone                                                                          | Evidence                                                                                                                                                                                                                                                                       |
+| ----------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 29 Dec 2026 | Benchmark 1.0.0                                                                    | [Published tables](BENCHMARK_RESULTS.md) from [6712cae](https://github.com/niranjankagri/self-healing-locator-benchmark/commit/6712caef748675078ab341e458324a2dbcfed35d) cover six strategies, browser stability and timings.                                                  |
+| 29 Dec 2026 | Preserved comparison                                                               | [PR #15](https://github.com/niranjankagri/self-healing-locator-benchmark/pull/15) preserved the original 18 cases from [run 52470985613](https://github.com/niranjankagri/self-healing-locator-benchmark/actions/runs/52470985613) and added the external comparison workflow. |
+| 30 Dec 2026 | Independent replay of HealGuard 1.0.0                                              | [PR #16](https://github.com/niranjankagri/self-healing-locator-benchmark/pull/16) published the reviewed comparison. All 18 verdicts and reasons matched on equivalent page states.                                                                                            |
+| 30 Dec 2026 | [HealGuard 1.1.0](https://github.com/SuneetMalhotra/healguard/releases/tag/v1.1.0) | Replaying the saved element fingerprints changed two verdicts. Three other cases had new explanations. A fresh browser run with this version is still pending.                                                                                                                 |
+
+## Which cases count
+
+A proposal is a candidate replacement locator. Each case has a separate judgement of whether that candidate serves
+the original business purpose. The benchmark records verdicts before loading those judgements.
+
+| Dataset                   | Source                                                                                                                                                                         | Correct | Wrong | Total |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------: | ----: | ----: |
+| Original, `HLM`           | Healenium proposals from the [Toolbox shop](https://github.com/niranjankagri/healenium-self-healing-tests/tree/3eb32e3e96f61ebe0d763969094b148210be61f2), reviewed by a person |      16 |     2 |    18 |
+| Healenium extended, `HEX` | Healenium produced 72 proposals for 74 Depot lookups. Two lookups had no proposal.                                                                                             |      60 |    12 |    72 |
+| Extended, `EXT`           | Hand-written cases covering changes to layout, labels, accessibility and behaviour                                                                                             |      57 |    77 |   134 |
+| Holdout, `HLD`            | Hand-written cases [frozen before evaluation](../datasets/holdout/FROZEN.json)                                                                                                 |      15 |    19 |    34 |
+| All proposals             | Four datasets                                                                                                                                                                  |     148 |   110 |   258 |
+
+The **90** Healenium proposals span the original and HEX sets. The **186** cases in the
+[upstream comparison](https://github.com/SuneetMalhotra/healguard/pull/8) combine the same 18 with 168 hand-written cases.
+Each of the **258** proposals counts once, regardless of repeats.
+
+## HealGuard 1.0.0 in the browser
+
+### What happens to the 90 Healenium proposals
+
+| Strategy                                | Wrong accepted | Wrong uncertain | Wrong rejected | Correct accepted | Correct uncertain | Correct rejected |
+| --------------------------------------- | -------------: | --------------: | -------------: | ---------------: | ----------------: | ---------------: |
+| A · Use every proposal                  |             14 |               0 |              0 |               76 |                 0 |                0 |
+| B · Require score ≥ 0.5 and lead ≥ 0.05 |              6 |               8 |              0 |               55 |                21 |                0 |
+| D · Check identity                      |              3 |               3 |              8 |               40 |                21 |               15 |
+| E · Check identity and effect           |              1 |               1 |             12 |               40 |                21 |               15 |
+
+Strategy B sends borderline repairs to a person. Strategy C is the human reference for the original 18.
+Strategy E rejects when either check says `different`. A read-only lookup has no action to check.
+
+**Default mode lets uncertain repairs through.** With identity alone, 6 of 14 wrong repairs would continue.
+With the effect check, 2 would continue. Strict mode reduces the second number to 1, but stops 36 of the 76
+correct repairs instead of 15. [How the metrics work](METRICS.md)
+
+**A useful lead for further testing.** Requiring explicit acceptance from both the margin rule and strategy E
+would have passed 31 repairs, all correct. It would also have sent 59 to review, including 45 correct ones.
+This combination was examined after seeing the results. It needs validation on new cases.
+
+**Strategy F asks a different question.** When HealGuard chose its own replacement across 92 lookups, it selected
+42 correct elements and 4 wrong ones, abstained 30 times and rejected 16 candidates. The target was absent in
+2 of those 16 cases. [Per-dataset breakdown](BENCHMARK_RESULTS.md#healguards-own-healing-strategy-f)
+
+### What the failures taught us
+
+![HLM-11 shows the expected torque wrench button and the proposed spirit level button](images/torque-wrench.png)
+
+| Case                                                                                        | What happened                                                                                                                                                             | Implication for tests                                                                                      |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [HLM-11 and EXT-131](WRONG_HEAL_ANALYSIS.md#torque-wrench-hlm-11)                           | Healenium ranked the spirit level above the torque wrench, 0.897 to 0.781. HealGuard rejected the wrong button and also rejected the correct one after its label changed. | Assert the product identity and the action. A score or a rejection alone cannot identify the correct card. |
+| [HLM-06 and EXT-023](WRONG_HEAL_ANALYSIS.md#login-error-hlm-06)                             | A containing panel included the expected error text. The wrong element was `uncertain` and would pass by default.                                                         | Check the message node itself. A text search over the whole form can pass accidentally.                    |
+| HLM-03, HLM-10 and HLM-16                                                                   | The sign-in, sign-out and checkout controls still worked. New wording caused all three original false alarms.                                                             | Review intentional copy changes before accepting new fingerprints.                                         |
+| [EXT-120 and HEX-submit-request](WRONG_HEAL_ANALYSIS.md#same-look-other-function)           | A button still looked like Submit but now initiated payment. The request path exposed the change.                                                                         | Check the business effect of sensitive actions.                                                            |
+| [EXT-122, HLD-032 and HEX-confirm-cash](WRONG_HEAL_ANALYSIS.md#same-endpoint-other-content) | Identity and effect both said `same`. The request body or stored value distinguished the wrong operation.                                                                 | Assert the expected product, amount or workflow step.                                                      |
+
+Across all four datasets, checking effects caught **11 more wrong repairs** than identity alone (99 of 110, up from 88).
+Three wrong repairs were accepted and seven were uncertain. In EXT-096 a click on a hidden checkout button timed out.
+That counts as a failed action, separate from a rejection. In 33 wrong repairs
+the effect still looked the same. The benchmark's own payload check distinguished all 33 on these deterministic pages.
+Three of them also passed identity, as shown in the last row. [Detailed investigation](HEALGUARD_INVESTIGATION.md)
+
+### Independent replay of the original 18
+
+The evaluator replayed six journeys using the recorded proposals. The review labels were visible. This checks
+repeatability of `check()`. Healenium and the effect checks were outside the replay.
+
+| Baseline            | Comparable observations | Unique repairs covered | Matching verdicts |
+| ------------------- | ----------------------: | ---------------------: | ----------------: |
+| Same journey step   |                      38 |                  18/18 |             18/18 |
+| Last recorded state |                      37 |                  17/18 |             17/17 |
+
+Both files contained 42 observations, including two unscored controls. Only **HLM-07**, the basket counter,
+changed verdict between the two runs. Comparing 2 with 2 gave `same`. Using a baseline of 0 against 2 gave
+`different`. That second comparison has no matching reference state for this repair.
+
+**Agreement measures reproducibility.** Both sides rejected only one of the two wrong repairs.
+The other remained uncertain. [Reviewed comparison](EXTERNAL_COMPARISON.md) · [Baseline and controls](EXTERNAL_EVALUATION.md)
+
+## HealGuard 1.1.0 on the same saved inputs
+
+The public `compare()` function from each npm release received identical recorded fingerprints. All 1,290
+observations (258 cases × five Chromium repeats) reproduced the archived 1.0.0 verdict, reasons, kind and score.
+Each version gave a stable answer across repeats. This isolates the comparison logic. Browser capture, action
+effects, healing and performance were not rerun for 1.1.0.
+
+### What changed
+
+| Case                     | Ground truth | 1.0.0     | 1.1.0         | Explanation                                                                                                                                                                  |
+| ------------------------ | ------------ | --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EXT-076                  | Wrong        | uncertain | **different** | Plus and minus used to produce two empty word sets. The [symbol fix](https://github.com/SuneetMalhotra/healguard/pull/5) distinguishes them.                                 |
+| EXT-129                  | Correct      | different | **uncertain** | The correct login message gained `role="alert"`. The [live-region fix](https://github.com/SuneetMalhotra/healguard/pull/8) allows that change, but the heading also changed. |
+| HLM-06, EXT-023, EXT-094 | Wrong        | uncertain | uncertain     | The explanation now warns about a possible enclosing element. In EXT-094 the proposed button is behind a dialog, so the warning alone cannot diagnose the cause.             |
+
+**Why totals alone miss the change.** Across the 186 cases, both versions returned 46 `same`, 36 `uncertain`
+and 104 `different`. The two changed cases moved in opposite directions. Both were in the extended set.
+
+| Identity checks on 186 cases                 | 1.0.0 | 1.1.0 |
+| -------------------------------------------- | ----: | ----: |
+| Wrong repairs rejected                       | 81/98 | 82/98 |
+| Wrong repairs uncertain                      | 13/98 | 12/98 |
+| Wrong repairs explicitly accepted            |  4/98 |  4/98 |
+| Wrong repairs that would continue by default | 17/98 | 16/98 |
+| Correct repairs rejected                     | 23/88 | 22/88 |
+| Correct repairs uncertain                    | 23/88 | 24/88 |
+| Correct repairs explicitly accepted          | 42/88 | 42/88 |
+
+The other 72 proposals kept their verdicts. In total **256 of 258 verdicts were unchanged**. Three of those 256
+had new explanations. The [1.1.0 release review](https://github.com/SuneetMalhotra/healguard/pull/10) also
+reports the two verdict changes. The release notes credit this benchmark.
+
+### What remains open
+
+[HealGuard issue #9](https://github.com/SuneetMalhotra/healguard/issues/9) asks when to reject a larger element
+that contains the original text. The maintainer reported these experiments on the 186 cases.
+
+| Proposed rule                                   | Additional wrong repairs caught | Correct change it could reject                                                   |
+| ----------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------- |
+| A · Extra words and a lost heading or container | 3 — HLM-06, EXT-023, EXT-094    | “Changes saved” expands to “Changes saved successfully” as a heading disappears. |
+| B · Extra words and newly nested controls       | 2 — HLM-06, EXT-023             | A legitimate message gains a Dismiss button.                                     |
+
+Neither rule produced another false alarm on those 186 cases. The two counterexamples fall outside that set.
+The next browser comparison should score each intended message and its surrounding panel separately,
+record whether the control sits inside the message, and keep these new cases outside the historical totals.
+[Upstream notes on page text and renamed fields](https://github.com/SuneetMalhotra/healguard/pull/6) describe
+two further limits.
+
+## Evidence and reproduction
+
+- **Versions.** Healenium Web 3.7.0, backend 4.0.0, selector imitator 1.6, Playwright 1.66.1, Node 24.24.0 and
+  Chromium 161.0.8219.4. See [pinned dependencies and commands](REPRODUCIBILITY.md).
+- **Stability.** In the [1.0.0 browser runs](PERFORMANCE.md#stability), all 258 cases agreed across five Chromium
+  repeats and against Firefox and WebKit. The live run reproduced the 18 original repairs and all 74 Depot lookup outcomes.
+- **Cost.** The [timing study](PERFORMANCE.md) measured a 30.6 ms median identity check. The median action went from
+  49.2 ms to 333.6 ms with effect capture. These timings came from one runner.
+- **Scope.** These are selected cases from two small applications. The holdout was frozen, but the author had read
+  the tool's source. The results cannot estimate a production failure rate. See [limitations](LIMITATIONS.md).
+- **Source.** [Run 52470985613](https://github.com/niranjankagri/self-healing-locator-benchmark/actions/runs/52470985613)
+  at `9d516f2`, artifact `output-chromium`, file `results/recorded-chromium.json`.
+  The [preserved reference](../evaluations/healguard-original-18/reference.json) records the archive checksum and
+  retains the original 18 cases. The [reviewed verdicts](../reports/reviewed/verdicts.json) cover all 258 proposals.
+
+<details>
+<summary>Reproduce the offline comparison without changing the benchmark dependencies</summary>
+
+While the artifact is available, verify it with `npm run evidence -- --artifact output-chromium.zip` from a
+checkout with dependencies installed. Copy `results/recorded-chromium.json` from the archive into an empty
+working directory. Run the following there with Node 24 and Bash. After artifact expiry, a new full run from
+the pinned commit with `npm run benchmark:repeat` can provide fresh inputs. Record its provenance separately.
+
+```bash
+npm init -y
+npm install --ignore-scripts --no-save --package-lock=false hg100@npm:healguard@1.0.0 hg110@npm:healguard@1.1.0 @playwright/test@1.66.1
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { compare as before } from 'hg100';
+import { compare as after } from 'hg110';
+
+const run = JSON.parse(readFileSync('recorded-chromium.json', 'utf8'));
+const fields = ({ verdict, reasons, kind, score }) => [verdict, reasons, kind ?? null, score];
+const pairs = new Map();
+for (const { caseId, repeat, identity } of run.executions) {
+  const { baseline, actual } = identity;
+  const a = fields(before(baseline, actual));
+  const b = fields(after(baseline, actual));
+  assert.deepEqual(a, fields(identity), caseId);
+  const row = pairs.get(caseId) ?? { a, b, repeats: new Set() };
+  assert.deepEqual([a, b], [row.a, row.b], caseId);
+  row.repeats.add(repeat);
+  pairs.set(caseId, row);
+}
+assert.equal(run.executions.length, 1290);
+assert.equal(pairs.size, 258);
+for (const [id, { a, b, repeats }] of pairs) {
+  assert.equal(repeats.size, 5);
+  if (JSON.stringify(a) !== JSON.stringify(b)) {
+    console.log(id, a[0], '->', b[0], a[1], b[1]);
+  }
+}
+JS
+```
+
+</details>
+
+### Updating this report
+
+Update this file and [the HTML edition](version-report.html) together. When the next version is tested, add a dated entry with package versions, dataset versions, run link and scope.
+Keep earlier results intact. Record changed case IDs, explanations, false alarms, missed repairs and unresolved
+questions. Link fresh browser runs separately from fingerprint replays.

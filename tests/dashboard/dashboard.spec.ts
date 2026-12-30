@@ -203,3 +203,34 @@ test('tc214 no section scrolls sideways on a phone @phone', async ({ page }) => 
     expect(overflow, section).toBeLessThanOrEqual(0);
   }
 });
+
+test('tc351 the version report compares cohorts and expands case notes @phone', async ({ page }) => {
+  await dashboard.open();
+  await page.getByRole('link', { name: 'Version report', exact: true }).click();
+  await expect(page).toHaveURL(/\/version-report\.html$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Self-healing locator benchmark');
+  const row = page.getByRole('row', { name: /Wrong repairs rejected/ });
+  for (const [scope, oldCount, newCount] of [
+    ['186 upstream', '81/98', '82/98'],
+    ['90 Healenium', '8/14', '8/14'],
+    ['All 258', '88/110', '89/110'],
+  ] as const) {
+    const button = page.getByRole('button', { name: scope });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(row.getByRole('cell').nth(0)).toHaveText(oldCount);
+    await expect(row.getByRole('cell').nth(1)).toHaveText(newCount);
+  }
+  await page.getByRole('button', { name: 'Expand all' }).click();
+  await expect(page.getByText('Verify where the request goes.')).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole('button', { name: 'Collapse all' }).click();
+  await expect(page.getByText('Verify where the request goes.')).toBeHidden();
+  await page.getByRole('link', { name: 'Live dashboard' }).click();
+  await expect(dashboard.heading).toContainText('Healed locators');
+});

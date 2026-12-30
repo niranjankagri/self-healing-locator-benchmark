@@ -218,6 +218,8 @@ export function buildSite(output: string, site: string): void {
   writeText(path.join(site, 'index.html'), html);
   writeText(path.join(site, 'dashboard.css'), css);
   writeText(path.join(site, 'dashboard.js'), js);
+  // The dated version comparison stays separate from the current run.
+  fs.copyFileSync(fromRoot('docs', 'version-report.html'), path.join(site, 'version-report.html'));
   writeJson(path.join(site, 'data', 'dashboard.json'), data);
   writeJson(path.join(site, 'data', 'summary.json'), summary);
   for (const run of [...Object.values(runs), live]) {
@@ -231,7 +233,11 @@ export function buildSite(output: string, site: string): void {
   writeText(
     path.join(site, 'data', 'report.html'),
     html
-      .replace('<link rel="stylesheet" href="dashboard.css">', () => `<style>${css}</style>`)
+      .replace(
+        'href="version-report.html"',
+        'href="https://niranjankagri.github.io/self-healing-locator-benchmark/version-report.html"',
+      )
+      .replace('<link rel="stylesheet" href="dashboard.css" />', () => `<style>${css}</style>`)
       .replace(
         '<script type="module" src="dashboard.js"></script>',
         () =>
