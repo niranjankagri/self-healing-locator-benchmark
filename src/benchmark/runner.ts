@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as playwright from '@playwright/test';
 import type { Browser } from '@playwright/test';
+import { BENCHMARK_RELEASE, installedVersion, type ReleaseId } from '../adapters/healguard/releases.ts';
 import { HealGuardVerifier } from '../adapters/healguard/verifier.ts';
 import { baselineFiles, recordBaseline, uniqueLookups } from '../baseline/recorder.ts';
 import { datasetFacts, environmentFacts } from '../evidence/manifest.ts';
@@ -39,6 +40,8 @@ export interface RunOptions {
   /** Also run HealGuard's own healing (strategy F). */
   heal: boolean;
   mode: 'recorded' | 'live';
+  /** The release that checks and heals. The baselines always come from the benchmark release. */
+  healguard?: ReleaseId;
   /** Cases from another source than the dataset files, used by live mode. */
   liveCases?: Partial<Record<DatasetName, CaseInput[]>>;
 }
@@ -126,6 +129,8 @@ export async function runBenchmark(options: RunOptions): Promise<RunResults> {
     }
     if (!cases.length) throw new Error('No scenario matches the given filters');
 
+    const environment = environmentFacts();
+    const release = options.healguard ?? BENCHMARK_RELEASE;
     const manifest: Manifest = {
       runId: `${startedAt.toISOString().replace(/[:.]/g, '-')}-${options.browser}`,
       startedAt: startedAt.toISOString(),
@@ -135,7 +140,8 @@ export async function runBenchmark(options: RunOptions): Promise<RunResults> {
       baseline: options.freshBaseline ? 'fresh' : 'committed',
       repeats: options.repeats,
       workers: options.workers,
-      ...environmentFacts(),
+      ...environment,
+      dependencies: { ...environment.dependencies, healguard: installedVersion(release) },
       datasets: options.datasets
         .filter((d) => cases.some((c) => c.dataset === d))
         .map((d) => datasetFacts(d)),
@@ -168,11 +174,14 @@ async function openContext(
     }
     files.push(baseline.fingerprints, baseline.behaviour);
     contexts.push({
-      guard: new HealGuardVerifier({
-        baselineFile: baseline.fingerprints,
-        reportFile: path.join(options.output, 'healguard-report.json'),
-        mode: 'verify',
-      }),
+      guard: new HealGuardVerifier(
+        {
+          baselineFile: baseline.fingerprints,
+          reportFile: path.join(options.output, 'healguard-report.json'),
+          mode: 'verify',
+        },
+        options.healguard,
+      ),
       baselines: readJson<Record<string, LookupBaseline>>(baseline.behaviour),
       browser: options.browser,
     });

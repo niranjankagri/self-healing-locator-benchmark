@@ -1,7 +1,7 @@
 import path from 'node:path';
 import type { Browser } from '@playwright/test';
 import type { Fingerprint } from 'healguard';
-import { firstLine } from '../adapters/healguard/verifier.ts';
+import { firstLine, HealGuardVerifier } from '../adapters/healguard/verifier.ts';
 import { baselineFiles, uniqueLookups } from '../baseline/recorder.ts';
 import { structuralPath } from '../benchmark/scenario-page.ts';
 import { workerPool, type Worker } from '../benchmark/worker.ts';
@@ -10,7 +10,6 @@ import { loadCases } from '../scenarios/loader.ts';
 import { readJson, sha256 } from '../utilities/files.ts';
 import { runPool } from '../utilities/pool.ts';
 import { CONTROL_SELECTOR, visibleControls } from './controls.ts';
-import { ReleaseGuard } from './packages.ts';
 import {
   COMPARED_DATASETS,
   RELEASES,
@@ -43,11 +42,11 @@ async function checkCase(
   { key, scenario }: SelectedCase,
   repeat: number,
   worker: Worker,
-  guards: ReleaseGuard[],
+  guards: HealGuardVerifier[],
 ): Promise<ReleaseCheck[]> {
   // The order alternates, so an influence of the first check on the second would show as unstable repeats
   const order = repeat % 2 ? guards : guards.toReversed();
-  const blank = (guard: ReleaseGuard): ReleaseCheck => ({
+  const blank = (guard: HealGuardVerifier): ReleaseCheck => ({
     ...key,
     release: guard.release,
     repeat,
@@ -105,14 +104,17 @@ export async function collectChecks(
       d,
       RELEASES.map(
         (release) =>
-          new ReleaseGuard(release, {
-            baselineFile: files[d],
-            reportFile: path.join(output, `report-${release}.json`),
-            mode: 'verify',
-          }),
+          new HealGuardVerifier(
+            {
+              baselineFile: files[d],
+              reportFile: path.join(output, `report-${release}.json`),
+              mode: 'verify',
+            },
+            release,
+          ),
       ),
     ]),
-  ) as Record<ComparedDataset, ReleaseGuard[]>;
+  ) as Record<ComparedDataset, HealGuardVerifier[]>;
   const checksums = (): Record<ComparedDataset, string> =>
     Object.fromEntries(COMPARED_DATASETS.map((d) => [d, sha256(files[d])])) as Record<
       ComparedDataset,
@@ -156,7 +158,7 @@ export async function countOriginalControls(
     worker.with(scenario, scenario.releases.original, async (opened) => {
       const element = opened.locate(scenario.originalLocator);
       if ((await element.count()) !== 1) return null;
-      const now = await ReleaseGuard.fingerprint(element);
+      const now = await HealGuardVerifier.fingerprint(element);
       const isRecorded = (['tag', 'role', 'name', 'heading', 'container'] as const).every(
         (field) => now[field] === recorded?.[field],
       );

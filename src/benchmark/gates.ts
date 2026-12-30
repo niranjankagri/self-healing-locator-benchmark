@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { BENCHMARK_RELEASE } from '../adapters/healguard/releases.ts';
 import { fromRoot } from '../configuration/config.ts';
 import type { RunResults } from '../models/types.ts';
 import { healOutcome } from '../reporting/evaluate.ts';
@@ -74,9 +75,11 @@ export function gateProblems(run: RunResults, output: string, screenshots: boole
   return problems;
 }
 
-/** The reviewed verdicts belong to Chromium and the recorded proposals; other runs are compared in the report. */
+/** The reviewed verdicts belong to Chromium, the recorded proposals and one release; other runs are compared in reports. */
 export function reviewProblems(run: RunResults): string[] {
-  if (run.manifest.mode !== 'recorded' || run.manifest.browser.name !== 'chromium') return [];
+  const { mode, browser, dependencies } = run.manifest;
+  if (mode !== 'recorded' || browser.name !== 'chromium') return [];
+  if (dependencies.healguard !== BENCHMARK_RELEASE) return [];
   if (!fs.existsSync(REVIEWED_VERDICTS)) return ['reports/reviewed/verdicts.json is missing'];
   return verdictChanges(readJson<ReviewedVerdicts>(REVIEWED_VERDICTS), verdictsOf(run));
 }

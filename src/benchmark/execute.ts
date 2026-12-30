@@ -71,7 +71,7 @@ export async function executeCase(
       let effect: EffectResult = notApplicable();
       result.observation = await opened.observe(proposed, async () => {
         const effectStart = performance.now();
-        effect = await verifyEffect(opened.page, baseline.effect, () => opened.act(proposed));
+        effect = await verifyEffect(opened.page, baseline.effect, () => opened.act(proposed), guard.release);
         result.timings.effectMs = baseline.effect ? performance.now() - effectStart : 0;
         if (effect.status === 'action-failed') throw new Error(effect.error ?? 'action failed');
       });

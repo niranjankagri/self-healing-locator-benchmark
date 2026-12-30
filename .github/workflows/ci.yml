@@ -108,6 +108,43 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  releases:
+    name: HealGuard 1.1.0 benchmark (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Repeats show whether an answer is stable. Firefox needs one worker and over 20 minutes, so pull requests
+        # leave it to the run on main or one started by hand
+        include: >-
+          ${{ fromJSON(github.event_name == 'pull_request'
+          && '[{"browser":"chromium","repeat":3},{"browser":"webkit","repeat":1}]'
+          || '[{"browser":"chromium","repeat":3},{"browser":"webkit","repeat":1},{"browser":"firefox","repeat":1}]') }}
+    env:
+      BROWSER: ${{ matrix.browser }}
+      REPEAT: ${{ matrix.repeat }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          browsers: ${{ matrix.browser }}
+      - name: Complete benchmark with 1.0.0
+        run: npm run --silent benchmark -- --browser "$BROWSER" --repeat "$REPEAT" --no-screenshots
+      - name: Complete benchmark with 1.1.0
+        run: npm run --silent benchmark -- --browser "$BROWSER" --repeat "$REPEAT" --healguard 1.1.0
+      - name: Both releases against the reviewed report
+        run: |
+          set -o pipefail
+          npm run --silent compare:releases -- --browser "$BROWSER" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: releases-${{ matrix.browser }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
+
   harness:
     name: Java harness compiles
     runs-on: ubuntu-latest

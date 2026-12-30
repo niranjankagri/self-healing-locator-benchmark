@@ -5,11 +5,11 @@ import type { Browser } from '@playwright/test';
 import { FalseHealError } from 'healguard';
 import { FalseHealError as FalseHealError110 } from 'healguard-v110';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { HealGuardVerifier } from '../../src/adapters/healguard/verifier.ts';
 import { launch } from '../../src/benchmark/runner.ts';
 import { collectChecks, countOriginalControls, selectedCases } from '../../src/versions/collect.ts';
 import { CONTROL_SELECTOR, visibleControls } from '../../src/versions/controls.ts';
 import { MessageBench, messageManifest } from '../../src/versions/messages.ts';
-import { ReleaseGuard } from '../../src/versions/packages.ts';
 import { pairChecks } from '../../src/versions/pairs.ts';
 import { RELEASES, type MessageResult, type ReleaseCheck } from '../../src/versions/types.ts';
 
@@ -73,10 +73,12 @@ describe('two HealGuard releases in Chromium', () => {
     const baselineFile = path.join(temp, 'own-error.json');
     const options = { baselineFile, reportFile: path.join(temp, 'own-error-report.json') };
     await page.setContent('<button>Save</button>');
-    await new ReleaseGuard('1.0.0', { ...options, mode: 'record' }).record('save', page.locator('button'));
+    const recorder = new HealGuardVerifier({ ...options, mode: 'record' });
+    await recorder.record('save', page.locator('button'));
+    recorder.save();
     await page.setContent('<button>Delete</button>');
     for (const release of RELEASES) {
-      const guard = new ReleaseGuard(release, { ...options, mode: 'verify' });
+      const guard = new HealGuardVerifier({ ...options, mode: 'verify' }, release);
       expect(await guard.check('save', page.locator('button'))).toMatchObject({
         verdict: 'different',
         threw: true,

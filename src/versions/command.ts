@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { installedVersion } from '../adapters/healguard/releases.ts';
 import { launch } from '../benchmark/runner.ts';
 import { REVIEWED_VERDICTS, type ReviewedVerdicts } from '../benchmark/gates.ts';
 import { fromRoot } from '../configuration/config.ts';
@@ -10,7 +11,6 @@ import { readJson, sha256, writeJson, writeText } from '../utilities/files.ts';
 import { collectChecks, countOriginalControls, lookupKey, selectedCases } from './collect.ts';
 import { CONTROL_SELECTOR } from './controls.ts';
 import { MessageBench, messageChecksum, messageManifest, messageTruths } from './messages.ts';
-import { installedVersion } from './packages.ts';
 import { pairChecks, reviewedProblems } from './pairs.ts';
 import { versionMarkdown } from './report.ts';
 import { summarise, type VersionSummary } from './summary.ts';

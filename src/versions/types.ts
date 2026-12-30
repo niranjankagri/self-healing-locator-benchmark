@@ -1,8 +1,7 @@
+import type { PerRelease, ReleaseId } from '../adapters/healguard/releases.ts';
 import type { Classification, DatasetName, IdentityResult, LocatorSpec, Verdict } from '../models/types.ts';
 
-export const RELEASES = ['1.0.0', '1.1.0'] as const;
-export type ReleaseId = (typeof RELEASES)[number];
-export type PerRelease<T> = Record<ReleaseId, T>;
+export { RELEASES, type PerRelease, type ReleaseId } from '../adapters/healguard/releases.ts';
 
 /** Healenium's 72 own heals on the benchmark pages stay out: they repeat lookups of the extended and holdout sets. */
 export const COMPARED_DATASETS = ['original', 'extended', 'holdout'] as const satisfies DatasetName[];

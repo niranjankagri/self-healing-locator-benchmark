@@ -20,7 +20,8 @@
 
 ## HealGuard
 
-- Only version 1.0.0, with its default settings. No LLM proposer was used in strategy F.
+- The published results are for version 1.0.0, with its default settings. [1.1.0 on the same cases](HEALGUARD_1.1.0_BENCHMARK.md)
+  is a separate report. No LLM proposer was used in strategy F.
 - The baseline was recorded once and never updated. A team that records again after an intended change would see
   fewer rejected repairs.
 - Strategy E combines two checks HealGuard offers separately. Another combination gives other numbers.

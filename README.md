@@ -115,6 +115,9 @@ now rejected, and the error box that became an alert is no longer rejected but `
 form still passes by default. Two stricter rules for that case were simulated: both catch it, and on synthetic pages each also
 rejects a legitimate message. [Comparison](docs/HEALGUARD_VERSION_COMPARISON.md)
 
+The complete benchmark with 1.1.0, with effects and healing in Chromium, Firefox and WebKit, changes no other verdict.
+[Complete run](docs/HEALGUARD_1.1.0_BENCHMARK.md)
+
 ## Quick start
 
 Node 24.12 or newer. The commands are the same in PowerShell, on Linux and on macOS.
@@ -147,7 +150,7 @@ and Chrome. All commands and options: [Reproducibility](docs/REPRODUCIBILITY.md)
 
 [Version history and findings](docs/VERSION_REPORT.md) · [Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOLOGY.md) · [Datasets](docs/DATASET.md) ·
 [Metrics](docs/METRICS.md) · [Results](docs/BENCHMARK_RESULTS.md) · [Wrong heals](docs/WRONG_HEAL_ANALYSIS.md) ·
-[Single cases](docs/HEALGUARD_INVESTIGATION.md) · [HealGuard 1.1.0](docs/HEALGUARD_VERSION_COMPARISON.md) · [External evaluation](docs/EXTERNAL_EVALUATION.md) ·
+[Single cases](docs/HEALGUARD_INVESTIGATION.md) · [HealGuard 1.1.0](docs/HEALGUARD_VERSION_COMPARISON.md) · [1.1.0 on the complete benchmark](docs/HEALGUARD_1.1.0_BENCHMARK.md) · [External evaluation](docs/EXTERNAL_EVALUATION.md) ·
 [Performance](docs/PERFORMANCE.md) · [Reproducibility](docs/REPRODUCIBILITY.md) ·
 [Limitations](docs/LIMITATIONS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md)
 
