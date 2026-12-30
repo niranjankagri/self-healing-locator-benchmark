@@ -115,7 +115,7 @@ text and tag is not rejected for the new role any more. Both releases were run o
 ### The open question: when is a box around the message a wrong heal?
 
 [Issue #9](https://github.com/SuneetMalhotra/healguard/issues/9) proposes two rules that would turn such an `uncertain` into
-`different`. Simulated on the recorded repairs, both catch HLM-06 and reject no right one. On twelve synthetic pages made for this
+`different`. Simulated on the recorded repairs, both catch HLM-06 and reject no right one. On six synthetic pages with twelve repairs made for this
 question, both have a cost:
 
 - **A, the heading or container is gone,** also rejects a message that was reworded on a page that lost its heading (WR-04). It

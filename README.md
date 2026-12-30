@@ -112,8 +112,8 @@ the page states matched. Both runs rejected three correct repairs and left one o
 
 The benchmark stays on 1.0.0. On the same 186 recorded repairs, 1.1.0 changes two verdicts: the plus button healed to minus is
 now rejected, and the error box that became an alert is no longer rejected but `uncertain`. The login error healed to the whole
-form still passes by default. Two stricter rules for that case were simulated: both catch it, and each rejects a legitimate
-message too. [Comparison](docs/HEALGUARD_VERSION_COMPARISON.md)
+form still passes by default. Two stricter rules for that case were simulated: both catch it, and on synthetic pages each also
+rejects a legitimate message. [Comparison](docs/HEALGUARD_VERSION_COMPARISON.md)
 
 ## Quick start
 
