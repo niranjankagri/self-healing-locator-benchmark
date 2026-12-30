@@ -8,6 +8,7 @@ import { reviewProblems } from '../../src/benchmark/gates.ts';
 import { parseCli } from '../../src/cli-options.ts';
 import { fromRoot } from '../../src/configuration/config.ts';
 import type { BrowserName, Execution, HealExecution, RunResults, Verdict } from '../../src/models/types.ts';
+import type { HealOutcome } from '../../src/reporting/evaluate.ts';
 import { loadCases, loadTruths } from '../../src/scenarios/loader.ts';
 import { readJson, writeJson } from '../../src/utilities/files.ts';
 import { compareReleases, REVIEWED_BENCHMARK, runFile } from '../../src/versions/benchmark-command.ts';
@@ -242,52 +243,90 @@ describe('version report', () => {
       .replace(/&amp;/g, '&')
       .replace(/[\s`]+/g, '');
 
-  it('tc392 both editions show the stored results of both releases', () => {
+  it('tc392 both editions show every stored result of both releases and its change', () => {
     const { chromium } = readJson<BenchmarkComparison>(REVIEWED_BENCHMARK.json);
     if (!chromium) throw new Error('No Chromium results');
-    const counts = (release: ReleaseId) => {
+    const counts = (release: ReleaseId): [string, number, number][] => {
       const { incorrect, correct } = chromium.strategies.E.all[release];
+      const heals = chromium.heals[release];
+      const healed = (...outcomes: HealOutcome[]) => outcomes.reduce((sum, o) => sum + (heals[o] ?? 0), 0);
       return [
-        ['Wrong repairs rejected', `${incorrect.reject}/110`],
-        ['Wrong repairs uncertain', `${incorrect.uncertain}/110`],
-        ['Wrong repairs accepted', `${incorrect.accept}/110`],
-        ['Correct repairs rejected', `${correct.reject}/148`],
-        ['Correct repairs uncertain', `${correct.uncertain}/148`],
-        ['Correct repairs accepted', `${correct.accept}/148`],
+        ['Wrong repairs rejected', incorrect.reject ?? 0, 110],
+        ['Wrong repairs uncertain', incorrect.uncertain ?? 0, 110],
+        ['Wrong repairs accepted', incorrect.accept ?? 0, 110],
+        ['Wrong repairs, action failed', incorrect.failed ?? 0, 110],
+        ['Correct repairs rejected', correct.reject ?? 0, 148],
+        ['Correct repairs uncertain', correct.uncertain ?? 0, 148],
+        ['Correct repairs accepted', correct.accept ?? 0, 148],
+        ['Own healing: right element', healed('accepted-right'), 92],
+        ['Own healing: wrong element', healed('accepted-wrong'), 92],
+        ['Own healing: left to a person', healed('abstained'), 92],
+        ['Own healing: rejected', healed('rejected-target-present', 'rejected-target-gone'), 92],
       ];
     };
     const after = counts('1.1.0');
-    counts('1.0.0').forEach(([label, before], i) => {
-      expect(markdown).toContain(`| ${label} | ${before} | ${after[i]?.[1]} |`);
-      expect(html.replace(/> </g, '><')).toContain(
-        `<th scope="row">${label}</th><td>${before}</td><td>${after[i]?.[1]}</td>`,
-      );
+    const expected = counts('1.0.0').map(([label, before, total], i) => {
+      const now = after[i]?.[1] ?? NaN;
+      const change = now === before ? '0' : `${now > before ? '+' : '−'}${Math.abs(now - before)}`;
+      return [label, `${before}/${total}`, `${now}/${total}`, change];
     });
+
+    const table = /aria-label="Complete results by release">.*?<\/table>/.exec(html)?.[0] ?? '';
+    const fromHtml = [...table.matchAll(/<tr>(.*?)<\/tr>/g)]
+      .map(([, cells = '']) =>
+        [...cells.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(([, c = '']) =>
+          c.replace(/<[^>]+>/g, '').trim(),
+        ),
+      )
+      .slice(1);
+    const fromMarkdown = (markdown.split('### Results of both releases')[1]?.split('\n## ')[0] ?? '')
+      .split('\n')
+      .filter((line) => line.startsWith('|'))
+      .map((line) =>
+        line
+          .split('|')
+          .slice(1, -1)
+          .map((c) => c.trim()),
+      )
+      .slice(2);
+    expect(fromHtml).toEqual(expected);
+    expect(fromMarkdown).toEqual(expected);
   });
 
-  it('tc393 both editions list the same issues with the same status and reason', () => {
-    const fromHtml = [...html.matchAll(/<article id="f-\d+">.*?<\/article>/g)].map(([a]) =>
-      plain(a.replace(/<dt>.*?<\/dt>/g, '')),
+  it('tc393 both editions list the same issues with the same status, answers and reason', () => {
+    const htmlList = html.slice(html.indexOf('id="issues"'), html.indexOf('id="versions"'));
+    const fromHtml = [
+      ...htmlList.matchAll(/<h3 class="sub-title">(.*?)<\/h3>(.*?)(?=<h3|<\/section>)/g),
+    ].flatMap(([, status = '', list = '']) =>
+      [...list.matchAll(/<article id="(f-\d+)">(.*?)<\/article>/g)].map(([, id = '', body = '']) => ({
+        id: id.toUpperCase(),
+        status,
+        text: plain(body.replace(/<dt>.*?<\/dt>/g, '')),
+      })),
     );
-    const fromMarkdown = markdown
-      .split('\n')
-      .filter((line) => /^\| F-\d+ \|/.test(line))
-      .map((line) => plain(line.replace(/\|/g, ' ')));
-    expect(fromHtml.length).toBe(20);
+    const fromMarkdown = (markdown.split('## All issues')[1]?.split('\n## ')[0] ?? '')
+      .split('\n### ')
+      .slice(1)
+      .flatMap((part) => {
+        const [status = '', ...lines] = part.split('\n');
+        return lines
+          .filter((line) => /^\| F-\d+ \|/.test(line))
+          .map((line) => ({
+            id: /F-\d+/.exec(line)?.[0],
+            status,
+            text: plain(line.replace(/\|/g, ' ')),
+          }));
+      });
     expect(fromHtml).toEqual(fromMarkdown);
-    const section = (text: string, title: string) => text.indexOf(title);
-    for (const text of [
-      html.slice(html.indexOf('id="issues"')),
-      markdown.slice(markdown.indexOf('## All issues')),
-    ]) {
-      const order = [
-        'Resolved in 1.1.0',
-        'Partly resolved',
-        'Pending',
-        'Works as designed',
-        'Outside HealGuard',
-      ].map((t) => section(text, t));
-      expect(order).toEqual([...order].sort((a, b) => a - b));
-    }
+
+    // Every number is used once, and the counts at the top are the counts of the list
+    const ids = Array.from({ length: 20 }, (_, i) => `F-${String(i + 1).padStart(2, '0')}`);
+    expect(fromHtml.map((issue) => issue.id).sort()).toEqual(ids);
+    const shown = [...htmlList.matchAll(/<li class="\w+"> ?<strong>(\d+)<\/strong> ([^<]+?) ?<\/li>/g)].map(
+      ([, n, status]) => [status, Number(n)],
+    );
+    const listed = new Map<string, number>();
+    for (const { status } of fromHtml) listed.set(status, (listed.get(status) ?? 0) + 1);
+    expect(shown).toEqual([...listed]);
   });
 });

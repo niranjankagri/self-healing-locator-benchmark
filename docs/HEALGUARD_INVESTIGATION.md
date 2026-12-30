@@ -112,7 +112,7 @@ text and tag is not rejected for the new role any more. Both releases were run o
   heading changed too.
 - **HLM-06** stays `uncertain`, with a reason that names a possible container.
 
-### The open question: when is a box around the message a wrong heal?
+### When is a box around the message a wrong heal?
 
 [Issue #9](https://github.com/SuneetMalhotra/healguard/issues/9) proposes two rules that would turn such an `uncertain` into
 `different`. Simulated on the recorded repairs, both catch HLM-06 and reject no right one, but only four right ones could have been rejected. On six synthetic pages with
@@ -122,7 +122,8 @@ twelve repairs, made for this question, both have a cost:
   misses a box that is still under the old heading.
 - **B, there are controls inside now,** catches every box of these pages, and also rejects a message that got a Dismiss button (WR-05).
 
-In all six pairs, the wrong element contains the message as an element of its own, and the right one does not. Neither rule looks at that.
-Six invented pages do not show that such a check would work in general.
+In all six pairs, the wrong element contains the message as an element of its own, and the right one does not. Neither rule looks at that. On its own such a check would not work either: in two layouts of [issue #11](https://github.com/SuneetMalhotra/healguard/issues/11) a correct message with a Dismiss button is an element of its own too.
+
+The maintainer decided to add neither rule, so the verdict stays `uncertain`.
 
 EXT-076 is not one of the 18 original heals, so it plays no part in the [external comparison](EXTERNAL_COMPARISON.md).

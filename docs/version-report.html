@@ -1167,7 +1167,15 @@
           font-size: 8pt;
         }
         footer {
-          padding: 12pt 0;
+          padding: 4pt 0 0;
+          break-before: avoid;
+        }
+        #sources {
+          padding-bottom: 4pt;
+        }
+        /* Longer than a page, so it may only break between two issues */
+        .issues {
+          break-inside: auto;
         }
       }
     </style>
@@ -1512,7 +1520,7 @@
               <div>
                 <span class="id">F-03</span>
                 <h4>A box around the message passes for the message</h4>
-                <p class="kind">Open question</p>
+                <p class="kind">Limit</p>
                 <p class="cases">HLM-06, EXT-023, EXT-094</p>
               </div>
               <dl>
@@ -1527,11 +1535,11 @@
                 <div class="why">
                   <dt>Reason</dt>
                   <dd>
-                    The explanation improved, the verdict did not.
-                    <a href="https://github.com/SuneetMalhotra/healguard/issues/9">Issue #9</a> is open: both
-                    proposed rules catch more wrong boxes, but each also rejected a correct message on our
-                    synthetic pages. The effect check rejects EXT-094; the other two only read text, so there
-                    is no action to check.
+                    The explanation improved, the verdict stays <code>uncertain</code>. The maintainer decided
+                    to add neither proposed rule: on our synthetic pages, rule A rejects the correct message
+                    in WR-04 and rule B the one in WR-05. The rules are described in
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/9">issue #9</a>. The effect
+                    check rejects EXT-094; the other two only read text, so there is no action to check.
                   </dd>
                 </div>
               </dl>
@@ -1542,9 +1550,9 @@
             <article id="f-19">
               <div>
                 <span class="id">F-19</span>
-                <h4>A button outside the row or form passes as the same</h4>
+                <h4>Loss of container context can cause a false heal</h4>
                 <p class="kind">Defect</p>
-                <p class="cases">No benchmark case, own test page</p>
+                <p class="cases">No benchmark case, own test pages</p>
               </div>
               <dl>
                 <div>
@@ -1558,10 +1566,11 @@
                 <div class="why">
                   <dt>Reason</dt>
                   <dd>
-                    HealGuard compares the row or container only when both elements have one. With Bob’s row
-                    gone, <code>heal()</code> accepts a “Delete” button outside the table. Strict mode does
-                    not help, because the verdict is <code>same</code>. The “Delete” button in another user’s
-                    row is rejected. Not reported upstream yet.
+                    When the original element belongs to a specific row or form, HealGuard can accept a
+                    matching button outside that container. After Bob’s row is removed,
+                    <code>heal()</code> accepts an unrelated “Delete” button outside the table. The same
+                    happens with forms. Strict mode does not prevent this because the identity verdict is
+                    <code>same</code>. No matching upstream issue was found as of 30 December 2026.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/tests/integration/known-issues.test.ts"
                       >Test</a
@@ -1575,7 +1584,9 @@
                 <span class="id">F-20</span>
                 <h4>A message that gains a Dismiss button can be rejected</h4>
                 <p class="kind">False alarm</p>
-                <p class="cases">Found by the maintainer</p>
+                <p class="cases">
+                  Found by the maintainer, after our suggestion to test a message with a Dismiss button
+                </p>
               </div>
               <dl>
                 <div>
@@ -1591,9 +1602,9 @@
                   <dd>
                     With the text in a span, HealGuard reads “saveddismiss” as one word. A new alert role is
                     accepted since 1.1.0, but only if the name stays the same, and the button changes it.
-                    <a href="https://github.com/SuneetMalhotra/healguard/issues/11">Issue #11</a> is open: a
-                    fix could change recorded baselines, so the maintainer wants to measure first. We get the
-                    same verdicts.
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/11">Issue #11</a> is open and
+                    names our suggestion as the starting point. A fix could change recorded baselines, so the
+                    maintainer wants to measure first. We get the same verdicts.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/tests/integration/known-issues.test.ts"
                       >Test</a
@@ -1807,9 +1818,9 @@
                   <dt>Reason</dt>
                   <dd>
                     18 controls have a new label, 8 a new container, 6 another element type or role, and 2
-                    lost their name. A softer rule would let wrong repairs in: of 45 repairs rejected for a
-                    new name under the same heading, 39 were wrong. Record the baseline again after an
-                    intended change.
+                    lost their name. A softer rule would let wrong repairs in: 1.1.0 rejects 46 repairs for a
+                    new name under the same heading, and 40 of them are wrong (1.0.0: 39 of 45). Record the
+                    baseline again after an intended change.
                   </dd>
                 </div>
               </dl>
@@ -2385,14 +2396,16 @@
               <p>
                 On six synthetic pages, the first rule caught 2 of 6 wrong panels and the second all 6. Each
                 also rejected one correct message: a longer text without its heading, and a message with a new
-                Dismiss button.
+                Dismiss button. The maintainer decided to add neither rule, so the verdict stays
+                <code>uncertain</code>.
               </p>
             </div>
             <div class="panel card">
               <h3>What to test next</h3>
               <p>
-                Check whether the proposed element still contains the message as an element of its own. That
-                was true for all six wrong panels and no correct message. Try panels without any control.
+                Panels without any control. Another idea does not work on its own: all six wrong panels
+                contain the message as an element of its own, but a correct message with a Dismiss button can
+                do so too (<a href="https://github.com/SuneetMalhotra/healguard/issues/11">issue #11</a>).
               </p>
             </div>
           </div>

@@ -26,16 +26,22 @@ const row = (user: string, id = '') =>
 const users = (rows: string, after = '') => `<h1>Users</h1><table>${rows}</table>${after}`;
 const message = (html: string) => `<h2>Settings</h2>${html}`;
 
-describe.each(RELEASES)('known issues of HealGuard %s', (release) => {
+const form = (user: string, id = '') =>
+  `<form aria-label="${user}"><input aria-label="Role"><button type="button" ${id && `id="${id}"`}>Delete</button></form>`;
+const forms = (all: string, after = '') => `<h1>Users</h1>${all}${after}`;
+
+const SETUPS = RELEASES.flatMap((release) => [false, true].map((strict) => ({ release, strict })));
+
+describe.each(SETUPS)('known issues of HealGuard $release, strict mode: $strict', ({ release, strict }) => {
   const { HealGuard, FalseHealError } = healGuardApi(release);
   type Guard = InstanceType<typeof HealGuard>;
 
-  /** The verdict on `#healed`. A `different` element is thrown, every other verdict is returned. */
+  /** The verdict on `#healed`. HealGuard throws `different`, and in strict mode `uncertain` too. */
   async function verdictOf(guard: Guard, key: string) {
     try {
       return (await guard.check(key, page.locator('#healed'), true)).verdict;
     } catch (error) {
-      if (error instanceof FalseHealError) return 'different';
+      if (error instanceof FalseHealError) return error.result.verdict;
       throw error;
     }
   }
@@ -51,28 +57,33 @@ describe.each(RELEASES)('known issues of HealGuard %s', (release) => {
     const recorder = new HealGuard({ ...files, mode: 'record' });
     await recorder.check(key, page.locator('#target'));
     recorder.flush();
-    return new HealGuard({ ...files, mode: 'verify' });
+    return new HealGuard({ ...files, mode: 'verify', failOnUncertain: strict });
   }
 
-  const before = users(row('Alice') + row('Bob', 'target'));
+  describe.each([
+    { container: 'row', part: row, whole: users },
+    { container: 'form', part: form, whole: forms },
+  ])('$container', ({ part, whole }) => {
+    const before = whole(part('Alice') + part('Bob', 'target'));
 
-  it('tc394 a button outside the row is verified as the one in the row', async () => {
-    const guard = await recorded('delete-bob', before);
+    it('tc394 a button outside the container is verified as the one inside', async () => {
+      const guard = await recorded('delete-bob', before);
 
-    await page.setContent(users(row('Alice') + row('Bob'), '<button id="healed">Delete</button>'));
-    expect(await verdictOf(guard, 'delete-bob')).toBe('same');
+      await page.setContent(whole(part('Alice') + part('Bob'), '<button id="healed">Delete</button>'));
+      expect(await verdictOf(guard, 'delete-bob')).toBe('same');
 
-    // The control: the same button in the row of another user is noticed
-    await page.setContent(users(row('Alice', 'healed') + row('Bob')));
-    expect(await verdictOf(guard, 'delete-bob')).toBe('different');
-  });
+      // The control: the same button in the container of another user is noticed
+      await page.setContent(whole(part('Alice', 'healed') + part('Bob')));
+      expect(await verdictOf(guard, 'delete-bob')).toBe('different');
+    });
 
-  it('tc395 own healing accepts a button outside the table when the row is gone', async () => {
-    const guard = await recorded('delete-bob', before);
-    await page.setContent(users(row('Alice'), '<button id="other">Delete</button>'));
-    const decision = await guard.heal(page, 'delete-bob', { ledgerFile: null });
-    expect(decision.status).toBe('accepted');
-    expect(await page.locator(decision.selector ?? 'none').getAttribute('id')).toBe('other');
+    it('tc395 own healing accepts a button outside when the container is gone', async () => {
+      const guard = await recorded('delete-bob', before);
+      await page.setContent(whole(part('Alice'), '<button id="other">Delete</button>'));
+      const decision = await guard.heal(page, 'delete-bob', { ledgerFile: null });
+      expect(decision.status).toBe('accepted');
+      expect(await page.locator(decision.selector ?? 'none').getAttribute('id')).toBe('other');
+    });
   });
 
   it.each([
