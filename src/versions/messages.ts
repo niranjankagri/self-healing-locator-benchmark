@@ -19,20 +19,27 @@ import type {
   RuleInput,
 } from './types.ts';
 
-const FOLDER = fromRoot('fixtures', 'message-wrappers');
+/** Folders in fixtures/. The first set was published with the version comparison and never changes. */
+export const MESSAGE_SETS = ['message-wrappers', 'panels-without-controls', 'dismiss-layouts'] as const;
+export type MessageSet = (typeof MESSAGE_SETS)[number];
+
+const PUBLISHED: MessageSet = 'message-wrappers';
 const KEY = 'save-message';
+const folderOf = (set: MessageSet): string => fromRoot('fixtures', set);
 
-export const messageManifest = (): MessageManifest => readJson(path.join(FOLDER, 'manifest.json'));
-export const messageTruths = (): MessageTruths => readJson(path.join(FOLDER, 'ground-truth.json'));
+export const messageManifest = (set: MessageSet = PUBLISHED): MessageManifest =>
+  readJson(path.join(folderOf(set), 'manifest.json'));
+export const messageTruths = (set: MessageSet = PUBLISHED): MessageTruths =>
+  readJson(path.join(folderOf(set), 'ground-truth.json'));
 
-/** Checksum of all pages, proposals and labels together. */
-export const messageChecksum = (): string =>
+/** Checksum of all pages, proposals and labels of a set together. */
+export const messageChecksum = (set: MessageSet = PUBLISHED): string =>
   sha256Bytes(
     Buffer.from(
       fs
-        .readdirSync(FOLDER)
+        .readdirSync(folderOf(set))
         .sort()
-        .map((f) => `${f}\n${fs.readFileSync(path.join(FOLDER, f), 'utf8').replaceAll('\r\n', '\n')}`)
+        .map((f) => `${f}\n${fs.readFileSync(path.join(folderOf(set), f), 'utf8').replaceAll('\r\n', '\n')}`)
         .join('\n'),
     ),
   );
@@ -53,17 +60,20 @@ const textWithoutButtons = (element: Element): string => {
 
 /** One browser page, both releases and one baseline that both read. */
 export class MessageBench {
+  private readonly set: MessageSet;
   private readonly page: Page;
   private readonly guards: PerRelease<HealGuardVerifier>;
   private readonly controlsBefore: number;
   private readonly baseline: { file: string; checksum: string };
 
   private constructor(
+    set: MessageSet,
     page: Page,
     guards: PerRelease<HealGuardVerifier>,
     controlsBefore: number,
     baseline: { file: string; checksum: string },
   ) {
+    this.set = set;
     this.page = page;
     this.guards = guards;
     this.controlsBefore = controlsBefore;
@@ -71,10 +81,14 @@ export class MessageBench {
   }
 
   /** Records the message on the original page once, with 1.0.0. */
-  static async open(browser: Browser, folder: string): Promise<MessageBench> {
-    const { before, originalLocator } = messageManifest();
+  static async open(
+    browser: Browser,
+    folder: string,
+    { set = PUBLISHED, strict = false }: { set?: MessageSet; strict?: boolean } = {},
+  ): Promise<MessageBench> {
+    const { before, originalLocator } = messageManifest(set);
     const page = await browser.newPage({ viewport: VIEWPORT, locale: 'en-GB' });
-    await page.setContent(fs.readFileSync(path.join(FOLDER, before), 'utf8'));
+    await page.setContent(fs.readFileSync(path.join(folderOf(set), before), 'utf8'));
     const message = page.locator(toPlaywright(originalLocator));
     const file = path.join(folder, 'message-baseline.json');
     fs.rmSync(file, { force: true });
@@ -87,11 +101,11 @@ export class MessageBench {
     recorder.save();
     const controls = await message.evaluate(visibleControls, CONTROL_SELECTOR);
     const guards = {
-      '1.0.0': new HealGuardVerifier({ ...options('1.0.0'), mode: 'verify' }, '1.0.0'),
-      '1.1.0': new HealGuardVerifier({ ...options('1.1.0'), mode: 'verify' }, '1.1.0'),
+      '1.0.0': new HealGuardVerifier({ ...options('1.0.0'), mode: 'verify', strict }, '1.0.0'),
+      '1.1.0': new HealGuardVerifier({ ...options('1.1.0'), mode: 'verify', strict }, '1.1.0'),
     };
     const checksum = sha256Bytes(fs.readFileSync(file));
-    return new MessageBench(page, guards, controls, { file, checksum });
+    return new MessageBench(set, page, guards, controls, { file, checksum });
   }
 
   private locate(locator: LocatorSpec) {
@@ -99,10 +113,12 @@ export class MessageBench {
   }
 
   private async load(file: string): Promise<void> {
-    await this.page.setContent(fs.readFileSync(path.join(FOLDER, file), 'utf8'));
+    await this.page.setContent(fs.readFileSync(path.join(folderOf(this.set), file), 'utf8'));
   }
 
-  private async check(locator: LocatorSpec): Promise<{ answers: PerRelease<Answer>; input: RuleInput }> {
+  private async check(
+    locator: LocatorSpec,
+  ): Promise<{ answers: PerRelease<Answer>; stopped: PerRelease<boolean>; input: RuleInput }> {
     const target = this.locate(locator);
     const old = await this.guards['1.0.0'].check(KEY, target);
     const now = await this.guards['1.1.0'].check(KEY, target);
@@ -112,6 +128,7 @@ export class MessageBench {
     const facts = ({ name, heading, container }: IdentityResult['actual']) => ({ name, heading, container });
     return {
       answers: { '1.0.0': answer(old), '1.1.0': answer(now) },
+      stopped: { '1.0.0': old.threw, '1.1.0': now.threw },
       input: {
         verdict: now.verdict,
         before: { ...facts(now.baseline), controls: this.controlsBefore },
@@ -121,7 +138,12 @@ export class MessageBench {
   }
 
   /** Both releases on both proposals of a page. The labels are read afterwards, by {@link audit}. */
-  async run(pair: MessagePair): Promise<{ results: MessageResult[]; problems: string[] }> {
+  async run(pair: MessagePair): Promise<{
+    results: MessageResult[];
+    /** Whether HealGuard threw, which stops a test. This depends on the mode the bench was opened with. */
+    stopped: Map<string, PerRelease<boolean>>;
+    problems: string[];
+  }> {
     await this.load(pair.page);
     const checked = [];
     for (const p of pair.proposals) checked.push({ p, ...(await this.check(p.locator)) });
@@ -137,19 +159,21 @@ export class MessageBench {
       input,
       containsMessage: contains.get(p.id) ?? false,
     }));
-    return { results, problems };
+    return { results, stopped: new Map(checked.map(({ p, stopped }) => [p.id, stopped])), problems };
   }
 
   /** The control outside the pairs: only the alert role is new. */
   async alertOnly(): Promise<PerRelease<Answer>> {
-    const { page, locator } = messageManifest().alertOnly;
+    const { alertOnly } = messageManifest(this.set);
+    if (!alertOnly) throw new Error(`${this.set} has no page with only the alert role`);
+    const { page, locator } = alertOnly;
     await this.load(page);
     return (await this.check(locator)).answers;
   }
 
   /** Proves the labels on the page itself: which element is the message, what it says, and what Dismiss removes. */
   private async audit(pair: MessagePair): Promise<{ problems: string[]; contains: Map<string, boolean> }> {
-    const { target, truths } = messageTruths();
+    const { target, truths } = messageTruths(this.set);
     const problems: string[] = [];
     const expect = (ok: boolean, what: string): void => {
       if (!ok) problems.push(`${pair.id}: ${what}`);
@@ -157,7 +181,7 @@ export class MessageBench {
     const message = this.locate(target);
     expect((await message.count()) === 1, 'the page does not have exactly one message');
     expect(
-      (await this.locate(messageManifest().originalLocator).count()) === 0,
+      (await this.locate(messageManifest(this.set).originalLocator).count()) === 0,
       'the old selector still works',
     );
     const messagePath = await message.evaluate(structuralPath);

@@ -1,0 +1,1525 @@
+{
+  "schemaVersion": "1.0.0",
+  "releases": [
+    "1.0.0",
+    "1.1.0"
+  ],
+  "browsers": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "sets": [
+    {
+      "name": "message-wrappers",
+      "repairs": 12,
+      "sha256": "1a6fec8a334888bc57f0dcd8591f452f7cf417528970e8dbf08f77380f9b1e73"
+    },
+    {
+      "name": "panels-without-controls",
+      "repairs": 8,
+      "sha256": "c0deabec711b3902dff0798481b18c7b87ee6915d833f0b8ee4959aa7e69d9eb"
+    },
+    {
+      "name": "dismiss-layouts",
+      "repairs": 6,
+      "sha256": "a65b47a6ea94bba639871e73f81ee65895e67da2056cfafed40e5c50abf4ad3a"
+    }
+  ],
+  "outcomes": {
+    "all": {
+      "1.0.0": {
+        "wrong": {
+          "total": 13,
+          "accepted": 0,
+          "uncertain": 12,
+          "rejected": 1
+        },
+        "right": {
+          "total": 13,
+          "accepted": 5,
+          "uncertain": 6,
+          "rejected": 2
+        },
+        "modes": {
+          "default": {
+            "wrongPassed": 12,
+            "rightStopped": 2
+          },
+          "strict": {
+            "wrongPassed": 0,
+            "rightStopped": 8
+          }
+        }
+      },
+      "1.1.0": {
+        "wrong": {
+          "total": 13,
+          "accepted": 0,
+          "uncertain": 12,
+          "rejected": 1
+        },
+        "right": {
+          "total": 13,
+          "accepted": 5,
+          "uncertain": 6,
+          "rejected": 2
+        },
+        "modes": {
+          "default": {
+            "wrongPassed": 12,
+            "rightStopped": 2
+          },
+          "strict": {
+            "wrongPassed": 0,
+            "rightStopped": 8
+          }
+        }
+      }
+    },
+    "message-wrappers": {
+      "1.0.0": {
+        "wrong": {
+          "total": 6,
+          "accepted": 0,
+          "uncertain": 6,
+          "rejected": 0
+        },
+        "right": {
+          "total": 6,
+          "accepted": 3,
+          "uncertain": 3,
+          "rejected": 0
+        },
+        "modes": {
+          "default": {
+            "wrongPassed": 6,
+            "rightStopped": 0
+          },
+          "strict": {
+            "wrongPassed": 0,
+            "rightStopped": 3
+          }
+        }
+      },
+      "1.1.0": {
+        "wrong": {
+          "total": 6,
+          "accepted": 0,
+          "uncertain": 6,
+          "rejected": 0
+        },
+        "right": {
+          "total": 6,
+          "accepted": 3,
+          "uncertain": 3,
+          "rejected": 0
+        },
+        "modes": {
+          "default": {
+            "wrongPassed": 6,
+            "rightStopped": 0
+          },
+          "strict": {
+            "wrongPassed": 0,
+            "rightStopped": 3
+          }
+        }
+      }
+    },
+    "panels-without-controls": {
+      "1.0.0": {
+        "wrong": {
+          "total": 4,
+          "accepted": 0,
+          "uncertain": 4,
+          "rejected": 0
+        },
+        "right": {
+          "total": 4,
+          "accepted": 2,
+          "uncertain": 2,
+          "rejected": 0
+        },
+        "modes": {
+          "default": {
+            "wrongPassed": 4,
+            "rightStopped": 0
+          },
+          "strict": {
+            "wrongPassed": 0,
+            "rightStopped": 2
+          }
+        }
+      },
+      "1.1.0": {
+        "wrong": {
+          "total": 4,
+          "accepted": 0,
+          "uncertain": 4,
+          "rejected": 0
+        },
+        "right": {
+          "total": 4,
+          "accepted": 2,
+          "uncertain": 2,
+          "rejected": 0
+        },
+        "modes": {
+          "default": {
+            "wrongPassed": 4,
+            "rightStopped": 0
+          },
+          "strict": {
+            "wrongPassed": 0,
+            "rightStopped": 2
+          }
+        }
+      }
+    },
+    "dismiss-layouts": {
+      "1.0.0": {
+        "wrong": {
+          "total": 3,
+          "accepted": 0,
+          "uncertain": 2,
+          "rejected": 1
+        },
+        "right": {
+          "total": 3,
+          "accepted": 0,
+          "uncertain": 1,
+          "rejected": 2
+        },
+        "modes": {
+          "default": {
+            "wrongPassed": 2,
+            "rightStopped": 2
+          },
+          "strict": {
+            "wrongPassed": 0,
+            "rightStopped": 3
+          }
+        }
+      },
+      "1.1.0": {
+        "wrong": {
+          "total": 3,
+          "accepted": 0,
+          "uncertain": 2,
+          "rejected": 1
+        },
+        "right": {
+          "total": 3,
+          "accepted": 0,
+          "uncertain": 1,
+          "rejected": 2
+        },
+        "modes": {
+          "default": {
+            "wrongPassed": 2,
+            "rightStopped": 2
+          },
+          "strict": {
+            "wrongPassed": 0,
+            "rightStopped": 3
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "A": {
+      "all": {
+        "uncertain": 18,
+        "decidable": 18,
+        "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-02-message",
+            "WR-04-message",
+            "WR-05-message",
+            "WR-08-message",
+            "WR-10-message",
+            "WR-11-message"
+          ],
+          "incorrect": [
+            "WR-01-panel",
+            "WR-02-panel",
+            "WR-03-panel",
+            "WR-04-panel",
+            "WR-05-panel",
+            "WR-06-panel",
+            "WR-07-panel",
+            "WR-08-panel",
+            "WR-09-panel",
+            "WR-10-panel",
+            "WR-11-panel",
+            "WR-13-panel"
+          ]
+        },
+        "wrongCaught": [
+          "WR-03-panel",
+          "WR-04-panel",
+          "WR-09-panel",
+          "WR-10-panel"
+        ],
+        "rightRejected": [
+          "WR-04-message",
+          "WR-10-message"
+        ]
+      },
+      "message-wrappers": {
+        "uncertain": 9,
+        "decidable": 9,
+        "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-02-message",
+            "WR-04-message",
+            "WR-05-message"
+          ],
+          "incorrect": [
+            "WR-01-panel",
+            "WR-02-panel",
+            "WR-03-panel",
+            "WR-04-panel",
+            "WR-05-panel",
+            "WR-06-panel"
+          ]
+        },
+        "wrongCaught": [
+          "WR-03-panel",
+          "WR-04-panel"
+        ],
+        "rightRejected": [
+          "WR-04-message"
+        ]
+      },
+      "panels-without-controls": {
+        "uncertain": 6,
+        "decidable": 6,
+        "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-08-message",
+            "WR-10-message"
+          ],
+          "incorrect": [
+            "WR-07-panel",
+            "WR-08-panel",
+            "WR-09-panel",
+            "WR-10-panel"
+          ]
+        },
+        "wrongCaught": [
+          "WR-09-panel",
+          "WR-10-panel"
+        ],
+        "rightRejected": [
+          "WR-10-message"
+        ]
+      },
+      "dismiss-layouts": {
+        "uncertain": 3,
+        "decidable": 3,
+        "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-11-message"
+          ],
+          "incorrect": [
+            "WR-11-panel",
+            "WR-13-panel"
+          ]
+        },
+        "wrongCaught": [],
+        "rightRejected": []
+      }
+    },
+    "B": {
+      "all": {
+        "uncertain": 18,
+        "decidable": 18,
+        "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-02-message",
+            "WR-04-message",
+            "WR-05-message",
+            "WR-08-message",
+            "WR-10-message",
+            "WR-11-message"
+          ],
+          "incorrect": [
+            "WR-01-panel",
+            "WR-02-panel",
+            "WR-03-panel",
+            "WR-04-panel",
+            "WR-05-panel",
+            "WR-06-panel",
+            "WR-07-panel",
+            "WR-08-panel",
+            "WR-09-panel",
+            "WR-10-panel",
+            "WR-11-panel",
+            "WR-13-panel"
+          ]
+        },
+        "wrongCaught": [
+          "WR-01-panel",
+          "WR-02-panel",
+          "WR-03-panel",
+          "WR-04-panel",
+          "WR-05-panel",
+          "WR-06-panel",
+          "WR-11-panel",
+          "WR-13-panel"
+        ],
+        "rightRejected": [
+          "WR-05-message",
+          "WR-11-message"
+        ]
+      },
+      "message-wrappers": {
+        "uncertain": 9,
+        "decidable": 9,
+        "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-02-message",
+            "WR-04-message",
+            "WR-05-message"
+          ],
+          "incorrect": [
+            "WR-01-panel",
+            "WR-02-panel",
+            "WR-03-panel",
+            "WR-04-panel",
+            "WR-05-panel",
+            "WR-06-panel"
+          ]
+        },
+        "wrongCaught": [
+          "WR-01-panel",
+          "WR-02-panel",
+          "WR-03-panel",
+          "WR-04-panel",
+          "WR-05-panel",
+          "WR-06-panel"
+        ],
+        "rightRejected": [
+          "WR-05-message"
+        ]
+      },
+      "panels-without-controls": {
+        "uncertain": 6,
+        "decidable": 6,
+        "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-08-message",
+            "WR-10-message"
+          ],
+          "incorrect": [
+            "WR-07-panel",
+            "WR-08-panel",
+            "WR-09-panel",
+            "WR-10-panel"
+          ]
+        },
+        "wrongCaught": [],
+        "rightRejected": []
+      },
+      "dismiss-layouts": {
+        "uncertain": 3,
+        "decidable": 3,
+        "unknown": [],
+        "grown": {
+          "correct": [
+            "WR-11-message"
+          ],
+          "incorrect": [
+            "WR-11-panel",
+            "WR-13-panel"
+          ]
+        },
+        "wrongCaught": [
+          "WR-11-panel",
+          "WR-13-panel"
+        ],
+        "rightRejected": [
+          "WR-11-message"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "caseId": "WR-01-message",
+      "pair": "WR-01",
+      "change": "Only the locator changes",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        }
+      },
+      "containsMessage": false,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": false,
+          "1.1.0": false
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-01-panel",
+      "pair": "WR-01",
+      "change": "Only the locator changes",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": true,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 1,
+      "rules": {
+        "A": false,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-02-message",
+      "pair": "WR-02",
+      "change": "The message becomes \"Changes saved successfully\"",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": false,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-02-panel",
+      "pair": "WR-02",
+      "change": "The message becomes \"Changes saved successfully\"",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        }
+      },
+      "containsMessage": true,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 1,
+      "rules": {
+        "A": false,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-03-message",
+      "pair": "WR-03",
+      "change": "The heading above the message is gone",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        }
+      },
+      "containsMessage": false,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": false,
+          "1.1.0": false
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-03-panel",
+      "pair": "WR-03",
+      "change": "The heading above the message is gone",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": true,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 1,
+      "rules": {
+        "A": true,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-04-message",
+      "pair": "WR-04",
+      "change": "The message gets longer and the heading is gone",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": false,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": true,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-04-panel",
+      "pair": "WR-04",
+      "change": "The message gets longer and the heading is gone",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.5
+        }
+      },
+      "containsMessage": true,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 1,
+      "rules": {
+        "A": true,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-05-message",
+      "pair": "WR-05",
+      "change": "The message gets a Dismiss button",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": false,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "correct",
+      "controls": 1,
+      "rules": {
+        "A": false,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-05-panel",
+      "pair": "WR-05",
+      "change": "The message gets a Dismiss button",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        }
+      },
+      "containsMessage": true,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 2,
+      "rules": {
+        "A": false,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-06-message",
+      "pair": "WR-06",
+      "change": "The same Dismiss button is beside the message",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        }
+      },
+      "containsMessage": false,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": false,
+          "1.1.0": false
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-06-panel",
+      "pair": "WR-06",
+      "change": "The same Dismiss button is beside the message",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        }
+      },
+      "containsMessage": true,
+      "set": "message-wrappers",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 2,
+      "rules": {
+        "A": false,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-07-message",
+      "pair": "WR-07",
+      "change": "Only the locator changes",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        }
+      },
+      "containsMessage": false,
+      "set": "panels-without-controls",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": false,
+          "1.1.0": false
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-07-panel",
+      "pair": "WR-07",
+      "change": "Only the locator changes",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": true,
+      "set": "panels-without-controls",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-08-message",
+      "pair": "WR-08",
+      "change": "The message becomes \"Changes saved successfully\"",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": false,
+      "set": "panels-without-controls",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-08-panel",
+      "pair": "WR-08",
+      "change": "The message becomes \"Changes saved successfully\"",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        }
+      },
+      "containsMessage": true,
+      "set": "panels-without-controls",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-09-message",
+      "pair": "WR-09",
+      "change": "The heading above the message is gone",
+      "answers": {
+        "1.0.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        },
+        "1.1.0": {
+          "verdict": "same",
+          "kind": null,
+          "reasons": [
+            "same role and accessible name \"changes saved\""
+          ],
+          "score": 1
+        }
+      },
+      "containsMessage": false,
+      "set": "panels-without-controls",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": false,
+          "1.1.0": false
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-09-panel",
+      "pair": "WR-09",
+      "change": "The heading above the message is gone",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": true,
+      "set": "panels-without-controls",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 0,
+      "rules": {
+        "A": true,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-10-message",
+      "pair": "WR-10",
+      "change": "The message gets longer and the heading is gone",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": false,
+      "set": "panels-without-controls",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "correct",
+      "controls": 0,
+      "rules": {
+        "A": true,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-10-panel",
+      "pair": "WR-10",
+      "change": "The message gets longer and the heading is gone",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.5
+        }
+      },
+      "containsMessage": true,
+      "set": "panels-without-controls",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 0,
+      "rules": {
+        "A": true,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-11-message",
+      "pair": "WR-11",
+      "change": "Dismiss button, the text in its own div",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss\" (possible copy edit)"
+          ],
+          "score": 0.6666666666666666
+        }
+      },
+      "containsMessage": false,
+      "set": "dismiss-layouts",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "correct",
+      "controls": 1,
+      "rules": {
+        "A": false,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-11-panel",
+      "pair": "WR-11",
+      "change": "Dismiss button, the text in its own div",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        }
+      },
+      "containsMessage": true,
+      "set": "dismiss-layouts",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 2,
+      "rules": {
+        "A": false,
+        "B": true
+      }
+    },
+    {
+      "caseId": "WR-12-message",
+      "pair": "WR-12",
+      "change": "Dismiss button, the text in its own span",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": "name-changed",
+          "reasons": [
+            "accessible name changed: \"changes saved\" -> \"changes saveddismiss\""
+          ],
+          "score": 0.16666666666666666
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": "name-changed",
+          "reasons": [
+            "accessible name changed: \"changes saved\" -> \"changes saveddismiss\""
+          ],
+          "score": 0.16666666666666666
+        }
+      },
+      "containsMessage": false,
+      "set": "dismiss-layouts",
+      "stopped": {
+        "default": {
+          "1.0.0": true,
+          "1.1.0": true
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "correct",
+      "controls": 1,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-12-panel",
+      "pair": "WR-12",
+      "change": "Dismiss button, the text in its own span",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": "name-changed",
+          "reasons": [
+            "accessible name changed: \"changes saved\" -> \"changes saveddismiss email\""
+          ],
+          "score": 0.125
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": "name-changed",
+          "reasons": [
+            "accessible name changed: \"changes saved\" -> \"changes saveddismiss email\""
+          ],
+          "score": 0.125
+        }
+      },
+      "containsMessage": true,
+      "set": "dismiss-layouts",
+      "stopped": {
+        "default": {
+          "1.0.0": true,
+          "1.1.0": true
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 2,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-13-message",
+      "pair": "WR-13",
+      "change": "Dismiss button and role=\"alert\" at the same time",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "reasons": [
+            "role changed: \"(none)\" -> \"alert\""
+          ],
+          "score": 0
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": null,
+          "reasons": [
+            "role changed: \"(none)\" -> \"alert\""
+          ],
+          "score": 0
+        }
+      },
+      "containsMessage": false,
+      "set": "dismiss-layouts",
+      "stopped": {
+        "default": {
+          "1.0.0": true,
+          "1.1.0": true
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "correct",
+      "controls": 1,
+      "rules": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "caseId": "WR-13-panel",
+      "pair": "WR-13",
+      "change": "Dismiss button and role=\"alert\" at the same time",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+          ],
+          "score": 0.5
+        }
+      },
+      "containsMessage": true,
+      "set": "dismiss-layouts",
+      "stopped": {
+        "default": {
+          "1.0.0": false,
+          "1.1.0": false
+        },
+        "strict": {
+          "1.0.0": true,
+          "1.1.0": true
+        }
+      },
+      "truth": "incorrect",
+      "controls": 2,
+      "rules": {
+        "A": false,
+        "B": true
+      }
+    }
+  ]
+}

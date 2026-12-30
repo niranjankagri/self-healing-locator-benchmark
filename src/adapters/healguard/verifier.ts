@@ -11,13 +11,19 @@ export class HealGuardVerifier {
   readonly release: ReleaseId;
   private readonly guard: HealGuard;
 
-  /** Modes are passed explicitly, so HEALGUARD_MODE and HEALGUARD_STRICT in the environment cannot change a run. */
+  /**
+   * Modes are passed explicitly, so HEALGUARD_MODE and HEALGUARD_STRICT in the environment cannot change a run.
+   * `strict` only decides whether `uncertain` throws. The benchmark runs without it.
+   */
   constructor(
-    options: { baselineFile: string; reportFile: string; mode: 'record' | 'verify' },
+    {
+      strict = false,
+      ...options
+    }: { baselineFile: string; reportFile: string; mode: 'record' | 'verify'; strict?: boolean },
     release: ReleaseId = BENCHMARK_RELEASE,
   ) {
     this.release = release;
-    this.guard = new (healGuardApi(release).HealGuard)({ ...options, failOnUncertain: false });
+    this.guard = new (healGuardApi(release).HealGuard)({ ...options, failOnUncertain: strict });
   }
 
   /** What the release that recorded the baselines sees now. */

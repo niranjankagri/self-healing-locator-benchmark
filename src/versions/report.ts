@@ -189,7 +189,7 @@ export function versionMarkdown(s: VersionSummary): string {
     '### On the synthetic pages',
     ruleTable(s, 'synthetic'),
     'Every panel here has a control inside, so rule B can see all of them. A box without any control would escape it; these ' +
-      'pages do not test that.',
+      'pages do not test that; [WR-07 to WR-10](WRAPPER_BENCHMARK.md) do.',
     'Rule B needs the number of controls inside the old element. No baseline has it, so it was counted on the original pages. A ' +
       'control is a visible link, button, field or element with such a role. A baseline recorded by either release cannot answer rule B.',
     '## Whose limit is it?',

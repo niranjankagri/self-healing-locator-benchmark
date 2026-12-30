@@ -74,7 +74,8 @@ export interface MessageManifest {
   before: string;
   originalLocator: LocatorSpec;
   pairs: MessagePair[];
-  alertOnly: MessageProposal & { page: string; change: string };
+  /** Only the first set has this control. */
+  alertOnly?: MessageProposal & { page: string; change: string };
 }
 export interface MessageTruths {
   version: string;
