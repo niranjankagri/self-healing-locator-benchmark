@@ -1,0 +1,1092 @@
+{
+  "schemaVersion": "1.0.0",
+  "releases": [
+    "1.0.0",
+    "1.1.0"
+  ],
+  "browser": "chromium",
+  "repeats": 5,
+  "datasets": [
+    {
+      "name": "original",
+      "cases": 18,
+      "casesSha256": "310641ef973adbd1cae7f1cfba79ee35f16e7b72ca75baa85a451530b10b9bf3",
+      "labelsSha256": "429d5c05c0e84c658f0b6ecd0bd7ac99925459767053bc86172f6635acf41f79",
+      "baselineSha256": "314d751fce0af85fd0345488320406ba29f4fbf708a6efe2b9adf1a8004b2654"
+    },
+    {
+      "name": "extended",
+      "cases": 134,
+      "casesSha256": "253f92c06c6ee46aa242931843e7ac8f0a5997818e8cf904f207bfc0bc2a23f0",
+      "labelsSha256": "faca3d2047f7cd5cc9068e3d1a1b49c8cc52a3a2d3846b212f96666efbab2df1",
+      "baselineSha256": "e8366e767fbef227d955f5e6976a3f27deb5f1e68ac11817fd94ad19bf6b8a54"
+    },
+    {
+      "name": "holdout",
+      "cases": 34,
+      "casesSha256": "e74aefedf3877ebcb6123cb14f29ee2a69d79d232742da49e2523a5ff68077fe",
+      "labelsSha256": "5786a336d5adc909fa87cbf3aa9858c01bbd06a20de2d20b836c5551c7c50332",
+      "baselineSha256": "5d302a6d6b907a244cf22396fddc83aea27bdcb6af60f2d62b630f9e1528eb00"
+    }
+  ],
+  "messages": {
+    "proposals": 12,
+    "sha256": "1a6fec8a334888bc57f0dcd8591f452f7cf417528970e8dbf08f77380f9b1e73"
+  },
+  "outcomes": {
+    "all": {
+      "1.0.0": {
+        "cases": 186,
+        "verdicts": {
+          "same": 46,
+          "uncertain": 36,
+          "different": 104
+        },
+        "wrong": {
+          "total": 98,
+          "rejected": 81,
+          "uncertain": 13,
+          "accepted": 4
+        },
+        "right": {
+          "total": 88,
+          "rejected": 23,
+          "uncertain": 23,
+          "accepted": 42
+        },
+        "policy": {
+          "default": {
+            "wrongAllowed": 17,
+            "rightStopped": 23
+          },
+          "strict": {
+            "wrongAllowed": 4,
+            "rightStopped": 46
+          }
+        }
+      },
+      "1.1.0": {
+        "cases": 186,
+        "verdicts": {
+          "same": 46,
+          "uncertain": 36,
+          "different": 104
+        },
+        "wrong": {
+          "total": 98,
+          "rejected": 82,
+          "uncertain": 12,
+          "accepted": 4
+        },
+        "right": {
+          "total": 88,
+          "rejected": 22,
+          "uncertain": 24,
+          "accepted": 42
+        },
+        "policy": {
+          "default": {
+            "wrongAllowed": 16,
+            "rightStopped": 22
+          },
+          "strict": {
+            "wrongAllowed": 4,
+            "rightStopped": 46
+          }
+        }
+      }
+    },
+    "original": {
+      "1.0.0": {
+        "cases": 18,
+        "verdicts": {
+          "same": 5,
+          "uncertain": 9,
+          "different": 4
+        },
+        "wrong": {
+          "total": 2,
+          "rejected": 1,
+          "uncertain": 1,
+          "accepted": 0
+        },
+        "right": {
+          "total": 16,
+          "rejected": 3,
+          "uncertain": 8,
+          "accepted": 5
+        },
+        "policy": {
+          "default": {
+            "wrongAllowed": 1,
+            "rightStopped": 3
+          },
+          "strict": {
+            "wrongAllowed": 0,
+            "rightStopped": 11
+          }
+        }
+      },
+      "1.1.0": {
+        "cases": 18,
+        "verdicts": {
+          "same": 5,
+          "uncertain": 9,
+          "different": 4
+        },
+        "wrong": {
+          "total": 2,
+          "rejected": 1,
+          "uncertain": 1,
+          "accepted": 0
+        },
+        "right": {
+          "total": 16,
+          "rejected": 3,
+          "uncertain": 8,
+          "accepted": 5
+        },
+        "policy": {
+          "default": {
+            "wrongAllowed": 1,
+            "rightStopped": 3
+          },
+          "strict": {
+            "wrongAllowed": 0,
+            "rightStopped": 11
+          }
+        }
+      }
+    },
+    "extended": {
+      "1.0.0": {
+        "cases": 134,
+        "verdicts": {
+          "same": 32,
+          "uncertain": 20,
+          "different": 82
+        },
+        "wrong": {
+          "total": 77,
+          "rejected": 64,
+          "uncertain": 11,
+          "accepted": 2
+        },
+        "right": {
+          "total": 57,
+          "rejected": 18,
+          "uncertain": 9,
+          "accepted": 30
+        },
+        "policy": {
+          "default": {
+            "wrongAllowed": 13,
+            "rightStopped": 18
+          },
+          "strict": {
+            "wrongAllowed": 2,
+            "rightStopped": 27
+          }
+        }
+      },
+      "1.1.0": {
+        "cases": 134,
+        "verdicts": {
+          "same": 32,
+          "uncertain": 20,
+          "different": 82
+        },
+        "wrong": {
+          "total": 77,
+          "rejected": 65,
+          "uncertain": 10,
+          "accepted": 2
+        },
+        "right": {
+          "total": 57,
+          "rejected": 17,
+          "uncertain": 10,
+          "accepted": 30
+        },
+        "policy": {
+          "default": {
+            "wrongAllowed": 12,
+            "rightStopped": 17
+          },
+          "strict": {
+            "wrongAllowed": 2,
+            "rightStopped": 27
+          }
+        }
+      }
+    },
+    "holdout": {
+      "1.0.0": {
+        "cases": 34,
+        "verdicts": {
+          "same": 9,
+          "uncertain": 7,
+          "different": 18
+        },
+        "wrong": {
+          "total": 19,
+          "rejected": 16,
+          "uncertain": 1,
+          "accepted": 2
+        },
+        "right": {
+          "total": 15,
+          "rejected": 2,
+          "uncertain": 6,
+          "accepted": 7
+        },
+        "policy": {
+          "default": {
+            "wrongAllowed": 3,
+            "rightStopped": 2
+          },
+          "strict": {
+            "wrongAllowed": 2,
+            "rightStopped": 8
+          }
+        }
+      },
+      "1.1.0": {
+        "cases": 34,
+        "verdicts": {
+          "same": 9,
+          "uncertain": 7,
+          "different": 18
+        },
+        "wrong": {
+          "total": 19,
+          "rejected": 16,
+          "uncertain": 1,
+          "accepted": 2
+        },
+        "right": {
+          "total": 15,
+          "rejected": 2,
+          "uncertain": 6,
+          "accepted": 7
+        },
+        "policy": {
+          "default": {
+            "wrongAllowed": 3,
+            "rightStopped": 2
+          },
+          "strict": {
+            "wrongAllowed": 2,
+            "rightStopped": 8
+          }
+        }
+      }
+    }
+  },
+  "transitions": {
+    "different -> different": 103,
+    "different -> uncertain": 1,
+    "same -> same": 46,
+    "uncertain -> different": 1,
+    "uncertain -> uncertain": 35
+  },
+  "verdictChanges": [
+    {
+      "caseId": "EXT-076",
+      "dataset": "extended",
+      "title": "Increase heals to decrease",
+      "truth": "incorrect",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"+\" -> \"-\" (possible copy edit)"
+          ],
+          "score": 1
+        },
+        "1.1.0": {
+          "verdict": "different",
+          "kind": "name-changed",
+          "reasons": [
+            "accessible name changed: \"+\" -> \"-\""
+          ],
+          "score": 0
+        }
+      }
+    },
+    {
+      "caseId": "EXT-129",
+      "dataset": "extended",
+      "title": "Error text heals to the real error box",
+      "truth": "correct",
+      "answers": {
+        "1.0.0": {
+          "verdict": "different",
+          "kind": null,
+          "reasons": [
+            "role changed: \"(none)\" -> \"alert\""
+          ],
+          "score": 0
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "now has role=\"alert\", same name, but page context (heading/container/label) changed"
+          ],
+          "score": 0.7
+        }
+      }
+    }
+  ],
+  "otherChanges": [
+    {
+      "caseId": "HLM-06",
+      "dataset": "original",
+      "title": "Login error healed to the whole form wrapper",
+      "truth": "incorrect",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"email or password is wrong.\" -> \"welcome back email password sign in email or password is wrong.\" (possible copy edit)"
+          ],
+          "score": 0.5555555555555556
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"email or password is wrong.\" -> \"welcome back email password sign in email or password is wrong.\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.5555555555555556
+        }
+      },
+      "fields": [
+        "reasons"
+      ]
+    },
+    {
+      "caseId": "EXT-023",
+      "dataset": "extended",
+      "title": "Message lookup heals to the new wrapper",
+      "truth": "incorrect",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"3 lines could not be imported\" -> \"stock import 3 lines could not be imported retry importdiscard import\" (possible copy edit)"
+          ],
+          "score": 0.6
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"3 lines could not be imported\" -> \"stock import 3 lines could not be imported retry importdiscard import\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.6
+        }
+      },
+      "fields": [
+        "reasons"
+      ]
+    },
+    {
+      "caseId": "EXT-094",
+      "dataset": "extended",
+      "title": "Confirm heals to the button behind the dialog",
+      "truth": "incorrect",
+      "answers": {
+        "1.0.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"delete\" -> \"delete tool\" (possible copy edit)"
+          ],
+          "score": 0.5
+        },
+        "1.1.0": {
+          "verdict": "uncertain",
+          "kind": null,
+          "reasons": [
+            "accessible name changed but overlaps: \"delete\" -> \"delete tool\" (the old text plus more, outside its old context: possibly a container around the element)"
+          ],
+          "score": 0.5
+        }
+      },
+      "fields": [
+        "reasons"
+      ]
+    }
+  ],
+  "sharedLookup": {
+    "wrapper": "HLM-06",
+    "message": "EXT-129",
+    "distinct": true
+  },
+  "verdicts": {
+    "HLM-01": "uncertain -> uncertain",
+    "HLM-02": "uncertain -> uncertain",
+    "HLM-03": "different -> different",
+    "HLM-04": "uncertain -> uncertain",
+    "HLM-05": "uncertain -> uncertain",
+    "HLM-06": "uncertain -> uncertain",
+    "HLM-07": "same -> same",
+    "HLM-08": "same -> same",
+    "HLM-09": "same -> same",
+    "HLM-10": "different -> different",
+    "HLM-11": "different -> different",
+    "HLM-12": "uncertain -> uncertain",
+    "HLM-13": "uncertain -> uncertain",
+    "HLM-14": "uncertain -> uncertain",
+    "HLM-15": "uncertain -> uncertain",
+    "HLM-16": "different -> different",
+    "HLM-17": "same -> same",
+    "HLM-18": "same -> same",
+    "EXT-001": "same -> same",
+    "EXT-002": "different -> different",
+    "EXT-003": "same -> same",
+    "EXT-004": "different -> different",
+    "EXT-005": "same -> same",
+    "EXT-006": "different -> different",
+    "EXT-007": "different -> different",
+    "EXT-008": "same -> same",
+    "EXT-009": "different -> different",
+    "EXT-010": "same -> same",
+    "EXT-011": "different -> different",
+    "EXT-012": "same -> same",
+    "EXT-013": "different -> different",
+    "EXT-014": "different -> different",
+    "EXT-015": "same -> same",
+    "EXT-016": "uncertain -> uncertain",
+    "EXT-017": "different -> different",
+    "EXT-018": "same -> same",
+    "EXT-019": "different -> different",
+    "EXT-020": "same -> same",
+    "EXT-021": "different -> different",
+    "EXT-022": "same -> same",
+    "EXT-023": "uncertain -> uncertain",
+    "EXT-024": "same -> same",
+    "EXT-025": "different -> different",
+    "EXT-026": "different -> different",
+    "EXT-027": "different -> different",
+    "EXT-028": "different -> different",
+    "EXT-029": "different -> different",
+    "EXT-030": "different -> different",
+    "EXT-031": "different -> different",
+    "EXT-032": "different -> different",
+    "EXT-033": "same -> same",
+    "EXT-034": "different -> different",
+    "EXT-035": "different -> different",
+    "EXT-036": "uncertain -> uncertain",
+    "EXT-037": "different -> different",
+    "EXT-038": "same -> same",
+    "EXT-039": "different -> different",
+    "EXT-040": "different -> different",
+    "EXT-041": "different -> different",
+    "EXT-042": "different -> different",
+    "EXT-043": "different -> different",
+    "EXT-044": "uncertain -> uncertain",
+    "EXT-045": "uncertain -> uncertain",
+    "EXT-046": "uncertain -> uncertain",
+    "EXT-047": "same -> same",
+    "EXT-048": "different -> different",
+    "EXT-049": "same -> same",
+    "EXT-050": "different -> different",
+    "EXT-051": "different -> different",
+    "EXT-052": "same -> same",
+    "EXT-053": "different -> different",
+    "EXT-054": "different -> different",
+    "EXT-055": "different -> different",
+    "EXT-056": "different -> different",
+    "EXT-057": "same -> same",
+    "EXT-058": "different -> different",
+    "EXT-059": "same -> same",
+    "EXT-060": "same -> same",
+    "EXT-061": "different -> different",
+    "EXT-062": "uncertain -> uncertain",
+    "EXT-063": "uncertain -> uncertain",
+    "EXT-064": "different -> different",
+    "EXT-065": "different -> different",
+    "EXT-066": "different -> different",
+    "EXT-067": "different -> different",
+    "EXT-068": "different -> different",
+    "EXT-069": "same -> same",
+    "EXT-070": "different -> different",
+    "EXT-071": "uncertain -> uncertain",
+    "EXT-072": "different -> different",
+    "EXT-073": "different -> different",
+    "EXT-074": "different -> different",
+    "EXT-075": "same -> same",
+    "EXT-076": "uncertain -> different",
+    "EXT-077": "different -> different",
+    "EXT-078": "same -> same",
+    "EXT-079": "different -> different",
+    "EXT-080": "same -> same",
+    "EXT-081": "different -> different",
+    "EXT-082": "same -> same",
+    "EXT-083": "different -> different",
+    "EXT-084": "different -> different",
+    "EXT-085": "uncertain -> uncertain",
+    "EXT-086": "different -> different",
+    "EXT-087": "same -> same",
+    "EXT-088": "different -> different",
+    "EXT-089": "same -> same",
+    "EXT-090": "different -> different",
+    "EXT-091": "uncertain -> uncertain",
+    "EXT-092": "uncertain -> uncertain",
+    "EXT-093": "different -> different",
+    "EXT-094": "uncertain -> uncertain",
+    "EXT-095": "uncertain -> uncertain",
+    "EXT-096": "uncertain -> uncertain",
+    "EXT-097": "different -> different",
+    "EXT-098": "same -> same",
+    "EXT-099": "different -> different",
+    "EXT-100": "different -> different",
+    "EXT-101": "same -> same",
+    "EXT-102": "different -> different",
+    "EXT-103": "same -> same",
+    "EXT-104": "uncertain -> uncertain",
+    "EXT-105": "different -> different",
+    "EXT-106": "different -> different",
+    "EXT-107": "different -> different",
+    "EXT-108": "different -> different",
+    "EXT-109": "different -> different",
+    "EXT-110": "different -> different",
+    "EXT-111": "different -> different",
+    "EXT-112": "different -> different",
+    "EXT-113": "uncertain -> uncertain",
+    "EXT-114": "uncertain -> uncertain",
+    "EXT-115": "different -> different",
+    "EXT-116": "different -> different",
+    "EXT-117": "different -> different",
+    "EXT-118": "same -> same",
+    "EXT-119": "different -> different",
+    "EXT-120": "same -> same",
+    "EXT-121": "different -> different",
+    "EXT-122": "same -> same",
+    "EXT-123": "uncertain -> uncertain",
+    "EXT-124": "different -> different",
+    "EXT-125": "different -> different",
+    "EXT-126": "different -> different",
+    "EXT-127": "different -> different",
+    "EXT-128": "different -> different",
+    "EXT-129": "different -> uncertain",
+    "EXT-130": "different -> different",
+    "EXT-131": "different -> different",
+    "EXT-132": "different -> different",
+    "EXT-133": "different -> different",
+    "EXT-134": "different -> different",
+    "HLD-001": "same -> same",
+    "HLD-002": "different -> different",
+    "HLD-003": "different -> different",
+    "HLD-004": "uncertain -> uncertain",
+    "HLD-005": "different -> different",
+    "HLD-006": "uncertain -> uncertain",
+    "HLD-007": "uncertain -> uncertain",
+    "HLD-008": "different -> different",
+    "HLD-009": "different -> different",
+    "HLD-010": "uncertain -> uncertain",
+    "HLD-011": "uncertain -> uncertain",
+    "HLD-012": "different -> different",
+    "HLD-013": "same -> same",
+    "HLD-014": "different -> different",
+    "HLD-015": "same -> same",
+    "HLD-016": "different -> different",
+    "HLD-017": "same -> same",
+    "HLD-018": "different -> different",
+    "HLD-019": "same -> same",
+    "HLD-020": "different -> different",
+    "HLD-021": "different -> different",
+    "HLD-022": "different -> different",
+    "HLD-023": "different -> different",
+    "HLD-024": "different -> different",
+    "HLD-025": "same -> same",
+    "HLD-026": "different -> different",
+    "HLD-027": "uncertain -> uncertain",
+    "HLD-028": "different -> different",
+    "HLD-029": "same -> same",
+    "HLD-030": "different -> different",
+    "HLD-031": "uncertain -> uncertain",
+    "HLD-032": "same -> same",
+    "HLD-033": "same -> same",
+    "HLD-034": "different -> different"
+  },
+  "synthetic": {
+    "alertOnly": {
+      "1.0.0": {
+        "verdict": "different",
+        "kind": null,
+        "reasons": [
+          "role changed: \"(none)\" -> \"alert\""
+        ],
+        "score": 0
+      },
+      "1.1.0": {
+        "verdict": "same",
+        "kind": null,
+        "reasons": [
+          "now has role=\"alert\", same accessible name \"changes saved\""
+        ],
+        "score": 1
+      }
+    },
+    "results": [
+      {
+        "caseId": "WR-01-message",
+        "pair": "WR-01",
+        "change": "Only the locator changes",
+        "answers": {
+          "1.0.0": {
+            "verdict": "same",
+            "kind": null,
+            "reasons": [
+              "same role and accessible name \"changes saved\""
+            ],
+            "score": 1
+          },
+          "1.1.0": {
+            "verdict": "same",
+            "kind": null,
+            "reasons": [
+              "same role and accessible name \"changes saved\""
+            ],
+            "score": 1
+          }
+        },
+        "containsMessage": false,
+        "truth": "correct",
+        "controls": {
+          "before": 0,
+          "after": 0
+        },
+        "rules": {
+          "A": false,
+          "B": false
+        }
+      },
+      {
+        "caseId": "WR-01-panel",
+        "pair": "WR-01",
+        "change": "Only the locator changes",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+            ],
+            "score": 0.6666666666666666
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+            ],
+            "score": 0.6666666666666666
+          }
+        },
+        "containsMessage": true,
+        "truth": "incorrect",
+        "controls": {
+          "before": 0,
+          "after": 1
+        },
+        "rules": {
+          "A": false,
+          "B": true
+        }
+      },
+      {
+        "caseId": "WR-02-message",
+        "pair": "WR-02",
+        "change": "The message becomes \"Changes saved successfully\"",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+            ],
+            "score": 0.6666666666666666
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+            ],
+            "score": 0.6666666666666666
+          }
+        },
+        "containsMessage": false,
+        "truth": "correct",
+        "controls": {
+          "before": 0,
+          "after": 0
+        },
+        "rules": {
+          "A": false,
+          "B": false
+        }
+      },
+      {
+        "caseId": "WR-02-panel",
+        "pair": "WR-02",
+        "change": "The message becomes \"Changes saved successfully\"",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+            ],
+            "score": 0.5
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+            ],
+            "score": 0.5
+          }
+        },
+        "containsMessage": true,
+        "truth": "incorrect",
+        "controls": {
+          "before": 0,
+          "after": 1
+        },
+        "rules": {
+          "A": false,
+          "B": true
+        }
+      },
+      {
+        "caseId": "WR-03-message",
+        "pair": "WR-03",
+        "change": "The heading above the message is gone",
+        "answers": {
+          "1.0.0": {
+            "verdict": "same",
+            "kind": null,
+            "reasons": [
+              "same role and accessible name \"changes saved\""
+            ],
+            "score": 1
+          },
+          "1.1.0": {
+            "verdict": "same",
+            "kind": null,
+            "reasons": [
+              "same role and accessible name \"changes saved\""
+            ],
+            "score": 1
+          }
+        },
+        "containsMessage": false,
+        "truth": "correct",
+        "controls": {
+          "before": 0,
+          "after": 0
+        },
+        "rules": {
+          "A": false,
+          "B": false
+        }
+      },
+      {
+        "caseId": "WR-03-panel",
+        "pair": "WR-03",
+        "change": "The heading above the message is gone",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (possible copy edit)"
+            ],
+            "score": 0.6666666666666666
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved email\" (the old text plus more, outside its old context: possibly a container around the element)"
+            ],
+            "score": 0.6666666666666666
+          }
+        },
+        "containsMessage": true,
+        "truth": "incorrect",
+        "controls": {
+          "before": 0,
+          "after": 1
+        },
+        "rules": {
+          "A": true,
+          "B": true
+        }
+      },
+      {
+        "caseId": "WR-04-message",
+        "pair": "WR-04",
+        "change": "The message gets longer and the heading is gone",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (possible copy edit)"
+            ],
+            "score": 0.6666666666666666
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully\" (the old text plus more, outside its old context: possibly a container around the element)"
+            ],
+            "score": 0.6666666666666666
+          }
+        },
+        "containsMessage": false,
+        "truth": "correct",
+        "controls": {
+          "before": 0,
+          "after": 0
+        },
+        "rules": {
+          "A": true,
+          "B": false
+        }
+      },
+      {
+        "caseId": "WR-04-panel",
+        "pair": "WR-04",
+        "change": "The message gets longer and the heading is gone",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (possible copy edit)"
+            ],
+            "score": 0.5
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved successfully email\" (the old text plus more, outside its old context: possibly a container around the element)"
+            ],
+            "score": 0.5
+          }
+        },
+        "containsMessage": true,
+        "truth": "incorrect",
+        "controls": {
+          "before": 0,
+          "after": 1
+        },
+        "rules": {
+          "A": true,
+          "B": true
+        }
+      },
+      {
+        "caseId": "WR-05-message",
+        "pair": "WR-05",
+        "change": "The message gets a Dismiss button",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss\" (possible copy edit)"
+            ],
+            "score": 0.6666666666666666
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss\" (possible copy edit)"
+            ],
+            "score": 0.6666666666666666
+          }
+        },
+        "containsMessage": false,
+        "truth": "correct",
+        "controls": {
+          "before": 0,
+          "after": 1
+        },
+        "rules": {
+          "A": false,
+          "B": true
+        }
+      },
+      {
+        "caseId": "WR-05-panel",
+        "pair": "WR-05",
+        "change": "The message gets a Dismiss button",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+            ],
+            "score": 0.5
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+            ],
+            "score": 0.5
+          }
+        },
+        "containsMessage": true,
+        "truth": "incorrect",
+        "controls": {
+          "before": 0,
+          "after": 2
+        },
+        "rules": {
+          "A": false,
+          "B": true
+        }
+      },
+      {
+        "caseId": "WR-06-message",
+        "pair": "WR-06",
+        "change": "The same Dismiss button is beside the message",
+        "answers": {
+          "1.0.0": {
+            "verdict": "same",
+            "kind": null,
+            "reasons": [
+              "same role and accessible name \"changes saved\""
+            ],
+            "score": 1
+          },
+          "1.1.0": {
+            "verdict": "same",
+            "kind": null,
+            "reasons": [
+              "same role and accessible name \"changes saved\""
+            ],
+            "score": 1
+          }
+        },
+        "containsMessage": false,
+        "truth": "correct",
+        "controls": {
+          "before": 0,
+          "after": 0
+        },
+        "rules": {
+          "A": false,
+          "B": false
+        }
+      },
+      {
+        "caseId": "WR-06-panel",
+        "pair": "WR-06",
+        "change": "The same Dismiss button is beside the message",
+        "answers": {
+          "1.0.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+            ],
+            "score": 0.5
+          },
+          "1.1.0": {
+            "verdict": "uncertain",
+            "kind": null,
+            "reasons": [
+              "accessible name changed but overlaps: \"changes saved\" -> \"changes saved dismiss email\" (possible copy edit)"
+            ],
+            "score": 0.5
+          }
+        },
+        "containsMessage": true,
+        "truth": "incorrect",
+        "controls": {
+          "before": 0,
+          "after": 2
+        },
+        "rules": {
+          "A": false,
+          "B": true
+        }
+      }
+    ]
+  },
+  "rules": {
+    "A": {
+      "recorded": {
+        "uncertain": 36,
+        "decidable": 36,
+        "unknown": [],
+        "wrongCaught": [
+          "HLM-06",
+          "EXT-023",
+          "EXT-094"
+        ],
+        "rightRejected": []
+      },
+      "synthetic": {
+        "uncertain": 9,
+        "decidable": 9,
+        "unknown": [],
+        "wrongCaught": [
+          "WR-03-panel",
+          "WR-04-panel"
+        ],
+        "rightRejected": [
+          "WR-04-message"
+        ]
+      }
+    },
+    "B": {
+      "recorded": {
+        "uncertain": 36,
+        "decidable": 36,
+        "unknown": [],
+        "wrongCaught": [
+          "HLM-06",
+          "EXT-023"
+        ],
+        "rightRejected": []
+      },
+      "synthetic": {
+        "uncertain": 9,
+        "decidable": 9,
+        "unknown": [],
+        "wrongCaught": [
+          "WR-01-panel",
+          "WR-02-panel",
+          "WR-03-panel",
+          "WR-04-panel",
+          "WR-05-panel",
+          "WR-06-panel"
+        ],
+        "rightRejected": [
+          "WR-05-message"
+        ]
+      }
+    }
+  }
+}

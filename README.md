@@ -108,6 +108,13 @@ the page states matched. Both runs rejected three correct repairs and left one o
 
 [Results by scenario](docs/EXTERNAL_COMPARISON.md) · [How the replay was checked](docs/EXTERNAL_EVALUATION.md)
 
+## HealGuard 1.1.0
+
+The benchmark stays on 1.0.0. On the same 186 recorded repairs, 1.1.0 changes two verdicts: the plus button healed to minus is
+now rejected, and the error box that became an alert is no longer rejected but `uncertain`. The login error healed to the whole
+form still passes by default. Two stricter rules for that case were simulated: both catch it, and each rejects a legitimate
+message too. [Comparison](docs/HEALGUARD_VERSION_COMPARISON.md)
+
 ## Quick start
 
 Node 24.12 or newer. The commands are the same in PowerShell, on Linux and on macOS.
@@ -140,7 +147,7 @@ and Chrome. All commands and options: [Reproducibility](docs/REPRODUCIBILITY.md)
 
 [Version history and findings](docs/VERSION_REPORT.md) · [Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOLOGY.md) · [Datasets](docs/DATASET.md) ·
 [Metrics](docs/METRICS.md) · [Results](docs/BENCHMARK_RESULTS.md) · [Wrong heals](docs/WRONG_HEAL_ANALYSIS.md) ·
-[Single cases](docs/HEALGUARD_INVESTIGATION.md) · [External evaluation](docs/EXTERNAL_EVALUATION.md) ·
+[Single cases](docs/HEALGUARD_INVESTIGATION.md) · [HealGuard 1.1.0](docs/HEALGUARD_VERSION_COMPARISON.md) · [External evaluation](docs/EXTERNAL_EVALUATION.md) ·
 [Performance](docs/PERFORMANCE.md) · [Reproducibility](docs/REPRODUCIBILITY.md) ·
 [Limitations](docs/LIMITATIONS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md)
 

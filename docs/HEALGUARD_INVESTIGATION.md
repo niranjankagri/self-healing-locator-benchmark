@@ -100,4 +100,29 @@ Two pull requests followed later that day. Both came after the tested release, s
   old one. The verdict is still `uncertain`.
 - [HealGuard #6](https://github.com/SuneetMalhotra/healguard/pull/6) documents two known limits and changes no verdict.
 
+### Release 1.1.0
+
+[HealGuard 1.1.0](https://www.npmjs.com/package/healguard/v/1.1.0) of 30 December 2026 contains both, and
+[#8](https://github.com/SuneetMalhotra/healguard/pull/8): a message that gains `role="alert"`, `"status"` or `"log"` and keeps its
+text and tag is not rejected for the new role any more. Both releases were run on the same 186 recorded repairs
+([comparison](HEALGUARD_VERSION_COMPARISON.md)):
+
+- **EXT-076** goes from `uncertain` to `different`, so the default mode stops it.
+- **EXT-129**, the real error box, goes from `different` to `uncertain`. The false alarm is gone. It is not `same`, because the
+  heading changed too.
+- **HLM-06** stays `uncertain`, with a reason that names a possible container.
+
+### The open question: when is a box around the message a wrong heal?
+
+[Issue #9](https://github.com/SuneetMalhotra/healguard/issues/9) proposes two rules that would turn such an `uncertain` into
+`different`. Simulated on the recorded repairs, both catch HLM-06 and reject no right one. On twelve synthetic pages made for this
+question, both have a cost:
+
+- **A, the heading or container is gone,** also rejects a message that was reworded on a page that lost its heading (WR-04). It
+  misses a box that is still under the old heading.
+- **B, there are controls inside now,** catches every box of these pages, and also rejects a message that got a Dismiss button (WR-05).
+
+In all six pairs, the wrong element contains the message as an element of its own, and the right one does not. Neither rule looks at that.
+Six invented pages do not show that such a check would work in general.
+
 EXT-076 is not one of the 18 original heals, so it plays no part in the [external comparison](EXTERNAL_COMPARISON.md).
