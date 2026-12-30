@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { classify, computeMetrics, ratio, type Decision, type Metrics } from '../metrics/metrics.ts';
 import type { CaseInput, Classification, GroundTruth, Verdict } from '../models/types.ts';
 import {
@@ -5,8 +6,10 @@ import {
   STATUS,
   type Agreement,
   type Comparison,
+  type ControlRow,
   type ErrorLists,
   type ExternalFormat,
+  type LabelDifference,
   type Reference,
   type Relation,
   type ResolvedRow,
@@ -66,6 +69,9 @@ function conditions({ run }: Reference, { tool, environment }: Submission): stri
     if (tool.version !== ours) notes.push(`HealGuard ${tool.version} instead of ${ours}`);
     if (tool.commit) notes.push(`HealGuard built from commit ${tool.commit}`);
   }
+  const node = environment?.node?.replace(/^v/, '');
+  if (node && node !== run.node.replace(/^v/, ''))
+    notes.push(`Node ${node} instead of ${run.node.replace(/^v/, '')}`);
   const browser = environment?.browser;
   const own = `${run.browser.name} ${run.browser.version}`;
   if (!browser) notes.push('the external browser is not known');
@@ -103,8 +109,18 @@ export interface ComparisonInput {
   reference: Reference;
   cases: CaseInput[];
   truths: GroundTruth[];
-  external: { format: ExternalFormat; rows: ResolvedRow[] } | null;
+  external: { format: ExternalFormat; rows: ResolvedRow[]; controls: ControlRow[] } | null;
 }
+
+/** The evaluator saw the labels, so a copy that differs is worth a look. It never changes the ground truth. */
+const labelDifferences = (rows: ResolvedRow[], truths: Map<string, Classification>): LabelDifference[] =>
+  rows.flatMap(({ entry, scenarioId, exclusion }) => {
+    const truth = truths.get(scenarioId ?? '');
+    const review = entry.step?.review;
+    if (!truth || !scenarioId || !review || exclusion === 'different-proposal') return [];
+    if ((review === 'approved') === (truth === 'correct')) return [];
+    return [{ row: entry.row, scenarioId, review, truth }];
+  });
 
 export function compareResults(input: ComparisonInput): Comparison {
   const { submission, reference, external } = input;
@@ -122,6 +138,10 @@ export function compareResults(input: ComparisonInput): Comparison {
     const benchmark = side(truth, own.verdict, own.reasons);
     const theirs = first?.entry.verdict ? side(truth, first.entry.verdict, first.entry.reasons) : null;
     const decided = theirs !== null && isRight(benchmark) !== isRight(theirs);
+    // Later repeats count too. The lists are compared as they are: joined, a line break could hide a difference
+    const otherReasons = comparable
+      .filter((r) => !isDeepStrictEqual(r.entry.reasons, own.reasons))
+      .map((r) => r.entry.row);
     const excluded = [...new Set(rows.flatMap((r) => r.exclusion ?? []))];
     return {
       scenarioId: own.scenarioId,
@@ -132,7 +152,8 @@ export function compareResults(input: ComparisonInput): Comparison {
       observations: comparable.length,
       basis: first?.basis ?? null,
       relation: relate(benchmark, theirs),
-      sameReasons: theirs && theirs.reasons.join('\n') === benchmark.reasons.join('\n'),
+      sameReasons: theirs && !otherReasons.length,
+      otherReasons,
       supportedByLabel: decided ? (isRight(benchmark) ? 'benchmark' : 'external') : null,
       exclusions: !external || theirs ? [] : excluded.length ? excluded : ['missing'],
     };
@@ -145,7 +166,11 @@ export function compareResults(input: ComparisonInput): Comparison {
     status: statusOf(external, synthetic, common.length),
     synthetic,
     reference,
-    external: external && { submission, ...external },
+    external: external && {
+      submission,
+      ...external,
+      labelDifferences: labelDifferences(external.rows, truths),
+    },
     conditions: external ? conditions(reference, submission) : [],
     scenarios,
     agreement: external && agreementOf(scenarios),

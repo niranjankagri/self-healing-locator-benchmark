@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { sha256Bytes, writeText } from '../utilities/files.ts';
+import { isControl } from './controls.ts';
 import { problem, schemaProblems } from './importer.ts';
 import { STATUS, type Comparison, type Problem, type PublicSummary } from './model.ts';
 import { publicMarkdown } from './report.ts';
@@ -36,13 +37,15 @@ function texts(value: unknown): string[] {
 /** Everything the external side contributed as text, with the folder it came from. */
 function privateTexts(c: Comparison, folder: string): string[] {
   if (!c.external) return [];
-  const { submission: s, rows } = c.external;
+  const { submission: s, rows, controls } = c.external;
   const ofPlan = [...s.mapping, ...s.outOfScope, ...s.confirmed].map((entry) => ({
     reason: '',
     basis: '',
     ...entry,
   }));
-  const ofRows = rows.flatMap(({ entry: e }) => [
+  const ofRows = [...rows, ...controls].flatMap(({ entry: e }) => [
+    e.step?.journey,
+    isControl(e) ? e.step?.review : null,
     e.nativeId,
     e.caller,
     e.originalLocator,
@@ -56,6 +59,8 @@ function privateTexts(c: Comparison, folder: string): string[] {
     s.id,
     s.evaluator,
     s.executedAt,
+    s.receivedAt,
+    s.baseline,
     s.tool?.name,
     s.tool?.commit,
     ...Object.values(s.environment ?? {}),
@@ -95,6 +100,25 @@ export function publicationProblems(
   return problems;
 }
 
+/** The published files belong together, hold only allowed fields and are the waiting state until a result exists. */
+export function publishedProblems(
+  files: Pick<PublicFiles, 'json' | 'markdown'>,
+  waiting: Comparison,
+): Problem[] {
+  const expected = publicFiles(waiting);
+  const problems = publicationProblems(files, [], expected);
+  if (problems.length) return problems;
+  const summary = JSON.parse(files.json) as PublicSummary;
+  if (files.markdown !== publicMarkdown(summary)) {
+    problems.push(problem('the published Markdown is not made from the published JSON'));
+  }
+  if (summary.synthetic) problems.push(problem('the published summary is synthetic'));
+  if (summary.status === STATUS.awaiting && files.json !== expected.json) {
+    problems.push(problem('the published waiting state is not the one of the tracked example'));
+  }
+  return problems;
+}
+
 export interface Targets {
   json: string;
   markdown: string;
@@ -110,6 +134,9 @@ export function publish(
   options: { folder: string; reviewed: string | null; targets: Targets },
 ): Problem[] {
   if (c.synthetic) return [problem('synthetic data is never published as a result')];
+  if (c.external?.submission.baseline === 'last-recorded') {
+    return [problem('the last-recorded baseline explains a difference and is never published as the result')];
+  }
   if (c.status === STATUS.incomplete)
     return [problem('nothing could be compared, so there is no result to publish')];
   const files = publicFiles(c);

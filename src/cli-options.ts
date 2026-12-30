@@ -58,6 +58,8 @@ Options
   --reviewed <sha256>    compare --accept: checksum of the public summary a person has read
   --artifact <zip>       evidence: the downloaded output-chromium.zip
   --submission <folder>  compare: folder with submission.json (default: evaluations/healguard-original-18)
+  --against <folder>     compare: folder with the matched-state replay a last-recorded one is paired with
+  --published            compare: check and show the published summary instead of comparing anything
   --port <n>             serve: port of the dashboard (default 5190)
   --keep-backend         live: leave the Healenium containers running
 `;
@@ -80,6 +82,8 @@ export interface CliOptions extends Settings {
   port: number;
   artifact: string | null;
   submission: string | null;
+  against: string | null;
+  published: boolean;
   reviewed: string | null;
 }
 
@@ -125,6 +129,8 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
         'keep-backend': { type: 'boolean', default: false },
         artifact: { type: 'string' },
         submission: { type: 'string' },
+        against: { type: 'string' },
+        published: { type: 'boolean', default: false },
         reviewed: { type: 'string' },
       },
     });
@@ -142,6 +148,9 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
     throw new UsageError('--accept needs a complete run: leave out scenario, dataset, category and strategy');
   }
   if (command === 'evidence' && !values.artifact) throw new UsageError('evidence needs --artifact <zip>');
+  if (values.published && (values.submission || values.against || values.accept)) {
+    throw new UsageError('--published only shows what is there: leave out submission, against and accept');
+  }
   return {
     ...defaults,
     command,
@@ -166,6 +175,8 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
     port: positive('port', values.port),
     artifact: values.artifact ?? null,
     submission: values.submission ?? null,
+    against: values.against ?? null,
+    published: values.published,
     reviewed: values.reviewed ?? null,
   };
 }

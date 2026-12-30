@@ -1,8 +1,9 @@
-import { parseSeleniumBy, toSeleniumBy } from '../adapters/healenium/locators.ts';
-import type { CaseInput } from '../models/types.ts';
+import { toSeleniumBy } from '../adapters/healenium/locators.ts';
+import type { CaseInput, GroundTruth } from '../models/types.ts';
+import { isControl, normalised, relabelled, resolveControls, sameElement } from './controls.ts';
 import { problem } from './importer.ts';
 import type {
-  ElementState,
+  ControlRow,
   Exclusion,
   ExternalEntry,
   Problem,
@@ -26,15 +27,6 @@ const picks = (s: RowSelector, e: ExternalEntry): boolean =>
 const nameOf = (s: RowSelector): string =>
   [s.row && `row ${s.row}`, s.externalId && `"${s.externalId}"`].filter(Boolean).join(', ');
 
-/** Selenium notation in one spelling, or null when it is another notation. */
-function normalised(locator: string): string | null {
-  try {
-    return toSeleniumBy(parseSeleniumBy(locator.trim()));
-  } catch {
-    return null;
-  }
-}
-
 /** Benchmark ids in any spelling (`hlm 4`, `run-HLM-04`), so a mapping cannot redirect one that is written differently. */
 function benchmarkIds(nativeId: string): string[] {
   const found = nativeId.matchAll(/(?<![a-z0-9])(HLM|EXT|HLD|HEX)[\s_-]*(\d+)(?!\d)/gi);
@@ -47,11 +39,6 @@ function benchmarkIds(nativeId: string): string[] {
     ),
   ];
 }
-
-const same = (a: ElementState, b: ElementState): boolean => {
-  const text = (s: string): string => s.replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 200);
-  return text(a.role) === text(b.role) && text(a.name) === text(b.name);
-};
 
 /** Every field that says something about the scenario, each looked up on its own. */
 function sources(e: ExternalEntry, cases: CaseInput[], plan: Plan): { found: Source[]; problems: Problem[] } {
@@ -144,8 +131,8 @@ function comparable(
   }
   // A person can fill a gap in the file, but not overrule what it shows
   if (
-    (e.recorded && !same(e.recorded, reference.baseline)) ||
-    (e.checked && !same(e.checked, reference.actual))
+    (e.recorded && !sameElement(e.recorded, reference.baseline)) ||
+    (e.checked && !sameElement(e.checked, reference.actual))
   ) {
     return no('different-page-state');
   }
@@ -197,15 +184,19 @@ function contradictions(rows: ResolvedRow[]): Problem[] {
 export function resolveRows(
   entries: ExternalEntry[],
   cases: CaseInput[],
+  truths: GroundTruth[],
   reference: ReferenceScenario[],
   plan: Plan,
-): { rows: ResolvedRow[]; problems: Problem[] } {
+): { rows: ResolvedRow[]; controls: ControlRow[]; problems: Problem[] } {
   const problems = planProblems(entries, cases, plan);
-  if (problems.length) return { rows: [], problems };
+  if (problems.length) return { rows: [], controls: [], problems };
   const byId = new Map(cases.map((c) => [c.id, c]));
   const recorded = new Map(reference.map((r) => [r.scenarioId, r]));
   const confirmed = new Set(plan.confirmed.map((c) => c.scenarioId));
-  const rows = entries.map((entry): ResolvedRow => {
+  // Set apart first: the locator of a control is plain CSS, which no scored row may have
+  const [controls, scored] = [entries.filter(isControl), entries.filter((e) => !isControl(e))];
+  const rows = scored.map((entry): ResolvedRow => {
+    problems.push(...relabelled(entry, cases));
     if (plan.outOfScope.some((s) => picks(s, entry))) {
       problems.push(...outOfScopeProblems(entry, cases, plan));
       return { entry, scenarioId: null, exclusion: null, basis: null };
@@ -217,6 +208,7 @@ export function resolveRows(
     if (!c || !own) return { entry, scenarioId: null, exclusion: null, basis: null };
     return { entry, scenarioId: c.id, ...comparable(entry, c, own, confirmed.has(c.id)) };
   });
-  problems.push(...contradictions(rows));
-  return { rows, problems };
+  const paired = resolveControls(controls, rows, { cases, truths, reference, plan });
+  problems.push(...contradictions(rows), ...paired.problems);
+  return { rows, controls: paired.controls, problems };
 }

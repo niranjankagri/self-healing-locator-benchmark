@@ -26,8 +26,10 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run validate
-      - name: External evaluation status and comparison
-        run: npm run --silent compare >> "$GITHUB_STEP_SUMMARY"
+      - name: The empty example of an external evaluation still gives the waiting report
+        run: npm run --silent compare | grep -F 'Awaiting external evaluation results'
+      - name: Published external comparison
+        run: npm run --silent compare:published >> "$GITHUB_STEP_SUMMARY"
 
   tests:
     name: Unit and integration tests

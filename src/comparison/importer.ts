@@ -1,4 +1,5 @@
 import { Ajv } from 'ajv';
+import type { Fingerprint } from 'healguard';
 import { fromRoot } from '../configuration/config.ts';
 import type { Verdict } from '../models/types.ts';
 import { readJson } from '../utilities/files.ts';
@@ -9,6 +10,7 @@ import type {
   ExternalFormat,
   ExternalResults,
   Problem,
+  ReviewLabel,
 } from './model.ts';
 
 /** Fields any format may have. They can only take a verdict away. */
@@ -57,6 +59,19 @@ interface HealGuardVerdicts {
   })[];
 }
 
+/** One check() of a replayed journey: a plain list of these, without any metadata of the run. */
+interface JourneyCheck {
+  journey: string;
+  method: string;
+  locator: string;
+  healedTo: string;
+  review: ReviewLabel;
+  verdict: Verdict;
+  reasons: string[];
+  baseline: Fingerprint;
+  actual: Fingerprint;
+}
+
 /** An input that cannot be used, with every problem found. */
 export class SubmissionError extends Error {
   readonly problems: Problem[];
@@ -83,7 +98,7 @@ export function schemaProblems(value: unknown, file: string, definition?: string
   if (!validate) throw new Error(`Schema ${file} has no definition "${definition}"`);
   if (validate(value)) return [];
   return (validate.errors ?? []).map((e) => {
-    const [, index, field] = /^\/(?:results|rows)\/(\d+)\/?(.*)$/.exec(e.instancePath) ?? [];
+    const [, index, field] = /^(?:\/results|\/rows)?\/(\d+)(?:\/(.*))?$/.exec(e.instancePath) ?? [];
     const row = index === undefined ? null : Number(index) + 1;
     const where = row === null ? e.instancePath || 'the file' : field || 'the row';
     return problem(`${where} ${e.message ?? 'is invalid'}`, undefined, row);
@@ -91,13 +106,14 @@ export function schemaProblems(value: unknown, file: string, definition?: string
 }
 
 function detect(value: unknown): ExternalFormat {
+  if (Array.isArray(value) && value.length) return 'journey-checks';
   if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
     if ('rows' in value) return 'healguard-verdicts';
     if ('results' in value) return 'summary' in value ? 'healguard-report' : 'benchmark';
   }
   throw new SubmissionError([
     problem(
-      'unknown format: expected the benchmark format, a HealGuard report.json or a HealGuard verdict file. ' +
+      'unknown format: expected the benchmark format, a HealGuard report.json, a HealGuard verdict file or a list of journey checks. ' +
         'A heals.jsonl ledger holds decisions of HealGuard as healer, not checks of the proposed elements',
     ),
   ]);
@@ -116,7 +132,7 @@ function stateOf(row: Outcome, verdict: Verdict | null | undefined): EntryState 
 
 type Identity = Pick<
   ExternalEntry,
-  'nativeId' | 'caller' | 'originalLocator' | 'proposedLocator' | 'recorded' | 'checked'
+  'nativeId' | 'caller' | 'originalLocator' | 'proposedLocator' | 'recorded' | 'checked' | 'step'
 >;
 
 function entry(
@@ -137,6 +153,7 @@ function entry(
     proposedLocator: null,
     recorded: null,
     checked: null,
+    step: null,
     ...identity,
     state,
     verdict: checked ? (verdict ?? null) : null,
@@ -213,6 +230,30 @@ const fromBenchmark = (rows: BenchmarkRow[]): ExternalEntry[] =>
     ),
   );
 
+function fromJourneys(checks: JourneyCheck[]): ExternalEntry[] {
+  const seen = new Map<string, number>();
+  const state = ({ role, name }: Fingerprint): ElementState => ({ role, name });
+  return checks.map((c, i) => {
+    const key = JSON.stringify([c.journey, c.method, c.locator, c.healedTo, c.review]);
+    const occurrence = (seen.get(key) ?? 0) + 1;
+    seen.set(key, occurrence);
+    return entry(
+      i,
+      {
+        caller: c.method,
+        originalLocator: c.locator,
+        proposedLocator: c.healedTo,
+        recorded: state(c.baseline),
+        checked: state(c.actual),
+        step: { journey: c.journey, occurrence, review: c.review },
+      },
+      {},
+      c.verdict,
+      c.reasons,
+    );
+  });
+}
+
 /** Reads a raw result file without changing any verdict. */
 export function parseExternal(value: unknown): ExternalResults {
   const format = detect(value);
@@ -230,5 +271,7 @@ export function parseExternal(value: unknown): ExternalResults {
       const file = value as HealGuardVerdicts;
       return { format, toolName: null, toolVersion: file.healguard_version, entries: fromVerdicts(file) };
     }
+    case 'journey-checks':
+      return { format, toolName: null, toolVersion: null, entries: fromJourneys(value as JourneyCheck[]) };
   }
 }

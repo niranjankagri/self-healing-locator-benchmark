@@ -99,9 +99,10 @@ flowchart LR
 
 ## External evaluation
 
-**Status: Awaiting external evaluation results.** HealGuard's answers for the 18 original heals can be compared with those of
-another evaluator, scenario by scenario. [How it works](docs/EXTERNAL_EVALUATION.md) ·
-[Current report](docs/EXTERNAL_COMPARISON.md). Files from an evaluator stay private; only a reviewed summary is published.
+An independent replay of HealGuard 1.0.0 reproduced the verdicts and reasons for **all 18 original repairs** when
+the page states matched. Both runs rejected three correct repairs and left one of the two wrong repairs uncertain.
+
+[Results by scenario](docs/EXTERNAL_COMPARISON.md) · [How the replay was checked](docs/EXTERNAL_EVALUATION.md)
 
 ## Quick start
 

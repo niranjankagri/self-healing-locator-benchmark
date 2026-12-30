@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
   "id": "healguard-original-18",
-  "status": "Awaiting external evaluation results",
+  "status": "External evaluation results compared",
   "synthetic": false,
   "subject": {
     "repository": "https://github.com/niranjankagri/healenium-self-healing-tests",
@@ -39,7 +39,7 @@
       "groundTruth": "429d5c05c0e84c658f0b6ecd0bd7ac99925459767053bc86172f6635acf41f79"
     }
   },
-  "externalVersion": null,
+  "externalVersion": "1.0.0",
   "rowsOutOfScope": 0,
   "scenarios": [
     {
@@ -53,8 +53,11 @@
           "same role and name, but page context (heading/container/label) changed"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -70,8 +73,11 @@
           "same role and name, but page context (heading/container/label) changed"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -87,8 +93,11 @@
           "accessible name changed: \"log in\" -> \"sign in\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "different",
+        "outcome": "FP"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -104,8 +113,11 @@
           "accessible name changed but overlaps: \"add to cart\" -> \"add to basket\" (possible copy edit)"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -121,8 +133,11 @@
           "accessible name changed but overlaps: \"add to cart\" -> \"add to basket\" (possible copy edit)"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -138,8 +153,11 @@
           "accessible name changed but overlaps: \"email or password is wrong.\" -> \"welcome back email password sign in email or password is wrong.\" (possible copy edit)"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -155,8 +173,11 @@
           "same role and accessible name \"2\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "same",
+        "outcome": "TN"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -172,8 +193,11 @@
           "same role and accessible name \"€49.00\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "same",
+        "outcome": "TN"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -189,8 +213,11 @@
           "same role and accessible name \"€12.25\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "same",
+        "outcome": "TN"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -206,8 +233,11 @@
           "accessible name changed: \"log out\" -> \"sign out\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "different",
+        "outcome": "FP"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -223,8 +253,11 @@
           "accessible name changed: \"in cart\" -> \"add to basket\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "different",
+        "outcome": "TP"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -240,8 +273,11 @@
           "visible label changed: \"cart 2\" -> \"basket 2\", but the field name / link target is unchanged"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -257,8 +293,11 @@
           "same role and name, but page context (heading/container/label) changed"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -274,8 +313,11 @@
           "same role and name, but page context (heading/container/label) changed"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -291,8 +333,11 @@
           "same role and name, but page context (heading/container/label) changed"
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "uncertain",
+        "outcome": "uncertain"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -308,8 +353,11 @@
           "accessible name changed: \"checkout\" -> \"place order\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "different",
+        "outcome": "FP"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -325,8 +373,11 @@
           "same role and accessible name \"thank you for your order\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "same",
+        "outcome": "TN"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
@@ -342,14 +393,51 @@
           "same role and accessible name \"hs-1014\""
         ]
       },
-      "external": null,
-      "relation": "not-compared",
+      "external": {
+        "verdict": "same",
+        "outcome": "TN"
+      },
+      "relation": "agree",
       "supportedByLabel": null,
       "confirmedByPerson": false,
       "exclusions": []
     }
   ],
-  "agreement": null,
+  "agreement": {
+    "coverage": {
+      "numerator": 18,
+      "denominator": 18,
+      "value": 1,
+      "low": 0.8241207740667156,
+      "high": 1
+    },
+    "equal": {
+      "numerator": 18,
+      "denominator": 18,
+      "value": 1,
+      "low": 0.8241207740667156,
+      "high": 1
+    },
+    "opposite": 0,
+    "certainty": 0,
+    "table": {
+      "same": {
+        "same": 5,
+        "different": 0,
+        "uncertain": 0
+      },
+      "different": {
+        "same": 0,
+        "different": 4,
+        "uncertain": 0
+      },
+      "uncertain": {
+        "same": 0,
+        "different": 0,
+        "uncertain": 9
+      }
+    }
+  },
   "metrics": {
     "benchmark": {
       "counts": {
@@ -515,7 +603,336 @@
         }
       }
     },
-    "common": null
+    "common": {
+      "benchmark": {
+        "counts": {
+          "total": 18,
+          "notApplicable": 0,
+          "applicable": 18,
+          "correct": 16,
+          "incorrect": 2,
+          "tp": 1,
+          "fn": 0,
+          "fp": 3,
+          "tn": 5,
+          "uncertainCorrect": 8,
+          "uncertainIncorrect": 1,
+          "failedCorrect": 0,
+          "failedIncorrect": 0,
+          "unresolvedCorrect": 0,
+          "unresolvedIncorrect": 0
+        },
+        "decisive": {
+          "precision": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25,
+            "low": 0.04558726029536886,
+            "high": 0.6993581599030918
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1,
+            "low": 0.2065493117918027,
+            "high": 1
+          },
+          "specificity": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625,
+            "low": 0.305742392653771,
+            "high": 0.8631557152608771
+          },
+          "accuracy": {
+            "numerator": 6,
+            "denominator": 9,
+            "value": 0.6666666666666666,
+            "low": 0.35420213352505864,
+            "high": 0.8794161825659264
+          },
+          "falsePositiveRate": {
+            "numerator": 3,
+            "denominator": 8,
+            "value": 0.375,
+            "low": 0.1368442847391229,
+            "high": 0.694257607346229
+          },
+          "falseNegativeRate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0,
+            "low": 0,
+            "high": 0.7934506882081973
+          },
+          "balancedAccuracy": 0.8125,
+          "f1": 0.4
+        },
+        "overall": {
+          "detectionRate": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "low": 0.09453120463920084,
+            "high": 0.9054687953607992
+          },
+          "escapeRate": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0,
+            "low": 0,
+            "high": 0.6576197760453506
+          },
+          "verifiedRepairRate": {
+            "numerator": 5,
+            "denominator": 16,
+            "value": 0.3125,
+            "low": 0.14164643765150894,
+            "high": 0.5559564434725178
+          },
+          "blockedRepairRate": {
+            "numerator": 3,
+            "denominator": 16,
+            "value": 0.1875,
+            "low": 0.06591599019788685,
+            "high": 0.4300888116754912
+          },
+          "uncertainRate": {
+            "numerator": 9,
+            "denominator": 18,
+            "value": 0.5,
+            "low": 0.2903102136885988,
+            "high": 0.7096897863114012
+          },
+          "abstentionRate": {
+            "numerator": 9,
+            "denominator": 18,
+            "value": 0.5,
+            "low": 0.2903102136885988,
+            "high": 0.7096897863114012
+          },
+          "coverage": {
+            "numerator": 9,
+            "denominator": 18,
+            "value": 0.5,
+            "low": 0.2903102136885988,
+            "high": 0.7096897863114012
+          },
+          "failureRate": {
+            "numerator": 0,
+            "denominator": 18,
+            "value": 0,
+            "low": 0,
+            "high": 0.17587922593328437
+          },
+          "reviewWorkload": {
+            "numerator": 13,
+            "denominator": 18,
+            "value": 0.7222222222222222,
+            "low": 0.4912734325899035,
+            "high": 0.8750024669953034
+          }
+        },
+        "operating": {
+          "lenient": {
+            "wrongRepairsUsed": {
+              "numerator": 1,
+              "denominator": 2,
+              "value": 0.5,
+              "low": 0.09453120463920084,
+              "high": 0.9054687953607992
+            },
+            "rightRepairsStopped": {
+              "numerator": 3,
+              "denominator": 16,
+              "value": 0.1875,
+              "low": 0.06591599019788685,
+              "high": 0.4300888116754912
+            }
+          },
+          "strict": {
+            "wrongRepairsUsed": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0,
+              "low": 0,
+              "high": 0.6576197760453506
+            },
+            "rightRepairsStopped": {
+              "numerator": 11,
+              "denominator": 16,
+              "value": 0.6875,
+              "low": 0.44404355652748206,
+              "high": 0.858353562348491
+            }
+          }
+        }
+      },
+      "external": {
+        "counts": {
+          "total": 18,
+          "notApplicable": 0,
+          "applicable": 18,
+          "correct": 16,
+          "incorrect": 2,
+          "tp": 1,
+          "fn": 0,
+          "fp": 3,
+          "tn": 5,
+          "uncertainCorrect": 8,
+          "uncertainIncorrect": 1,
+          "failedCorrect": 0,
+          "failedIncorrect": 0,
+          "unresolvedCorrect": 0,
+          "unresolvedIncorrect": 0
+        },
+        "decisive": {
+          "precision": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25,
+            "low": 0.04558726029536886,
+            "high": 0.6993581599030918
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1,
+            "low": 0.2065493117918027,
+            "high": 1
+          },
+          "specificity": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625,
+            "low": 0.305742392653771,
+            "high": 0.8631557152608771
+          },
+          "accuracy": {
+            "numerator": 6,
+            "denominator": 9,
+            "value": 0.6666666666666666,
+            "low": 0.35420213352505864,
+            "high": 0.8794161825659264
+          },
+          "falsePositiveRate": {
+            "numerator": 3,
+            "denominator": 8,
+            "value": 0.375,
+            "low": 0.1368442847391229,
+            "high": 0.694257607346229
+          },
+          "falseNegativeRate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0,
+            "low": 0,
+            "high": 0.7934506882081973
+          },
+          "balancedAccuracy": 0.8125,
+          "f1": 0.4
+        },
+        "overall": {
+          "detectionRate": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "low": 0.09453120463920084,
+            "high": 0.9054687953607992
+          },
+          "escapeRate": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0,
+            "low": 0,
+            "high": 0.6576197760453506
+          },
+          "verifiedRepairRate": {
+            "numerator": 5,
+            "denominator": 16,
+            "value": 0.3125,
+            "low": 0.14164643765150894,
+            "high": 0.5559564434725178
+          },
+          "blockedRepairRate": {
+            "numerator": 3,
+            "denominator": 16,
+            "value": 0.1875,
+            "low": 0.06591599019788685,
+            "high": 0.4300888116754912
+          },
+          "uncertainRate": {
+            "numerator": 9,
+            "denominator": 18,
+            "value": 0.5,
+            "low": 0.2903102136885988,
+            "high": 0.7096897863114012
+          },
+          "abstentionRate": {
+            "numerator": 9,
+            "denominator": 18,
+            "value": 0.5,
+            "low": 0.2903102136885988,
+            "high": 0.7096897863114012
+          },
+          "coverage": {
+            "numerator": 9,
+            "denominator": 18,
+            "value": 0.5,
+            "low": 0.2903102136885988,
+            "high": 0.7096897863114012
+          },
+          "failureRate": {
+            "numerator": 0,
+            "denominator": 18,
+            "value": 0,
+            "low": 0,
+            "high": 0.17587922593328437
+          },
+          "reviewWorkload": {
+            "numerator": 13,
+            "denominator": 18,
+            "value": 0.7222222222222222,
+            "low": 0.4912734325899035,
+            "high": 0.8750024669953034
+          }
+        },
+        "operating": {
+          "lenient": {
+            "wrongRepairsUsed": {
+              "numerator": 1,
+              "denominator": 2,
+              "value": 0.5,
+              "low": 0.09453120463920084,
+              "high": 0.9054687953607992
+            },
+            "rightRepairsStopped": {
+              "numerator": 3,
+              "denominator": 16,
+              "value": 0.1875,
+              "low": 0.06591599019788685,
+              "high": 0.4300888116754912
+            }
+          },
+          "strict": {
+            "wrongRepairsUsed": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0,
+              "low": 0,
+              "high": 0.6576197760453506
+            },
+            "rightRepairsStopped": {
+              "numerator": 11,
+              "denominator": 16,
+              "value": 0.6875,
+              "low": 0.44404355652748206,
+              "high": 0.858353562348491
+            }
+          }
+        }
+      }
+    }
   },
   "errors": {
     "benchmark": {
@@ -529,6 +946,16 @@
         "HLM-06"
       ]
     },
-    "external": null
+    "external": {
+      "falsePositives": [
+        "HLM-03",
+        "HLM-10",
+        "HLM-16"
+      ],
+      "missed": [],
+      "undecidedWrong": [
+        "HLM-06"
+      ]
+    }
   }
 }

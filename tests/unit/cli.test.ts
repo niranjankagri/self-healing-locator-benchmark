@@ -47,6 +47,16 @@ describe('command-line options', () => {
     });
   });
 
+  it('tc351 compare: the published report is shown alone, and a pair of folders is read', () => {
+    expect(parseCli(['compare', '--submission', 'a', '--against', 'b'], {})).toMatchObject({
+      submission: 'a',
+      against: 'b',
+      published: false,
+    });
+    expect(parseCli(['compare', '--published'], {}).published).toBe(true);
+    expect(() => parseCli(['compare', '--published', '--accept'], {})).toThrow(UsageError);
+  });
+
   it('tc132 options win over the environment', () => {
     const env = { BENCH_BROWSER: 'firefox', BENCH_WORKERS: '2', BENCH_HEADLESS: 'false' };
     expect(parseCli(['benchmark'], env)).toMatchObject({ browser: 'firefox', workers: 1, headless: false });

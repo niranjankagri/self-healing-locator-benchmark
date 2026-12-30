@@ -1,9 +1,31 @@
 # External evaluation
 
-Someone else runs HealGuard on the 18 original Healenium heals, and this project compares their answers with its own.
-The current state is in [External comparison](EXTERNAL_COMPARISON.md).
+An independent replay reproduced the HealGuard 1.0.0 identity verdicts and reasons for **18 of 18 original repairs**
+on matching page states. See the [scenario results](EXTERNAL_COMPARISON.md) and
+[reviewed JSON](../reports/comparison/healguard-original-18.json).
 
-**Status: Awaiting external evaluation results.** Everything below was tested with invented data only.
+The evaluator replayed six Playwright journeys using the existing Healenium proposals. The review labels were
+visible. The replay measured whether `check()` gave the same answers. It did not rerun Healenium or the effect
+checks. Both runs rejected three correct repairs. Of the two wrong repairs, one was rejected and one was uncertain.
+
+## Why the baseline matters
+
+Each replay contained 42 checks, including two controls. With the baseline recorded at the matching step,
+38 observations matched the reference state and covered all 18 repairs. Every repeat agreed on the reasons.
+Two other observations saw an empty basket on both pages, while the reference for HLM-07 had two items on each.
+
+Keeping only the last recording changed one verdict. For HLM-07, the basket count went from a comparison of
+2 with 2 (`same`) to 0 with 2 (`different`). That left 37 comparable observations covering 17 repairs.
+All 17 agreed. The published comparison uses the matched-state replay alone.
+
+## What the controls showed
+
+The two extra checks tested the intended elements. They add no scored repairs.
+
+- **HLM-06.** The surrounding login form was `uncertain`. The correct error message was `different` after it
+  gained the alert role.
+- **HLM-11.** The wrong product button and the correct torque wrench button both returned `different`.
+  The correct button's wording had changed.
 
 ## What is compared with what
 
@@ -43,10 +65,14 @@ the evaluator's name and the full comparison are never committed.
    (`sha256sum <file>`, in PowerShell `Get-FileHash <file>`, in lower case).
 4. Run `npm run compare:private`. The console shows a status, counts and a checksum. Everything else is in
    `private/external/comparison/`: `comparison.md` with all details, or `problems.json` if the import was refused.
-5. Solve each problem in `submission.json`, never in the evaluator's file.
+5. If there is a second replay with the `last-recorded` baseline, put it into `private/last-recorded/` in the same way and run
+   `npm run compare:baselines`. See [Two baselines](#two-baselines).
+6. Solve each problem in `submission.json`, never in the evaluator's file.
 
 | Field        | Use                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------ |
+| `baseline`   | Journey checks only, and required there: `matched-state` or `last-recorded`                      |
+| `receivedAt` | Journey checks only: when the file arrived, if nobody knows when it was made                     |
 | `mapping`    | Gives a scenario to a row, by `row` number, `externalId` or both                                 |
 | `outOfScope` | Leaves out a row that is not about these scenarios, with a reason                                |
 | `confirmed`  | Scenarios for which a person checked the proposal and page state, with the basis for saying that |
@@ -58,6 +84,7 @@ the evaluator's name and the full comparison are never committed.
 | Benchmark          | `{ "results": [...] }`, see below                                                             |
 | HealGuard report   | `.healguard/report.json`, as `flush()` writes it                                              |
 | HealGuard verdicts | `{ "healguard_version": "1.0.0", "rows": [...] }`, as in HealGuard's own Healenium evaluation |
+| Journey checks     | `[...]`, a plain list with one entry per `check()` of a replayed journey, see below           |
 
 A row of the benchmark format with everything it can say. Only `verdict` and either `id` or the three heal fields are
 required:
@@ -77,6 +104,28 @@ required:
 }
 ```
 
+A journey check has all of these fields. `baseline` and `actual` are HealGuard's complete fingerprints, shortened here:
+
+```json
+{
+  "journey": "checkout",
+  "method": "HeaderComponent#cartCount",
+  "locator": "By.cssSelector: .cart-count",
+  "healedTo": "By.cssSelector: span.basket-badge",
+  "review": "approved",
+  "verdict": "same",
+  "reasons": ["..."],
+  "baseline": { "role": "", "name": "2" },
+  "actual": { "role": "", "name": "2" }
+}
+```
+
+Such a file says nothing about its own run. If the date of the run is not known, `executedAt` stays `null` and `receivedAt` holds
+the time of receipt. It is shown as that and never as the date of the run. The other formats still need `executedAt`.
+
+`review` is the evaluator's copy of the review label: `approved`, `rejected` or `control-correct-element`. The ground truth of
+this benchmark decides; a label that differs is listed in the private report.
+
 A `heals.jsonl` ledger is refused: it holds what HealGuard found as a healer, not what it says about Healenium's heals.
 
 ### Which scenario a row belongs to
@@ -88,6 +137,13 @@ fit the same scenario.
 - An unknown id is fine if caller, old locator and proposed locator together fit one scenario.
 - HLM-04 and HLM-11 have the same old XPath. The caller and the proposal keep them apart.
 - Two sources that disagree stop the import, with the number of the row.
+
+### Controls
+
+An evaluator can also check the right element for a heal that chose a wrong one, to see whether HealGuard tells the two
+apart. Such a row has the label `control-correct-element`. It must belong to exactly one scored check with the same journey,
+caller and old locator, and its locator must find the element the ground truth names (test tc187). Controls have their own
+table in the private report. They add no scored case, and a scored heal cannot be hidden as a control.
 
 ### Which verdicts are compared
 
@@ -107,10 +163,24 @@ there was nothing to verify.
 | `different-page-state`  | Role or name differ from the preserved run. This cannot be confirmed away                  |
 | `page-state-unverified` | The file does not show role and name before and after, and nobody confirmed the page state |
 
+Repeated checks of one scenario count as one. The reasons of every repeat are compared with those of the benchmark, one by
+one and in order. Other reasons with the same verdict are listed in the private report and are no disagreement.
+
+### Two baselines
+
+A replay can record every element at the same step of the same journey (`matched-state`), or keep one baseline per method and
+locator, where the last recording wins (`last-recorded`). Only the first one can become the published comparison.
+
+`npm run compare:baselines` compares the second one in the same way and pairs both files check by check. It shows which
+recorded elements, verdicts and covered scenarios changed. A check that has no certain pair is listed as missing or ambiguous. The numbers of
+the two files are never added up, and a verdict on another page state is not a disagreement.
+
 ### What stops the import
 
 - The file's checksum, schema or HealGuard version does not fit `submission.json`
 - The evaluation is about another repository or commit
+- A journey file has no baseline mode, or neither a date nor a valid time of receipt
+- A control cannot be paired, is given twice, checks another element, or is mapped or left out by the plan
 - Evaluator, date or tool is missing, or the tool is not HealGuard. A fork under another name is another tool
 - A row marked as out of scope has a known id or mapping, or its heal fits known scenarios
 - A row fits no scenario, or its sources point to different ones
@@ -132,9 +202,10 @@ there was nothing to verify.
 The summary has verdicts, counts and metrics per scenario, and the version of HealGuard. It has no evaluator, reasons, own
 ids, locators, environment, dates, file names or checksums of the external side. Before writing, both files are checked for
 unknown fields, email addresses, local paths and any text of the submission. Nothing is written if a check fails, nothing
-could be compared, the checksum is another one, or the data is synthetic.
+could be compared, the checksum is another one, the baseline is `last-recorded`, or the data is synthetic.
 
-Then change the status in this file and in the README.
+Then change the status in this file and in the README. `npm run compare:published` checks that the two published files belong
+together and prints the report; CI does the same. `npm run compare` keeps showing the empty example.
 
 ## How to read the comparison
 

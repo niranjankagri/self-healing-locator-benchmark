@@ -314,6 +314,235 @@
           }
         }
       }
+    },
+    "journey-checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "journey",
+          "method",
+          "locator",
+          "healedTo",
+          "review",
+          "verdict",
+          "reasons",
+          "baseline",
+          "actual"
+        ],
+        "properties": {
+          "journey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "healedTo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review": {
+            "enum": [
+              "approved",
+              "rejected",
+              "control-correct-element"
+            ]
+          },
+          "verdict": {
+            "enum": [
+              "same",
+              "different",
+              "uncertain"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "baseline": {
+            "$ref": "#/$defs/fingerprint"
+          },
+          "actual": {
+            "$ref": "#/$defs/fingerprint"
+          }
+        }
+      }
+    },
+    "fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tag",
+        "role",
+        "name",
+        "text",
+        "type",
+        "nameAttr",
+        "hrefPath",
+        "label",
+        "heading",
+        "container",
+        "icon",
+        "nearLabel",
+        "dupIndex",
+        "dupCount",
+        "altNames",
+        "peerNames",
+        "slot",
+        "box"
+      ],
+      "properties": {
+        "tag": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "nameAttr": {
+          "type": "string"
+        },
+        "hrefPath": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "container": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "nearLabel": {
+          "type": "string"
+        },
+        "dupIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dupCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "altNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "peerNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "slot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "index",
+            "count"
+          ],
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "box": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "w",
+            "h"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "w": {
+              "type": "number"
+            },
+            "h": {
+              "type": "number"
+            }
+          }
+        },
+        "dom": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "classes",
+            "attrs",
+            "depth",
+            "siblingIndex",
+            "parentTag"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "classes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "attrs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "siblingIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "parentTag": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   }
 }

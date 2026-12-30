@@ -7,7 +7,7 @@ import { acceptVerdicts, gateProblems, reviewProblems } from './benchmark/gates.
 import { runPerformance } from './benchmark/performance.ts';
 import { launch, runBenchmark, type RunOptions } from './benchmark/runner.ts';
 import { COMMANDS, parseCli, USAGE, UsageError, type CliOptions, type Command } from './cli-options.ts';
-import { runCompare } from './comparison/command.ts';
+import { runCompare, showPublished } from './comparison/command.ts';
 import { extractReference, loadReference, REFERENCE_FILE } from './comparison/reference.ts';
 import { DATASET_DIRS, fromRoot, LIVE_PROPOSALS } from './configuration/config.ts';
 import type { DatasetName, RunResults } from './models/types.ts';
@@ -126,7 +126,7 @@ function evidence(options: CliOptions): number {
 }
 
 function compare(options: CliOptions): number {
-  const { code, output, errors } = runCompare(options);
+  const { code, output, errors } = options.published ? showPublished() : runCompare(options);
   process.stdout.write(output);
   for (const error of errors) log.error(error);
   return code;
