@@ -12,8 +12,90 @@ HealGuard 1.1.0 changed two decisions on the saved inputs. It caught a repair th
 and stopped rejecting a valid error message. Both proposals were hand-written. **All 90 Healenium proposals kept
 their identity verdicts.**
 
+[Releases side by side](#the-two-releases-side-by-side) · [All issues](#all-issues-resolved-pending-and-why) ·
 [Version history](#version-history) · [Browser results](#healguard-100-in-the-browser) ·
 [What changed in 1.1.0](#what-changed) · [Open questions](#what-remains-open) · [Reproduction](#evidence-and-reproduction)
+
+## The two releases side by side
+
+|                                                 | HealGuard 1.0.0                                                                                   | HealGuard 1.1.0                                                                                                                           |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Published on npm                                | 24 Dec 2026                                                                                       | 30 Dec 2026                                                                                                                               |
+| Identity check                                  | Compares role, name, form field, link target, row or container, icon and heading                  | Same check, with three changes to names, live messages and explanations                                                                   |
+| Names made only of symbols                      | Always counted as overlapping: plus to minus was `uncertain`                                      | Compared as written: plus to minus is `different`                                                                                         |
+| Message that gains an alert, status or log role | `different`, so the right message was rejected                                                    | `same`, or `uncertain` if its heading or container changed too                                                                            |
+| Reason for a box around the element             | “possible copy edit”                                                                              | “possibly a container around the element”, verdict still `uncertain`                                                                      |
+| Effect check                                    | Compares requests by method and path, navigation, dialogs and page structure                      | Same code                                                                                                                                 |
+| HealGuard’s own healing                         | Proposes, verifies, and abstains when unsure                                                      | Same decisions in our 92 lookups. The maintainer reports faster candidate search: 552 to 210 ms on a 100-row table. We did not measure it |
+| Baseline file                                   | Recorded by 1.0.0 in all our runs                                                                 | Same format; baselines of 1.0.0 work unchanged                                                                                            |
+| Known cost of the update                        | –                                                                                                 | A symbol swapped for a similar one, such as × for ✕, is now `different` too                                                               |
+| What we ran                                     | All 258 cases with actions, 92 own heals, three browsers, timings, independent replay of 18 cases | All 258 cases with actions, 92 own heals, three browsers. Timings were not compared                                                       |
+
+### Results of both releases
+
+All 258 cases with identity and effect check, and 92 lookups of HealGuard’s own healing. The numbers are the same in Chromium,
+Firefox and WebKit. [Complete run](HEALGUARD_1.1.0_BENCHMARK.md)
+
+| Outcome                       |  1.0.0 |   1.1.0 | Change |
+| ----------------------------- | -----: | ------: | -----: |
+| Wrong repairs rejected        | 99/110 | 100/110 |     +1 |
+| Wrong repairs uncertain       |  7/110 |   6/110 |     −1 |
+| Wrong repairs accepted        |  3/110 |   3/110 |      0 |
+| Wrong repairs, action failed  |  1/110 |   1/110 |      0 |
+| Correct repairs rejected      | 35/148 |  34/148 |     −1 |
+| Correct repairs uncertain     | 36/148 |  37/148 |     +1 |
+| Correct repairs accepted      | 77/148 |  77/148 |      0 |
+| Own healing: right element    |  42/92 |   42/92 |      0 |
+| Own healing: wrong element    |   4/92 |    4/92 |      0 |
+| Own healing: left to a person |  30/92 |   30/92 |      0 |
+| Own healing: rejected         |  16/92 |   16/92 |      0 |
+
+## All issues: resolved, pending and why
+
+Issue status on 30 December 2026. No upstream issue is open for F-04 to F-10. With both checks, 1.1.0 leaves **10 of 110 wrong repairs** unrejected: F-03 has two, F-04 three, F-05 two, F-06 two and F-07 one.
+
+### Resolved in 1.1.0
+
+| ID   | Issue                                                     | Kind        | Cases   | 1.0.0                                       | 1.1.0                          | Reason                                                                                                                                                                                                     |
+| ---- | --------------------------------------------------------- | ----------- | ------- | ------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-01 | Plus and minus counted as the same name                   | Defect      | EXT-076 | Wrong repair `uncertain`, passes by default | `different`, rejected          | Names without letters or digits gave two empty word lists, and two empty lists counted as equal. Fixed in [#5](https://github.com/SuneetMalhotra/healguard/pull/5) after this benchmark reported the case. |
+| F-02 | The right error message was rejected for a new alert role | False alarm | EXT-129 | `different`, rejected                       | `uncertain`, passes by default | Fixed in [#8](https://github.com/SuneetMalhotra/healguard/pull/8). It is not `same` because the heading above the message changed too, which still deserves a look.                                        |
+
+### Partly resolved
+
+| ID   | Issue                                           | Kind          | Cases                    | 1.0.0                             | 1.1.0                                             | Reason                                                                                                                                                                                                                                                                                                                                |
+| ---- | ----------------------------------------------- | ------------- | ------------------------ | --------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-03 | A box around the message passes for the message | Open question | HLM-06, EXT-023, EXT-094 | `uncertain`, “possible copy edit” | `uncertain`, now with a warning about a container | The explanation improved, the verdict did not. [Issue #9](https://github.com/SuneetMalhotra/healguard/issues/9) is open: both proposed rules catch more wrong boxes, but each also rejected a correct message on our synthetic pages. The effect check rejects EXT-094; the other two only read text, so there is no action to check. |
+
+### Pending
+
+| ID   | Issue                                        | Kind             | Cases                                                  | 1.0.0                                              | 1.1.0                                | Reason                                                                                                                                                                                                                                   |
+| ---- | -------------------------------------------- | ---------------- | ------------------------------------------------------ | -------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-04 | Same request path, other content             | Documented limit | EXT-122, HLD-032, HEX-confirm-cash                     | Accepted by both checks                            | Accepted by both checks              | The effect check compares method and path, not the body. “Confirm cash” and “confirm bank deposit” look and act alike to it. Assert the product, amount or step in the test.                                                             |
+| F-05 | The same button of another product           | Limit            | EXT-045, EXT-046                                       | `uncertain`, effect `same`                         | Unchanged                            | The button has the same name under another heading. HealGuard doubts it but does not reject it, and the request path is the same for every product. In HLD-011 and HEX-promote-amara the path differs, so the effect check rejects them. |
+| F-06 | Another control that shares words            | Limit            | EXT-063, EXT-104                                       | `uncertain` with both checks                       | Unchanged                            | “Search customers” shares a word with “Search”, like a small copy edit would. The effect check rejects four similar cases (EXT-016, EXT-091, EXT-113, HEX-send-fax), but gives no clear difference in these two.                         |
+| F-07 | A hidden copy of the button                  | Limit            | EXT-096                                                | `uncertain`, then the click times out              | Unchanged                            | The proposal is the hidden mobile checkout button. No effect could be observed, so we count a failed action and not a rejection.                                                                                                         |
+| F-08 | Own healing picked a wrong element           | Limit            | submit-request, confirm-cash, pin-order, adjust-ladder | 4 of 92 lookups                                    | 4 of 92 lookups                      | `heal()` verifies identity only. In all four, a button with the same look now does something else. The effect check tells two of them apart (submit-request, pin-order). In the other two only the request body differs, as in F-04.     |
+| F-09 | Effect capture waits 3 seconds               | Small defect     | No benchmark case                                      | About 3.4 s instead of 0.4 s                       | Unchanged, measured again with 1.1.0 | Only in Chromium, when a response has `cache-control: no-store` and the page never reads it. The verdict stays right. The effect code is the same in both releases. [Measurements](PERFORMANCE.md#one-slow-case)                         |
+| F-10 | The reason does not name the changed heading | Enhancement      | HLM-11, EXT-131                                        | Wrong and right button get the same kind of reason | Unchanged                            | Both are rejected for a new label. Only the heading tells the spirit level from the torque wrench, and the reason leaves it out.                                                                                                         |
+
+### Works as designed
+
+| ID   | Issue                            | Kind                   | Cases                                               | 1.0.0                               | 1.1.0                                                                  | Reason                                                                                                                                                                                                                                                                             |
+| ---- | -------------------------------- | ---------------------- | --------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-11 | Correct repairs rejected         | Documented behaviour   | 34 cases with 1.1.0                                 | 35 of 148 rejected                  | 34 of 148 rejected                                                     | 18 controls have a new label, 8 a new container, 6 another element type or role, and 2 lost their name. A softer rule would let wrong repairs in: of 45 repairs rejected for a new name under the same heading, 39 were wrong. Record the baseline again after an intended change. |
+| F-12 | Same look, other function        | Needs the effect check | EXT-120, HLD-025, HEX-submit-request, HEX-pin-order | Identity `same`, effect `different` | Unchanged                                                              | Nothing about the element shows the change. The effect check rejects all four in both releases, so use both checks for actions.                                                                                                                                                    |
+| F-13 | Page text is not compared        | Documented limit       | Found by the maintainer                             | Not documented                      | Documented in [#6](https://github.com/SuneetMalhotra/healguard/pull/6) | Two buttons with the same toast and another status text have the same effect for HealGuard. A fix needs a new field in the stored effect.                                                                                                                                          |
+| F-14 | A renamed form field is rejected | Documented limit       | Found by the maintainer                             | Not documented                      | Documented in [#6](https://github.com/SuneetMalhotra/healguard/pull/6) | Sometimes a false alarm. The maintainer keeps the rule because a softer one would let two wrong heals in their own data pass.                                                                                                                                                      |
+
+### Outside HealGuard
+
+| ID   | Issue                                      | Kind                    | Cases                       | 1.0.0                                                                                      | 1.1.0                | Reason                                                                                                                                                                   |
+| ---- | ------------------------------------------ | ----------------------- | --------------------------- | ------------------------------------------------------------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| F-15 | Healenium chose the wrong element          | Healenium 3.7.0         | 14 of 90 proposals          | 14 wrong proposals                                                                         | Same saved proposals | 8 of the 14 are caught by asking for a score of 0.5 and a lead of 0.05, the other 6 are not. Only this Healenium version was tested, and it was not run again for 1.1.0. |
+| F-16 | The basket counter disagreed in the replay | Our method, resolved    | HLM-07                      | Fixed in [PR #16](https://github.com/niranjankagri/self-healing-locator-benchmark/pull/16) | –                    | One baseline came from the last page state and not from the same step. Compared at the same step, all 18 verdicts match.                                                 |
+| F-17 | WebKit gives other effects on Windows      | Our setup, known        | EXT-092, HEX-confirm-delete | Effect `uncertain` on Windows                                                              | Same with 1.1.0      | WebKit on Windows does not focus a clicked button. All published numbers come from Linux, where the browsers agree.                                                      |
+| F-18 | Weak evidence for the rules of issue #9    | Our test pages, pending | WR-01 to WR-06              | –                                                                                          | Simulated only       | Every synthetic panel has a control inside, and only four correct recorded repairs could have been rejected at all. Panels without controls are the next test.           |
 
 ## Version history
 
@@ -239,5 +321,6 @@ JS
 ### Updating this report
 
 Update this file and [the HTML edition](version-report.html) together. When the next version is tested, add a dated entry with package versions, dataset versions, run link and scope.
+Give every new finding the next `F-` number and keep its status and reason the same in both files; a test compares them.
 Keep earlier results intact. Record changed case IDs, explanations, false alarms, missed repairs and unresolved
 questions. Link fresh browser runs separately from fingerprint replays.

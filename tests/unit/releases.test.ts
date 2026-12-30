@@ -231,3 +231,63 @@ describe('two releases on the complete benchmark', () => {
     expect(code('healguard')).toBe(code('healguard-v110'));
   });
 });
+
+describe('version report', () => {
+  const html = fs.readFileSync(fromRoot('docs', 'version-report.html'), 'utf8').replace(/\s+/g, ' ');
+  const markdown = fs.readFileSync(fromRoot('docs', 'VERSION_REPORT.md'), 'utf8').replace(/ +/g, ' ');
+  const plain = (text: string) =>
+    text
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/&amp;/g, '&')
+      .replace(/[\s`]+/g, '');
+
+  it('tc392 both editions show the stored results of both releases', () => {
+    const { chromium } = readJson<BenchmarkComparison>(REVIEWED_BENCHMARK.json);
+    if (!chromium) throw new Error('No Chromium results');
+    const counts = (release: ReleaseId) => {
+      const { incorrect, correct } = chromium.strategies.E.all[release];
+      return [
+        ['Wrong repairs rejected', `${incorrect.reject}/110`],
+        ['Wrong repairs uncertain', `${incorrect.uncertain}/110`],
+        ['Wrong repairs accepted', `${incorrect.accept}/110`],
+        ['Correct repairs rejected', `${correct.reject}/148`],
+        ['Correct repairs uncertain', `${correct.uncertain}/148`],
+        ['Correct repairs accepted', `${correct.accept}/148`],
+      ];
+    };
+    const after = counts('1.1.0');
+    counts('1.0.0').forEach(([label, before], i) => {
+      expect(markdown).toContain(`| ${label} | ${before} | ${after[i]?.[1]} |`);
+      expect(html.replace(/> </g, '><')).toContain(
+        `<th scope="row">${label}</th><td>${before}</td><td>${after[i]?.[1]}</td>`,
+      );
+    });
+  });
+
+  it('tc393 both editions list the same issues with the same status and reason', () => {
+    const fromHtml = [...html.matchAll(/<article id="f-\d+">.*?<\/article>/g)].map(([a]) =>
+      plain(a.replace(/<dt>.*?<\/dt>/g, '')),
+    );
+    const fromMarkdown = markdown
+      .split('\n')
+      .filter((line) => /^\| F-\d+ \|/.test(line))
+      .map((line) => plain(line.replace(/\|/g, ' ')));
+    expect(fromHtml.length).toBe(18);
+    expect(fromHtml).toEqual(fromMarkdown);
+    const section = (text: string, title: string) => text.indexOf(title);
+    for (const text of [
+      html.slice(html.indexOf('id="issues"')),
+      markdown.slice(markdown.indexOf('## All issues')),
+    ]) {
+      const order = [
+        'Resolved in 1.1.0',
+        'Partly resolved',
+        'Pending',
+        'Works as designed',
+        'Outside HealGuard',
+      ].map((t) => section(text, t));
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+    }
+  });
+});
