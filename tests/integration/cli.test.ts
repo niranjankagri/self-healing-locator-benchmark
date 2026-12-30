@@ -68,6 +68,12 @@ describe('command line', () => {
     expect(fs.readFileSync(fromRoot('docs', 'EXTERNAL_COMPARISON.md'), 'utf8')).toBe(published);
   });
 
+  it('tc350 compare --published checks and prints the tracked report', () => {
+    const shown = cli('compare', '--published');
+    expect(shown.status, shown.stderr).toBe(0);
+    expect(shown.stdout).toBe(fs.readFileSync(fromRoot('docs', 'EXTERNAL_COMPARISON.md'), 'utf8'));
+  });
+
   it('tc312 a private import leaves nothing in the console, the output folder or any file git can see', () => {
     // A new marker on every run: whatever contains it can only come from this submission
     const marker = `evaluator${randomBytes(6).toString('hex')}`;

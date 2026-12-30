@@ -20,6 +20,12 @@ export interface RowSelector {
 }
 
 /**
+ * `matched-state`: every element was recorded at the same step of the same journey. `last-recorded`: one baseline per
+ * method and locator, and the last recording wins. That one explains a difference and is never published as the result.
+ */
+export type BaselineMode = 'matched-state' | 'last-recorded';
+
+/**
  * Describes one external evaluation. The tracked example has no raw file; a real one lives in `private/`, because
  * this file names the evaluator.
  */
@@ -31,6 +37,10 @@ export interface Submission {
   subject: { repository: string; commit: string };
   evaluator: string | null;
   executedAt: string | null;
+  /** When the file arrived. Only a journey file may have this instead of a run date; it never stands in for one. */
+  receivedAt?: string | null;
+  /** How the baselines of a journey file were chosen. Required there, unused elsewhere. */
+  baseline?: BaselineMode | null;
   tool: { name: string; version: string; commit: string | null } | null;
   environment: { os?: string; node?: string; browser?: string } | null;
   raw: { file: string; sha256: string } | null;
@@ -42,7 +52,17 @@ export interface Submission {
   confirmed: { scenarioId: string; basis: string }[];
 }
 
-export type ExternalFormat = 'benchmark' | 'healguard-report' | 'healguard-verdicts';
+export type ExternalFormat = 'benchmark' | 'healguard-report' | 'healguard-verdicts' | 'journey-checks';
+
+/** The evaluator's copy of the review label. A control checks the right element for a heal that was wrong. */
+export type ReviewLabel = 'approved' | 'rejected' | 'control-correct-element';
+
+/** Where a check happened in a replay. `occurrence` counts equal checks in one journey, from 1. */
+export interface JourneyStep {
+  journey: string;
+  occurrence: number;
+  review: ReviewLabel;
+}
 
 /** Role and name of an element, enough to see in which state a page was. */
 export interface ElementState {
@@ -68,6 +88,8 @@ export interface ExternalEntry {
   verdict: Verdict | null;
   reasons: string[];
   score: number | null;
+  /** Null for every format but the journey file. */
+  step: JourneyStep | null;
 }
 
 export interface ExternalResults {
@@ -94,6 +116,25 @@ export interface ResolvedRow {
   exclusion: Exclusion | null;
   /** The file itself shows proposal and page state, or a person confirmed them. */
   basis: 'file' | 'person' | null;
+}
+
+/** A check of the right element, beside the scored check of the wrong one. It is never a scored case. */
+export interface ControlRow {
+  entry: ExternalEntry;
+  scenarioId: string;
+  /** Row of the scored check in the same journey. */
+  pairedRow: number;
+  pairedVerdict: Verdict | null;
+  /** The recorded element is the reference's, and the checked one passes the assertion of the ground truth. */
+  sameState: boolean;
+}
+
+/** A scored row whose review label is not the one of the ground truth. The ground truth decides. */
+export interface LabelDifference {
+  row: number;
+  scenarioId: string;
+  review: ReviewLabel;
+  truth: Classification;
 }
 
 /** `message` is safe to print anywhere; `detail` may quote the private file. */
@@ -154,8 +195,10 @@ export interface ScenarioComparison {
   observations: number;
   basis: ResolvedRow['basis'];
   relation: Relation;
-  /** Both sides give the same reasons. Null when there is nothing to compare. */
+  /** Every comparable row gives exactly the reasons of the benchmark. Null when there is nothing to compare. */
   sameReasons: boolean | null;
+  /** The comparable rows with other reasons, whatever their verdict. */
+  otherReasons: number[];
   /** The side whose decision matches the label; null when both, neither or only one side decided. */
   supportedByLabel: 'benchmark' | 'external' | null;
   /** Empty when the scenario is compared or nothing was submitted. */
@@ -189,7 +232,13 @@ export interface Comparison {
   synthetic: boolean;
   reference: Reference;
   /** What was submitted, or null while nothing was. */
-  external: { submission: Submission; format: ExternalFormat; rows: ResolvedRow[] } | null;
+  external: {
+    submission: Submission;
+    format: ExternalFormat;
+    rows: ResolvedRow[];
+    controls: ControlRow[];
+    labelDifferences: LabelDifference[];
+  } | null;
   /** Differences in version or browser that could explain a different verdict. */
   conditions: string[];
   scenarios: ScenarioComparison[];

@@ -90,3 +90,14 @@ other pairs of symbols.
 
 README, PRODUCT.md, API and effect documentation, tests, changelog, and all issues and pull requests, open and closed. On 29 December
 2026 there were four closed pull requests and no issues. None of them is about these cases.
+
+## What changed upstream afterwards
+
+Two pull requests followed later that day. Both came after the tested release, so every answer above stays the answer of 1.0.0.
+
+- [HealGuard #5](https://github.com/SuneetMalhotra/healguard/pull/5) credits this benchmark. Two different names made only of
+  symbols are now `different`, which fixes EXT-076. For HLM-06 the reason now says that the element may be a container around the
+  old one. The verdict is still `uncertain`.
+- [HealGuard #6](https://github.com/SuneetMalhotra/healguard/pull/6) documents two known limits and changes no verdict.
+
+EXT-076 is not one of the 18 original heals, so it plays no part in the [external comparison](EXTERNAL_COMPARISON.md).

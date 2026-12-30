@@ -1,11 +1,14 @@
 import type { Metrics } from '../metrics/metrics.ts';
 import type { Verdict } from '../models/types.ts';
 import { number, share, table } from '../reporting/format.ts';
+import { changedPairs, type BaselineEffect } from './baselines.ts';
 import {
   STATUS,
   type Comparison,
+  type ElementState,
   type ErrorLists,
   type Exclusion,
+  type ExternalEntry,
   type PublicSummary,
   type Relation,
   type RowSelector,
@@ -207,6 +210,141 @@ export function publicMarkdown(s: PublicSummary): string {
 
 const rowsOf = (s: RowSelector): string => [s.row && `row ${s.row}`, s.externalId].filter(Boolean).join(', ');
 
+const stateOf = (from: ElementState | null, to: ElementState | null): string => {
+  const one = (s: ElementState | null): string => (s ? `${s.role || '(no role)'} "${s.name}"` : 'not shown');
+  return quoted(`${one(from)} -> ${one(to)}`);
+};
+const stepOf = ({ step }: ExternalEntry): string =>
+  step ? quoted(`${step.journey} #${step.occurrence}, ${step.review}`) : '-';
+
+/** Every number is counted from the rows, so it can be reconciled with the file. */
+export function observationCounts(c: Comparison): Record<string, number> {
+  const { rows = [], controls = [] } = c.external ?? {};
+  const label = (review: string): number => rows.filter((r) => r.entry.step?.review === review).length;
+  const compared = c.scenarios.filter((s) => s.external).length;
+  const comparable = rows.filter((r) => r.scenarioId !== null && r.exclusion === null).length;
+  const otherReasons = c.scenarios.flatMap((s) => s.otherReasons).length;
+  return {
+    'Rows in the file': rows.length + controls.length,
+    'Marked approved': label('approved'),
+    'Marked rejected': label('rejected'),
+    'Controls, never scored': controls.length,
+    'Out of scope': rows.filter((r) => r.scenarioId === null).length,
+    'Not comparable': rows.filter((r) => r.exclusion !== null).length,
+    Comparable: comparable,
+    'Repeats beyond the first per scenario': comparable - compared,
+    'Comparable with the reasons of the benchmark': comparable - otherReasons,
+    'Comparable with other reasons': otherReasons,
+  };
+}
+
+function rowDetails(c: Comparison): string[] {
+  const { rows = [], controls = [], labelDifferences = [] } = c.external ?? {};
+  const own = new Map(c.reference.scenarios.map((s) => [s.scenarioId, s]));
+  const left = rows.flatMap(({ entry, scenarioId, exclusion }) => {
+    const reference = own.get(scenarioId ?? '');
+    if (!exclusion || !reference) return [];
+    const { baseline, actual } = reference;
+    const states = [stateOf(entry.recorded, entry.checked), stateOf(baseline, actual)];
+    return [[entry.row, reference.scenarioId, EXCLUSION[exclusion], ...states]];
+  });
+  return [
+    '## Observations',
+    table(['Counted from the rows', ''], Object.entries(observationCounts(c))),
+    ...(left.length
+      ? [
+          '## Rows not compared',
+          table(['Row', 'Scenario', 'Why', 'State in the file', 'State in the preserved run'], left),
+        ]
+      : []),
+    ...(controls.length
+      ? [
+          '## Controls',
+          'Checks of the right element for a heal that chose a wrong one. They add no scored case.',
+          table(
+            [
+              'Row',
+              'Step',
+              'Scenario',
+              'Locator',
+              'State',
+              'Right element',
+              'Wrong element',
+              'Reason',
+              'Same state',
+            ],
+            controls.map(({ entry: e, scenarioId, pairedRow, pairedVerdict, sameState }) => [
+              e.row,
+              stepOf(e),
+              scenarioId,
+              quoted(e.proposedLocator ?? '-'),
+              stateOf(e.recorded, e.checked),
+              e.verdict ?? '-',
+              `${pairedVerdict ?? '-'} (row ${pairedRow})`,
+              quoted(e.reasons.join('; ')),
+              sameState ? 'yes' : 'no',
+            ]),
+          ),
+        ]
+      : []),
+    `Review labels that differ from the ground truth: ${list(
+      labelDifferences.map((d) => `row ${d.row} (${d.scenarioId}: ${d.review}, ground truth ${d.truth})`),
+    )}.`,
+  ];
+}
+
+/** What the choice of baseline changed between two private replays. Private like both of them. */
+export function baselineMarkdown(effect: BaselineEffect): string {
+  const { pairs, unpaired, coverage } = effect;
+  const lost = coverage.matched.filter((id) => !coverage.last.includes(id));
+  const gained = coverage.last.filter((id) => !coverage.matched.includes(id));
+  const changed = changedPairs(effect);
+  const parts = [
+    '# Effect of the baseline',
+    '**Private: do not publish this file.** The two files are compared pair by pair. Their numbers are never added up.',
+    table(
+      ['', ''],
+      [
+        ['Paired checks', pairs.length],
+        ['Pairs with any change', changed.length],
+        ['Pairs with another verdict', pairs.filter((p) => p.verdictChanged).length],
+        ['Checks without a certain pair', unpaired.length],
+        ['Scenarios covered, matched state', coverage.matched.length],
+        ['Scenarios covered, last recorded', coverage.last.length],
+        ['Covered only with the matched state', list(lost)],
+        ['Covered only with the last recording', list(gained)],
+      ],
+    ),
+    '## Changed checks',
+    changed.length
+      ? table(
+          ['Rows', 'Step', 'Scenario', 'Matched state', 'Verdict', 'Last recorded', 'Verdict', 'Reason'],
+          changed.map(({ matched: a, last: b, scenarioId }) => [
+            `${a.row} / ${b.row}`,
+            stepOf(a),
+            scenarioId ?? '-',
+            stateOf(a.recorded, a.checked),
+            a.verdict ?? '-',
+            stateOf(b.recorded, b.checked),
+            b.verdict ?? '-',
+            quoted(b.reasons.join('; ')),
+          ]),
+        )
+      : 'None.',
+    ...(unpaired.length
+      ? [
+          '## Checks without a certain pair',
+          table(
+            ['Kind', 'Rows, matched state', 'Rows, last recorded'],
+            unpaired.map((u) => [u.kind, u.matchedRows.join(', ') || '-', u.lastRows.join(', ') || '-']),
+          ),
+        ]
+      : []),
+    'A changed check is about another page state. It is not a disagreement on equal states.',
+  ];
+  return `${parts.join('\n\n')}\n`;
+}
+
 /** The public report plus everything the external file says. Private, unless the data is invented. */
 export function detailedMarkdown(c: Comparison): string {
   if (!c.external) return publicMarkdown(publicSummary(c));
@@ -221,6 +359,8 @@ export function detailedMarkdown(c: Comparison): string {
       [
         ['Evaluator', quoted(s.evaluator ?? 'not given')],
         ['Executed', quoted(s.executedAt ?? 'not given')],
+        ...(s.receivedAt ? [['Received, not the run date', quoted(s.receivedAt)]] : []),
+        ...(s.baseline ? [['Baseline', quoted(s.baseline)]] : []),
         ['Tool', quoted(s.tool ? `${s.tool.name} ${s.tool.version}` : 'not given')],
         ['Raw file', quoted(`${format} format, SHA-256 ${s.raw?.sha256}`)],
         ['Differences in conditions', c.conditions.length ? quoted(c.conditions.join('; ')) : 'none known'],
@@ -228,12 +368,25 @@ export function detailedMarkdown(c: Comparison): string {
         ...s.confirmed.map((o) => ['Confirmed', quoted(`${o.scenarioId}: ${o.basis}`)]),
       ],
     ),
-    `Same verdict for another reason: ${list(reasons.map((x) => x.scenarioId))}.`,
+    `Same verdict for another reason: ${list(reasons.map((x) => `${x.scenarioId} (row ${x.otherReasons.join(', ')})`))}.`,
+    ...rowDetails(c),
+    '## All rows',
     table(
-      ['Row', 'Native id', 'Caller', 'Old locator', 'Proposed locator', 'Scenario', 'Verdict', 'Reason'],
+      [
+        'Row',
+        'Native id',
+        'Step',
+        'Caller',
+        'Old locator',
+        'Proposed locator',
+        'Scenario',
+        'Verdict',
+        'Reason',
+      ],
       rows.map(({ entry: e, scenarioId, exclusion }) => [
         e.row,
         quoted(e.nativeId ?? '-'),
+        stepOf(e),
         quoted(e.caller ?? '-'),
         quoted(e.originalLocator ?? '-'),
         quoted(e.proposedLocator ?? '-'),
@@ -250,6 +403,8 @@ export function detailedMarkdown(c: Comparison): string {
 export function shortSummary(c: Comparison, checksum: string): string {
   const a = c.agreement;
   if (!a) return `${c.status}\n`;
+  const counts = observationCounts(c);
+  const controls = c.external?.controls.length ?? 0;
   const why = new Map<Exclusion, number>();
   for (const code of c.scenarios.flatMap((s) => s.exclusions)) why.set(code, (why.get(code) ?? 0) + 1);
   return [
@@ -257,6 +412,7 @@ export function shortSummary(c: Comparison, checksum: string): string {
     `Coverage: ${share(a.coverage)}`,
     `Agreement: ${share(a.equal)}`,
     `Not compared: ${[...why].map(([code, n]) => `${code} ${n}`).join(', ') || 'none'}`,
+    `Observations: ${counts.Comparable} comparable, ${counts['Not comparable']} not, ${controls} controls kept apart`,
     `Checksum of the public summary: ${checksum}`,
     'The full comparison is beside the submission. Keep it private.',
     '',

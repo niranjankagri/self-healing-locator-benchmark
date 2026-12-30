@@ -6,7 +6,8 @@ import { deflateRawSync } from 'node:zlib';
 import { compare as healguardCompare } from 'healguard';
 import { afterAll, describe, expect, it } from 'vitest';
 import { toSeleniumBy } from '../../src/adapters/healenium/locators.ts';
-import { PUBLISHED, runCompare, type CompareResult } from '../../src/comparison/command.ts';
+import { baselineEffect, changedPairs } from '../../src/comparison/baselines.ts';
+import { PUBLISHED, runCompare, showPublished, type CompareResult } from '../../src/comparison/command.ts';
 import { compareResults } from '../../src/comparison/compare.ts';
 import { parseExternal, SubmissionError } from '../../src/comparison/importer.ts';
 import {
@@ -16,9 +17,14 @@ import {
   type PublicSummary,
   type Submission,
 } from '../../src/comparison/model.ts';
-import { publicationProblems, publicFiles, type Targets } from '../../src/comparison/publish.ts';
+import { publicationProblems, publicFiles, publish, type Targets } from '../../src/comparison/publish.ts';
 import { datasetProblems, extractReference, loadReference } from '../../src/comparison/reference.ts';
-import { detailedMarkdown, publicMarkdown } from '../../src/comparison/report.ts';
+import {
+  baselineMarkdown,
+  detailedMarkdown,
+  observationCounts,
+  publicMarkdown,
+} from '../../src/comparison/report.ts';
 import { DEFAULT_SUBMISSION, evaluateSubmission } from '../../src/comparison/submission.ts';
 import { fromRoot, PRESERVED_RUN } from '../../src/configuration/config.ts';
 import { loadCases, loadTruths } from '../../src/scenarios/loader.ts';
@@ -51,9 +57,12 @@ function row(id: string, verdict: string | null, over: Row = {}): Row {
 }
 
 /** A private submission folder with invented results, outside the repository. */
-function folderWith(results: unknown, over: Partial<Submission> = {}): string {
+function folderWith(
+  results: unknown,
+  over: Partial<Submission> = {},
+  text = JSON.stringify(Array.isArray(results) ? { results } : results),
+): string {
   const dir = fs.mkdtempSync(path.join(temp, 'submission-'));
-  const text = JSON.stringify(Array.isArray(results) ? { results } : results);
   fs.writeFileSync(path.join(dir, 'raw.json'), text);
   writeJson(path.join(dir, 'submission.json'), {
     ...readJson<Submission>(path.join(DEMO, 'submission.json')),
@@ -184,6 +193,408 @@ describe('external result formats', () => {
     expect(stale?.entry).toMatchObject({ state, verdict: null, score: null });
     expect(scenario(c, 'HLM-11')).toMatchObject({ external: null, exclusions: [state] });
     expect(c.common?.errors.missed).toEqual([]);
+  });
+});
+
+describe('journey checks', () => {
+  type Check = Row & { baseline: Row; actual: Row; reasons: string[] };
+
+  /** An invented check of a replay with the real identity and page state of a scenario. */
+  function check(id: string, over: Row = {}): Check {
+    const c = cases.find((x) => x.id === id);
+    const r = loadReference().scenarios.find((x) => x.scenarioId === id);
+    const truth = loadTruths('original', cases).find((t) => t.caseId === id);
+    if (!c || !r) throw new Error(`no scenario ${id}`);
+    return {
+      journey: 'invented-a',
+      method: c.pageObjectMethod,
+      locator: toSeleniumBy(c.originalLocator),
+      healedTo: toSeleniumBy(c.proposedLocator),
+      review: truth?.classification === 'correct' ? 'approved' : 'rejected',
+      verdict: r.verdict,
+      reasons: r.reasons,
+      baseline: { ...r.baseline },
+      actual: { ...r.actual },
+      ...over,
+    };
+  }
+  /** The right message instead of the form around it. */
+  const control = (over: Row = {}): Check => {
+    const { actual } = check('HLM-06');
+    return check('HLM-06', {
+      healedTo: 'div.form-alert',
+      review: 'control-correct-element',
+      verdict: 'same',
+      reasons: ['invented'],
+      actual: { ...actual, role: 'alert', name: 'email or password is wrong.' },
+      ...over,
+    });
+  };
+  const JOURNEY: Partial<Submission> = {
+    executedAt: null,
+    receivedAt: '2026-01-02T03:04:05Z',
+    baseline: 'matched-state',
+  };
+  const journeyFolder = (checks: unknown[], over: Partial<Submission> = {}): string =>
+    folderWith(checks, { ...JOURNEY, ...over }, JSON.stringify(checks));
+  const evaluate = (checks: unknown[], over: Partial<Submission> = {}): Comparison =>
+    evaluateSubmission(journeyFolder(checks, over));
+  const problemsIn = (checks: unknown[], over: Partial<Submission> = {}): string =>
+    problemsOf(() => evaluate(checks, over));
+  const wait = { submission: null, output: temp, accept: false, reviewed: null };
+
+  it('tc330 a plain list keeps journey, occurrence, label, an empty role and every reason', () => {
+    const { format, entries } = parseExternal([
+      check('HLM-07', { reasons: ['one', 'two'] }),
+      check('HLM-07'),
+      check('HLM-07', { journey: 'invented-b' }),
+    ]);
+    expect(format).toBe('journey-checks');
+    expect(entries[0]).toMatchObject({
+      row: 1,
+      nativeId: null,
+      caller: 'HeaderComponent#cartCount',
+      originalLocator: 'By.cssSelector: .cart-count',
+      proposedLocator: 'By.cssSelector: span.basket-badge',
+      recorded: { role: '', name: '2' },
+      checked: { role: '', name: '2' },
+      state: 'verified',
+      reasons: ['one', 'two'],
+      step: { journey: 'invented-a', occurrence: 1, review: 'approved' },
+    });
+    expect(entries.map((e) => [e.step?.journey, e.step?.occurrence])).toEqual([
+      ['invented-a', 1],
+      ['invented-a', 2],
+      ['invented-b', 1],
+    ]);
+    expect(parseExternal({ results: [row('HLM-07', 'same')] }).entries[0]?.step).toBeNull();
+  });
+
+  it.each([
+    ['a text', 'x', /^2: the row must be object/],
+    [
+      'a missing field',
+      { ...check('HLM-07'), method: undefined },
+      /^2: the row must have required property 'method'/,
+    ],
+    ['an unknown verdict', check('HLM-07', { verdict: 'secret-word' }), /^2: verdict must be equal/],
+    ['an unknown label', check('HLM-07', { review: 'secret-word' }), /^2: review must be equal/],
+    ['reasons that are no list', check('HLM-07', { reasons: 'secret-word' }), /^2: reasons must be array/],
+    ['a broken fingerprint', check('HLM-07', { actual: { role: '', name: 7 } }), /^2: actual/],
+    // Another field could take the verdict back, so it is not ignored
+    ['an extra field', check('HLM-07', { error: 'secret-word' }), /^2: the row must NOT have additional/],
+  ])('tc331 a list with %s is refused with its row', (_, bad, expected) => {
+    const found = problemsIn([check('HLM-08'), JSON.parse(JSON.stringify(bad))]);
+    expect(found).toMatch(expected);
+    expect(found).not.toContain('secret-word');
+  });
+
+  it('tc332 all 18 heals are found in any order, also the two with one old locator', () => {
+    const checks = cases.map((c) => check(c.id));
+    for (const list of [checks, checks.toReversed()]) {
+      const c = evaluate(list);
+      expect(c.agreement?.coverage.numerator).toBe(18);
+      expect(c.external?.rows.map((r) => r.scenarioId).sort()).toEqual(cases.map((x) => x.id));
+      expect(c.external?.rows.every((r) => r.basis === 'file')).toBe(true);
+    }
+    expect(check('HLM-04').locator).toBe(check('HLM-11').locator);
+  });
+
+  it('tc333 repeats give one vote, and a reason that differs only in the last one is found', () => {
+    const again = (n: number, over: Row = {}): Check =>
+      check('HLM-01', { journey: `invented-${n}`, ...over });
+    const good = evaluate([again(1), again(2), again(3)]);
+    expect(scenario(good, 'HLM-01')).toMatchObject({ observations: 3, sameReasons: true, otherReasons: [] });
+    expect(good.agreement?.coverage.numerator).toBe(1);
+    const c = evaluate([again(1), again(2), again(3, { reasons: ['another'] })]);
+    expect(scenario(c, 'HLM-01')).toMatchObject({ relation: 'agree', sameReasons: false, otherReasons: [3] });
+    expect(detailedMarkdown(c)).toContain('Same verdict for another reason: HLM-01 (row 3).');
+    expect(observationCounts(c)).toMatchObject({ Comparable: 3, 'Comparable with other reasons': 1 });
+  });
+
+  it('tc334 a line break inside a reason is not the border between two reasons', () => {
+    const [reason = ''] = check('HLM-01').reasons;
+    const own = loadReference();
+    const first = own.scenarios.find((s) => s.scenarioId === 'HLM-01');
+    if (!first) throw new Error('HLM-01 is missing');
+    first.reasons = [reason, 'second'];
+    const { external } = evaluate([check('HLM-01', { reasons: [`${reason}\nsecond`] })]);
+    if (!external) throw new Error('nothing was imported');
+    const c = compareResults({
+      submission: external.submission,
+      reference: own,
+      cases,
+      truths: loadTruths('original', cases),
+      external,
+    });
+    expect(scenario(c, 'HLM-01').sameReasons).toBe(false);
+  });
+
+  it('tc335 another page state is left out with its reason, beside the comparable check', () => {
+    const { baseline } = check('HLM-08');
+    const other = check('HLM-08', {
+      journey: 'invented-b',
+      verdict: 'different',
+      baseline: { ...baseline, name: '1' },
+    });
+    const c = evaluate([check('HLM-08'), other]);
+    expect(scenario(c, 'HLM-08')).toMatchObject({ relation: 'agree', observations: 1 });
+    expect(c.external?.rows[1]).toMatchObject({ exclusion: 'different-page-state', basis: null });
+    expect(detailedMarkdown(c)).toContain('| 2 | HLM-08 | the page was in another state |');
+    // Alone, it covers nothing
+    expect(evaluate([other]).status).toBe(STATUS.incomplete);
+  });
+
+  it('tc336 contradictory checks of one state are refused; a disagreement with the benchmark is a result', () => {
+    const wrong = check('HLM-08', { journey: 'invented-b', verdict: 'different' });
+    expect(problemsIn([check('HLM-08'), wrong])).toMatch(/^2: the verdict contradicts row 1/);
+    const c = evaluate([wrong, check('HLM-07')]);
+    expect(scenario(c, 'HLM-08')).toMatchObject({ relation: 'opposite', sameReasons: true });
+    expect(c.status).toBe(STATUS.compared);
+  });
+
+  it('tc337 a review label that differs is reported in private and changes nothing', () => {
+    const c = evaluate([check('HLM-11', { review: 'approved' }), check('HLM-07')]);
+    expect(c.external?.labelDifferences).toEqual([
+      { row: 1, scenarioId: 'HLM-11', review: 'approved', truth: 'incorrect' },
+    ]);
+    expect(scenario(c, 'HLM-11')).toMatchObject({ truth: 'incorrect', relation: 'agree' });
+    expect(detailedMarkdown(c)).toContain('row 1 (HLM-11: approved, ground truth incorrect)');
+    expect(publicFiles(c).markdown).not.toContain('approved');
+  });
+
+  it('tc338 a control is paired with the wrong heal of its journey and never scored', () => {
+    const checks = [check('HLM-06'), check('HLM-07')];
+    const c = evaluate([control(), ...checks]);
+    const without = evaluate(checks);
+    expect(c.external?.controls).toMatchObject([
+      { entry: { row: 1 }, scenarioId: 'HLM-06', pairedRow: 2, pairedVerdict: 'uncertain', sameState: true },
+    ]);
+    expect(c.agreement).toEqual(without.agreement);
+    expect(c.common).toEqual(without.common);
+    // Not even its number is public
+    expect(publicFiles(c)).toEqual(publicFiles(without));
+    expect(detailedMarkdown(c)).toContain('## Controls');
+  });
+
+  it('tc339 a control on another page state is marked', () => {
+    const early = control({ actual: { ...control().actual, name: 'something else' } });
+    expect(evaluate([check('HLM-06'), early]).external?.controls[0]?.sameState).toBe(false);
+  });
+
+  const scored = check('HLM-06');
+  it.each<[string, Row[], RegExp]>([
+    ['without a scored check', [check('HLM-07'), control()], /^2: the control has no scored check/],
+    ['of another journey', [scored, control({ journey: 'other' })], /^2: the control has no scored check/],
+    ['of another caller', [scored, control({ method: 'LoginPage#submit' })], /^2: the control has no scored/],
+    ['of another old locator', [scored, control({ locator: 'By.id: x' })], /^2: the control has no scored/],
+    [
+      'with an unknown target',
+      [scored, control({ healedTo: 'div.other' })],
+      /^2: .*not check the right element/,
+    ],
+    [
+      'that is a scored proposal',
+      [scored, control({ healedTo: 'div.card' })],
+      /^2: .*a proposal of Healenium/,
+    ],
+    [
+      'that hides the scored check itself',
+      [check('HLM-07'), { ...scored, review: 'control-correct-element' }],
+      /^2: .*a proposal of Healenium/,
+    ],
+    [
+      'given twice',
+      [scored, control(), control()],
+      /^2: the control fits several checks\D+[\s\S]*3: the control fits/,
+    ],
+    ['for two scored checks', [scored, scored, control()], /^3: the control fits several checks/],
+    [
+      'for a right heal',
+      [check('HLM-07'), check('HLM-07', { healedTo: 'span.other', review: 'control-correct-element' })],
+      /^2: .*does not belong to a heal that chose a wrong element/,
+    ],
+    [
+      'called an approved heal',
+      [scored, control({ review: 'approved', healedTo: 'By.cssSelector: div.form-alert' })],
+      /^2: the row checks the right element, but it is not marked as a control/,
+    ],
+  ])('tc340 a control %s is refused', (_, checks, expected) => {
+    expect(problemsIn(checks)).toMatch(expected);
+  });
+
+  it('tc341 no entry of the plan can hide or move a check', () => {
+    const checks = [scored, control()];
+    const left = { outOfScope: [{ row: 2, reason: 'x' }] };
+    expect(problemsIn(checks, left)).toMatch(/^2: a control cannot be mapped or left out/);
+    const moved = { mapping: [{ row: 2, scenarioId: 'HLM-11' }] };
+    expect(problemsIn(checks, moved)).toMatch(/^2: a control cannot be mapped or left out/);
+    expect(problemsIn([scored], { outOfScope: [{ row: 1, reason: 'x' }] })).toContain(
+      'about a known scenario',
+    );
+    expect(problemsIn([scored], { mapping: [{ row: 1, scenarioId: 'HLM-11' }] })).toContain(
+      'different scenarios',
+    );
+  });
+
+  it('tc342 only a journey file may have a time of receipt instead of a run date', () => {
+    const c = evaluate([check('HLM-07')]);
+    expect(detailedMarkdown(c)).toContain('| Received, not the run date | `2026-01-02T03:04:05Z` |');
+    expect(detailedMarkdown(c)).toContain('| Executed | `not given` |');
+    expect(problemsIn([check('HLM-07')], { receivedAt: null })).toContain('executedAt is missing');
+    expect(problemsIn([check('HLM-07')], { receivedAt: '2026-01-02' })).toContain('/receivedAt');
+    for (const receivedAt of ['2026-02-31T03:04:05Z', '2026-01-02T25:04:05Z']) {
+      expect(problemsIn([check('HLM-07')], { receivedAt })).toContain('receivedAt is not a valid time');
+    }
+    const older = [
+      { results: [row('HLM-07', 'same')] },
+      { healguard_version: '1.0.0', rows: [{ id: 'HLM-07', healguard_verdict: 'same' }] },
+    ];
+    for (const file of older) {
+      const found = problemsOf(() => evaluateSubmission(folderWith(file, { ...JOURNEY, baseline: null })));
+      expect(found).toContain('executedAt is missing');
+    }
+    expect(problemsOf(() => evaluateRows([row('HLM-07', 'same')], { baseline: 'matched-state' }))).toContain(
+      'baseline is only for journey files',
+    );
+    expect(problemsIn([check('HLM-07')], { baseline: null })).toContain('baseline is missing');
+  });
+
+  it('tc343 checksum, subject and tool are checked as for every other format', () => {
+    const list = [check('HLM-07')];
+    expect(problemsIn(list, { raw: { file: 'raw.json', sha256: 'a'.repeat(64) } })).toContain(
+      'it was changed',
+    );
+    const subject = { repository: 'https://example.com/other', commit: 'a'.repeat(40) };
+    expect(problemsIn(list, { subject })).toContain('must be about');
+    const tool = { name: 'OtherTool', version: '1.0.0', commit: null };
+    expect(problemsIn(list, { tool })).toContain('not HealGuard');
+    // The list names no version itself, so another declared one is shown as a difference
+    const newer = evaluate(list, { tool: { name: 'HealGuard', version: '1.1.0', commit: null } });
+    expect(newer.conditions).toContain('HealGuard 1.1.0 instead of 1.0.0');
+    const environment = { node: 'v1.2.3', browser: 'chromium 161.0.8219.4' };
+    expect(evaluate(list, { environment }).conditions).toEqual(['Node 1.2.3 instead of 24.24.0']);
+  });
+
+  it('tc344 the baseline effect pairs two replays and shows only what changed', () => {
+    const price = check('HLM-08');
+    const late = check('HLM-08', {
+      verdict: 'different',
+      reasons: ['x'],
+      baseline: { ...price.baseline, name: '1' },
+    });
+    const rest = [scored, control(), check('HLM-01'), check('HLM-01')];
+    const matched = evaluate([price, ...rest]);
+    const last = evaluate([...rest, late], { baseline: 'last-recorded' });
+    const effect = baselineEffect(matched, last);
+    expect(effect.pairs).toHaveLength(5);
+    expect(effect.unpaired).toEqual([]);
+    expect(changedPairs(effect)).toMatchObject([
+      { scenarioId: 'HLM-08', recordedChanged: true, checkedChanged: false, verdictChanged: true },
+    ]);
+    expect(effect.coverage.matched).toEqual(['HLM-01', 'HLM-06', 'HLM-08']);
+    expect(effect.coverage.last).toEqual(['HLM-01', 'HLM-06']);
+    expect(baselineMarkdown(effect)).toContain('| Covered only with the matched state | HLM-08 |');
+    expect(() => baselineEffect(last, matched)).toThrow(
+      'needs a journey file with the matched-state baseline',
+    );
+    expect(() => baselineEffect(matched, evaluateRows([row('HLM-08', 'same')]))).toThrow(
+      'last-recorded baseline',
+    );
+  });
+
+  it('tc345 a check without a certain pair is flagged, not guessed', () => {
+    const matched = evaluate([check('HLM-01'), check('HLM-01'), check('HLM-07')]);
+    const last = evaluate([check('HLM-01'), check('HLM-08')], { baseline: 'last-recorded' });
+    const effect = baselineEffect(matched, last);
+    expect(effect.pairs).toEqual([]);
+    expect(effect.unpaired).toEqual([
+      { kind: 'ambiguous', matchedRows: [1, 2], lastRows: [1] },
+      { kind: 'missing', matchedRows: [3], lastRows: [] },
+      { kind: 'missing', matchedRows: [], lastRows: [2] },
+    ]);
+    expect(baselineMarkdown(effect)).toContain('| ambiguous | 1, 2 | 1 |');
+  });
+
+  it('tc346 the last-recorded replay is compared beside the other one and cannot be published', () => {
+    const against = journeyFolder([check('HLM-07'), check('HLM-08')]);
+    const folder = journeyFolder([check('HLM-07'), check('HLM-08')], { baseline: 'last-recorded' });
+    const shown = runCompare({ ...wait, submission: folder, against });
+    expect([shown.code, shown.errors]).toEqual([0, []]);
+    expect(shown.output).toContain('Baseline effect: 2 pairs, 0 changed, 0 without a certain pair');
+    expect(shown.output).not.toContain('invented-a');
+    expect(fs.existsSync(path.join(folder, 'comparison', 'baseline-effect.md'))).toBe(true);
+    const targets = { json: path.join(folder, 'p.json'), markdown: path.join(folder, 'p.md') };
+    const reviewed = /public summary: ([0-9a-f]{64})/.exec(shown.output)?.[1] ?? '';
+    const refused = runCompare({ ...wait, submission: folder, accept: true, reviewed, targets });
+    expect(refused.errors.join()).toContain('never published as the result');
+    expect(fs.existsSync(targets.json)).toBe(false);
+    // Without the option, the pairing of the earlier call is gone
+    runCompare({ ...wait, submission: folder });
+    expect(fs.existsSync(path.join(folder, 'comparison', 'baseline-effect.md'))).toBe(false);
+    expect(runCompare({ ...wait, against }).errors.join()).toContain('needs --submission');
+  });
+
+  it('tc347 a reviewed journey file is published without anything of its own, twice the same', () => {
+    const folder = journeyFolder([check('HLM-07'), scored, control()]);
+    const targets = { json: path.join(folder, 'p.json'), markdown: path.join(folder, 'p.md') };
+    const read = (): string =>
+      fs.readFileSync(targets.json, 'utf8') + fs.readFileSync(targets.markdown, 'utf8');
+    const reviewed = publicFiles(evaluateSubmission(folder)).checksum;
+    const publishIt = (sum: string): CompareResult =>
+      runCompare({ ...wait, submission: folder, accept: true, reviewed: sum, targets });
+    expect(publishIt('f'.repeat(64)).errors.join()).toContain('needs --reviewed');
+    expect(publishIt(reviewed).errors).toEqual([]);
+    const first = read();
+    expect(publishIt(reviewed).errors).toEqual([]);
+    expect(read()).toBe(first);
+    for (const text of [
+      'invented-a',
+      'control',
+      'approved',
+      'matched-state',
+      '2026-01-02',
+      'raw.json',
+      'form-alert',
+    ]) {
+      expect(first).not.toContain(text);
+    }
+    expect(showPublished(targets)).toMatchObject({ code: 0, errors: [] });
+  });
+
+  it('tc348 private text of a check or a control stops the publication', () => {
+    const c = evaluate([
+      check('HLM-07', { journey: 'erika-journey' }),
+      scored,
+      control({ reasons: ['erika saw it'] }),
+    ]);
+    const waiting = evaluateSubmission(DEFAULT_SUBMISSION);
+    const to = { json: path.join(temp, 'no.json'), markdown: path.join(temp, 'no.md') };
+    for (const [secret, found] of [
+      ['erika-journey', 1],
+      ['Erika saw it', 1],
+      ['2026-01-02T03:04:05Z', 1],
+      ['harmless', 0],
+    ] as const) {
+      const leaking = structuredClone(c);
+      const [first] = leaking.scenarios;
+      if (first) first.title = `title ${secret}`;
+      const options = { folder: temp, reviewed: publicFiles(leaking).checksum, targets: to };
+      const messages = publish(leaking, waiting, options).map((p) => p.message);
+      expect(messages.filter((m) => m.includes('text of the external submission')).length > 0).toBe(
+        found === 1,
+      );
+    }
+  });
+
+  it('tc349 the published files are refused when they do not belong together', () => {
+    expect(showPublished()).toMatchObject({ code: 0, errors: [] });
+    const targets = { json: path.join(temp, 'pair.json'), markdown: path.join(temp, 'pair.md') };
+    fs.copyFileSync(PUBLISHED.json, targets.json);
+    fs.writeFileSync(targets.markdown, 'edited by hand');
+    const { code, output, errors } = showPublished(targets);
+    expect([code, output]).toEqual([1, '']);
+    expect(errors.join()).toContain('not made from the published JSON');
   });
 });
 

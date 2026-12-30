@@ -5,7 +5,14 @@ import { loadCases, loadTruths } from '../scenarios/loader.ts';
 import { readJson, sha256Bytes } from '../utilities/files.ts';
 import { compareResults, type ComparisonInput } from './compare.ts';
 import { parseExternal, problem, schemaProblems, SubmissionError } from './importer.ts';
-import { isHealGuard, type Comparison, type Problem, type Reference, type Submission } from './model.ts';
+import {
+  isHealGuard,
+  type Comparison,
+  type ExternalFormat,
+  type Problem,
+  type Reference,
+  type Submission,
+} from './model.ts';
 import { datasetProblems, loadReference } from './reference.ts';
 import { resolveRows } from './resolve.ts';
 
@@ -29,6 +36,23 @@ export const isPublicFolder = (folder: string): boolean =>
 export const isPrivatePlace = (folder: string): boolean =>
   isInside(PRIVATE, folder) || !isInside(ROOT, folder);
 
+/** A real point in time: the pattern of the schema would accept 31 February. */
+const isTimestamp = (text: string | null | undefined): boolean =>
+  Boolean(text) && new Date(text ?? '').toJSON()?.slice(0, 19) === text?.slice(0, 19);
+
+/** What a journey file needs because it says nothing about its own run, and what no other format may use. */
+function formatProblems(submission: Submission, format: ExternalFormat): Problem[] {
+  if (format === 'journey-checks') {
+    return submission.baseline
+      ? []
+      : [problem('baseline is missing: a journey file needs its baseline mode')];
+  }
+  return [
+    ...(submission.executedAt ? [] : [problem('executedAt is missing: a result needs its origin')]),
+    ...(submission.baseline ? [problem('baseline is only for journey files')] : []),
+  ];
+}
+
 function provenanceProblems(submission: Submission, folder: string): Problem[] {
   const problems: Problem[] = [];
   const { repository, commit } = UPSTREAM.healenium;
@@ -40,7 +64,11 @@ function provenanceProblems(submission: Submission, folder: string): Problem[] {
     problems.push(problem('external results do not belong in a tracked folder: move them to private/'));
   }
   if (submission.raw) {
+    const received = isTimestamp(submission.receivedAt);
+    if (submission.receivedAt && !received) problems.push(problem('receivedAt is not a valid time'));
     for (const field of about) {
+      // Only a journey file may do without a run date, and the format is not known before the file is read
+      if (field === 'executedAt' && received) continue;
       if (!submission[field]) problems.push(problem(`${field} is missing: a result needs its origin`));
     }
     // Invented data may name anything; the reports then do not call it HealGuard
@@ -50,7 +78,9 @@ function provenanceProblems(submission: Submission, folder: string): Problem[] {
       problems.push(problem(message, `${message}: ${tool.name}`));
     }
   } else if (
-    [...about, 'environment' as const].some((field) => submission[field]) ||
+    [...about, 'environment' as const, 'receivedAt' as const, 'baseline' as const].some(
+      (field) => submission[field],
+    ) ||
     [submission.mapping, submission.outOfScope, submission.confirmed].some((list) => list.length)
   ) {
     problems.push(problem('the submission has details of an evaluation, but no raw file'));
@@ -62,7 +92,7 @@ function readExternal(
   folder: string,
   submission: Submission,
   reference: Reference,
-  cases: ComparisonInput['cases'],
+  { cases, truths }: Pick<ComparisonInput, 'cases' | 'truths'>,
 ): ComparisonInput['external'] {
   if (!submission.raw) return null;
   // The schema allows a plain file name only, so the raw file is always inside the submission folder
@@ -74,7 +104,7 @@ function readExternal(
     throw new SubmissionError([problem(message, `${message}. Its checksum is ${actual}`)]);
   }
   const { format, toolName, toolVersion, entries } = parseExternal(readJson(full));
-  const problems: Problem[] = [];
+  const problems = formatProblems(submission, format);
   if (toolName !== null && submission.origin === 'external' && !isHealGuard(toolName)) {
     const message = 'the raw file names a tool that is not HealGuard';
     problems.push(problem(message, `${message}: ${toolName}`));
@@ -83,10 +113,10 @@ function readExternal(
     problems.push(problem('the raw file and the submission name different HealGuard versions'));
   }
   if (!entries.length) problems.push(problem('the raw file has no results'));
-  const resolved = resolveRows(entries, cases, reference.scenarios, submission);
+  const resolved = resolveRows(entries, cases, truths, reference.scenarios, submission);
   problems.push(...resolved.problems);
   if (problems.length) throw new SubmissionError(problems);
-  return { format, rows: resolved.rows };
+  return { format, rows: resolved.rows, controls: resolved.controls };
 }
 
 /** Validates a submission folder and compares it with the preserved run. */
@@ -104,11 +134,12 @@ export function evaluateSubmission(folder: string): Comparison {
   ];
   if (problems.length) throw new SubmissionError(problems);
   const { cases } = loadCases('original');
+  const truths = loadTruths('original', cases);
   return compareResults({
     submission: value,
     reference,
     cases,
-    truths: loadTruths('original', cases),
-    external: readExternal(folder, value, reference, cases),
+    truths,
+    external: readExternal(folder, value, reference, { cases, truths }),
   });
 }

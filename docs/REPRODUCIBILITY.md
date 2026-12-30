@@ -60,6 +60,8 @@ commit, runs both Java suites, evaluates the answers and removes the containers 
 | `npm run benchmark:live`                                 | Fresh Healenium proposals                                                 |
 | `npm run report`, `npm run report:serve`                 | Build and open the dashboard                                              |
 | `npm run compare`, `npm run compare:demo`                | External results against the preserved run; demo with invented data       |
+| `npm run compare:published`                              | Checks and shows the published comparison                                 |
+| `npm run compare:baselines`                              | Pairs a private replay with the last-recorded baseline with the first one |
 | `npm run compare:private`                                | The same for the results in `private/external`, with a short summary only |
 | `npm run evidence -- --artifact <zip>`                   | Check the artifact of the preserved run                                   |
 | `npm run examples:healguard`                             | HealGuard's answers on minimal pages                                      |

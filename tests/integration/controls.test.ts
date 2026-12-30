@@ -4,12 +4,13 @@ import os from 'node:os';
 import type { Browser } from '@playwright/test';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { HealGuardVerifier } from '../../src/adapters/healguard/verifier.ts';
-import type { ScenarioPage } from '../../src/benchmark/scenario-page.ts';
+import { structuralPath, type ScenarioPage } from '../../src/benchmark/scenario-page.ts';
 import { launch } from '../../src/benchmark/runner.ts';
 import { Worker } from '../../src/benchmark/worker.ts';
+import { CONTROL_TARGETS } from '../../src/comparison/controls.ts';
 import { fromRoot } from '../../src/configuration/config.ts';
 import type { CaseInput, LocatorSpec, Release } from '../../src/models/types.ts';
-import { loadCases } from '../../src/scenarios/loader.ts';
+import { loadCases, loadTruths } from '../../src/scenarios/loader.ts';
 import { readJson } from '../../src/utilities/files.ts';
 
 interface Control {
@@ -61,6 +62,26 @@ describe('control scenarios, outside the 18 heals', () => {
       }
     },
   );
+
+  it('tc187 every locator an external control may use finds the element the ground truth names', async () => {
+    const { cases } = loadCases('original');
+    const truths = loadTruths('original', cases);
+    for (const [id, targets] of Object.entries(CONTROL_TARGETS)) {
+      const scenario = cases.find((c) => c.id === id);
+      const expected = truths.find((t) => t.caseId === id)?.expectedTarget;
+      if (!scenario || !expected) throw new Error(`${id} has no expected element`);
+      const paths = await worker.with(scenario, 'v2', (page) =>
+        Promise.all(
+          [expected, scenario.proposedLocator, ...targets].map((l) =>
+            page.locate(l).evaluate(structuralPath),
+          ),
+        ),
+      );
+      const [right, proposed, ...others] = paths;
+      expect(proposed, id).not.toBe(right);
+      expect(others, id).toEqual(targets.map(() => right));
+    }
+  });
 
   it('tc179 an element the release did not change is the same for HealGuard', async () => {
     const control = controls.find((c) => c.id === 'CTL-03');
