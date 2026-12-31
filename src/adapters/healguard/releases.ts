@@ -10,14 +10,33 @@ export const RELEASES = ['1.0.0', '1.1.0'] as const;
 export type ReleaseId = (typeof RELEASES)[number];
 export type PerRelease<T> = Record<ReleaseId, T>;
 
-/** An unreleased fix. It has its own name, because its package.json still says 1.1.0. */
-export const CANDIDATE = {
+const url = 'https://github.com/SuneetMalhotra/healguard/pull/12';
+/** The first version of an unreleased fix. Kept, so the comparison made with it can be repeated. */
+export const FIRST_CANDIDATE = {
   id: '1.1.0+pr12',
   commit: '3515969d7fe5c607e104291c788450f75ffa5759',
-  url: 'https://github.com/SuneetMalhotra/healguard/pull/12',
+  url,
+  folder: 'HEALGUARD_CANDIDATE_1',
 } as const;
-export type BuildId = ReleaseId | typeof CANDIDATE.id;
-export const BUILDS: readonly BuildId[] = [...RELEASES, CANDIDATE.id];
+/** The current version of that fix. Both have their own names, because their package.json still says 1.1.0. */
+export const CANDIDATE = {
+  id: '1.1.0+pr12.2',
+  commit: '6af1e40a7f205496eb01eda5687cac47d37724c1',
+  url,
+  folder: 'HEALGUARD_CANDIDATE',
+} as const;
+export const CANDIDATES = [FIRST_CANDIDATE, CANDIDATE] as const;
+export type Candidate = (typeof CANDIDATES)[number];
+export type BuildId = ReleaseId | Candidate['id'];
+export const BUILDS: readonly BuildId[] = [...RELEASES, ...CANDIDATES.map((c) => c.id)];
+const candidateOf = (build: BuildId): Candidate | undefined => CANDIDATES.find((c) => c.id === build);
+
+/** The releases, and the candidates whose folder is set. CI has only the releases. */
+export const availableBuilds = (): BuildId[] =>
+  BUILDS.filter((b) => {
+    const candidate = candidateOf(b);
+    return !candidate || Boolean(process.env[candidate.folder]);
+  });
 
 /** The release all committed baselines and reviewed verdicts were made with. */
 export const BENCHMARK_RELEASE: ReleaseId = '1.0.0';
@@ -29,17 +48,20 @@ const PACKAGES: PerRelease<{ folder: string; api: Api }> = {
   '1.1.0': { folder: 'healguard-v110', api: v110 as unknown as Api },
 };
 
-let candidate: Api | undefined;
+const loaded = new Map<BuildId, Api>();
 
-/** Loads the build in HEALGUARD_CANDIDATE, and only if it is a clean checkout of the named commit. */
-function candidateApi(folder = process.env.HEALGUARD_CANDIDATE): Api {
-  if (!folder) throw new Error(`Set HEALGUARD_CANDIDATE to a built checkout of ${CANDIDATE.url}`);
+/** Loads a candidate from its folder, and only if that is a clean checkout of the named commit. */
+function candidateApi(candidate: Candidate): Api {
+  const folder = process.env[candidate.folder];
+  if (!folder) throw new Error(`Set ${candidate.folder} to a built checkout of ${candidate.url}`);
   const git = (...args: string[]): string =>
     execFileSync('git', ['-C', folder, ...args], { encoding: 'utf8' }).trim();
   const commit = git('rev-parse', 'HEAD');
-  if (commit !== CANDIDATE.commit) throw new Error(`${CANDIDATE.id} is ${CANDIDATE.commit}, not ${commit}`);
+  if (commit !== candidate.commit) throw new Error(`${candidate.id} is ${candidate.commit}, not ${commit}`);
   if (git('status', '--porcelain')) throw new Error(`${folder} has local changes`);
-  return (candidate ??= createRequire(import.meta.url)(path.resolve(folder)) as Api);
+  const api = createRequire(import.meta.url)(path.resolve(folder)) as Api;
+  loaded.set(candidate.id, api);
+  return api;
 }
 
 /** The version npm installed, so a report never names a release that was not the one that ran. */
@@ -48,13 +70,16 @@ export const installedVersion = (release: ReleaseId): string =>
 
 /** What a run used: a release npm installed, or the checked commit of the candidate. */
 export function buildVersion(build: BuildId): string {
-  if (build !== CANDIDATE.id) return installedVersion(build);
-  candidateApi();
-  return CANDIDATE.id;
+  const candidate = candidateOf(build);
+  if (!candidate) return installedVersion(build as ReleaseId);
+  candidateApi(candidate);
+  return candidate.id;
 }
 
-export function healGuardApi(release: BuildId): Api {
-  if (release === CANDIDATE.id) return (candidate ??= candidateApi());
+export function healGuardApi(build: BuildId): Api {
+  const candidate = candidateOf(build);
+  if (candidate) return loaded.get(build) ?? candidateApi(candidate);
+  const release = build as ReleaseId;
   const version = installedVersion(release);
   if (version !== release) throw new Error(`HealGuard ${release} was expected, but ${version} is installed`);
   return PACKAGES[release].api;

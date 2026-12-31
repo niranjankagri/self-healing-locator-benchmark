@@ -8,6 +8,7 @@ import { readJson } from '../../src/utilities/files.ts';
 import {
   askContainers,
   CONTAINERS,
+  QUESTIONS,
   REVIEWED_CONTAINERS,
   type ContainerSummary,
 } from '../../src/versions/containers.ts';
@@ -22,7 +23,7 @@ it('tc408 both releases answer as reviewed when a row or form is gone', async ()
     const stored = readJson<ContainerSummary>(REVIEWED_CONTAINERS.json).results.filter((r) =>
       chosen.some((c) => c.id === r.container),
     );
-    expect(results).toHaveLength(44);
+    expect(results).toHaveLength(2 * 4 * QUESTIONS.length);
     for (const [i, { answers, ...key }] of results.entries())
       expect(stored[i]).toMatchObject({ ...key, answers });
   } finally {
