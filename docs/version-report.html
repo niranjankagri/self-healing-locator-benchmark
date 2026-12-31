@@ -1234,7 +1234,7 @@
             <strong>Niranjan Kumar Agri</strong>
             <span
               ><span class="sep"> · </span>Independent study ·
-              <time datetime="2026-12-30">30 Dec 2026</time></span
+              <time datetime="2026-12-31">31 Dec 2026</time></span
             >
           </p>
         </div>
@@ -1447,9 +1447,9 @@
           <p class="chapter">02 &nbsp; / &nbsp; Issues</p>
           <h2 id="i-title">All issues: resolved, pending and why</h2>
           <p class="intro">
-            Issue status on 30 December 2026. F-03 and F-19 to F-23 have an open upstream issue, and F-19 also
-            has an open pull request with a fix. The other pending ones are not reported there yet. With both
-            checks, 1.1.0 leaves
+            Issue status on 31 December 2026. F-03 and F-19 to F-23 have an open upstream issue. An open pull
+            request has a fix for F-19 and F-21, and for a part of F-22 and F-23. The other pending ones are
+            not reported there yet. With both checks, 1.1.0 leaves
             <strong>10 of 110 wrong repairs</strong> unrejected: F-03 has two, F-04 three, F-05 two, F-06 two
             and F-07 one.
           </p>
@@ -1563,7 +1563,7 @@
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged, tested again with 1.1.0</dd>
+                  <dd>Unchanged, fix proposed</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
@@ -1572,14 +1572,19 @@
                     matching button outside that container. After Bob’s row is removed,
                     <code>heal()</code> accepts an unrelated “Delete” button outside the table. The same
                     happens with forms. Strict mode does not prevent this because the identity verdict is
-                    <code>same</code>. The maintainer reproduced it and proposed a fix in
+                    <code>same</code>. The maintainer proposed a fix in
                     <a href="https://github.com/SuneetMalhotra/healguard/pull/12">PR #12</a>, which is not
-                    released. We tested it: rows, list items and labelled containers are covered, and no
-                    decision changes in the 258 cases and 92 lookups in Chromium, Firefox and WebKit. F-21 to
-                    F-23 are what it leaves open.
+                    released. We tested its second version: <code>heal()</code> takes a wrong button in 4 of
+                    96 scenarios, 41 with 1.1.0 and 20 with the first version. No decision changes in the 258
+                    cases and 92 lookups in Chromium, Firefox and WebKit. The cost: a button that leaves its
+                    row or form becomes <code>uncertain</code>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/tests/integration/known-issues.test.ts"
                       >Test</a
+                    >
+                    <a
+                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
+                      >Results</a
                     >
                   </dd>
                 </div>
@@ -1635,15 +1640,15 @@
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged</dd>
+                  <dd>Unchanged, fix proposed</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
                   <dd>
                     A button with only an icon has no name, so another rule decides, and that rule takes a
-                    missing row for a matching one. The fix in PR #12 does not cover it:
-                    <code>heal()</code> still accepts an icon button outside the table after Bob’s row is
-                    removed. Reported in
+                    missing row for a matching one. <code>heal()</code> then accepts an icon button outside
+                    the table after Bob’s row is removed. The second version of PR #12 covers this:
+                    <code>heal()</code> abstains in all 6 of these scenarios. Reported in
                     <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
@@ -1667,16 +1672,18 @@
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged</dd>
+                  <dd>Unchanged, fix proposed for <code>heal()</code></dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
                   <dd>
                     With a form around each button, HealGuard records “form” for every row. In a row with
                     inputs it does not read their values. The button in Alice’s row is then
-                    <code>same</code> as the one in Bob’s, in strict mode too. If only Alice’s row and a
-                    button outside are left, <code>heal()</code> abstains with 1.1.0 and accepts Alice’s
-                    button with PR #12. Reported in
+                    <code>same</code> as the one in Bob’s, in strict mode too. With the second version of PR
+                    #12, <code>heal()</code> abstains, and the wrong heal the first version added is gone. Two
+                    gaps stay: a proposed button in Bob’s old place is still <code>same</code> after a new
+                    order or a replaced user, and with a baseline of 1.0.0 the only row left is accepted. A
+                    new baseline closes the second gap. Reported in
                     <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
@@ -1700,15 +1707,17 @@
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged</dd>
+                  <dd>Unchanged, partly covered by the proposed fix</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
                   <dd>
                     An article, a group, an element with the listitem role and a section named by another
-                    element do not count as containers. Only the position among the buttons is left, and the
-                    next user moves into it when Bob is gone. A heading inside each card prevents this.
-                    Reported in <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
+                    element do not count as containers. Only the position among the buttons is left. With PR
+                    #12, <code>heal()</code> abstains when the number of buttons changes. It still takes
+                    another user’s button when the users have a new order, when another user replaced Bob, or
+                    when a button outside makes up for his. A heading inside each card prevents this. Reported
+                    in <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
                       >Results</a
@@ -2605,6 +2614,20 @@
                 <a href="https://github.com/SuneetMalhotra/healguard/pull/12">PR #12</a>, in three browsers.
               </dd>
             </div>
+            <div>
+              <dt>
+                <time datetime="2026-12-31">31 Dec 2026</time>Fix for F-19, second version, not released
+              </dt>
+              <dd>
+                <a
+                  href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
+                  >288 scenarios with two kinds of baselines</a
+                >
+                and the complete benchmark, with
+                <a href="https://github.com/SuneetMalhotra/healguard/pull/12">PR #12</a> at
+                <code>6af1e40</code>, in three browsers.
+              </dd>
+            </div>
           </dl>
           <div class="grid">
             <div class="panel card">
@@ -2625,9 +2648,10 @@
               <h3>What stays open</h3>
               <p>
                 Fixes for the message with a Dismiss button (<a href="#f-20">F-20</a>) and for the button
-                outside its row or form (<a href="#f-19">F-19</a>, with a proposed fix that leaves
-                <a href="#f-21">F-21</a> to <a href="#f-23">F-23</a> open). They can be checked with the tests
-                of this benchmark once a new release is out.
+                outside its row or form (<a href="#f-19">F-19</a>). The proposed fix also covers
+                <a href="#f-21">F-21</a> and leaves a part of <a href="#f-22">F-22</a> and
+                <a href="#f-23">F-23</a> open. All of these can be checked with the tests of this benchmark
+                once a new release is out.
               </p>
               <p>How often such changes happen in real projects. Invented pages cannot show that.</p>
             </div>
@@ -2690,7 +2714,7 @@
     </main>
     <footer>
       <div class="wrap bottom">
-        <span>Independent evaluation by <strong>Niranjan Kumar Agri</strong> · 30 Dec 2026</span>
+        <span>Independent evaluation by <strong>Niranjan Kumar Agri</strong> · 31 Dec 2026</span>
         <div class="actions">
           <a href="./index.html">Live dashboard</a
           ><a href="https://github.com/niranjankagri/self-healing-locator-benchmark">GitHub</a
