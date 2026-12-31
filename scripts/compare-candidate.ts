@@ -6,11 +6,15 @@ import { readJson } from '../src/utilities/files.ts';
 import { runFile } from '../src/versions/benchmark-command.ts';
 import { caseAnswer, healAnswer } from '../src/versions/benchmark.ts';
 
-/** Lists every answer the unreleased fix changes in complete benchmark runs, against HealGuard 1.1.0. */
+/**
+ * Lists every answer the unreleased fix changes in complete benchmark runs, against HealGuard 1.1.0 with the baselines of
+ * 1.0.0. With --own-baseline the fix also recorded its baselines.
+ */
 const { values } = parseArgs({
   options: {
     browser: { type: 'string', multiple: true, default: ['chromium'] },
     output: { type: 'string', default: 'output' },
+    'own-baseline': { type: 'boolean', default: false },
   },
 });
 const print = (line: string): void => void process.stdout.write(`${line}\n`);
@@ -18,8 +22,10 @@ for (const name of values.browser) {
   const browser = BROWSERS.find((b) => b === name);
   if (!browser) throw new Error(`Unknown browser "${name}"`);
   const [before, after] = (['1.1.0', CANDIDATE.id] as const).map((build) => {
-    const run = readJson<RunResults>(runFile(values.output, build, browser));
+    const own = values['own-baseline'] && build === CANDIDATE.id;
+    const run = readJson<RunResults>(runFile(values.output, build, browser, own));
     if (run.manifest.dependencies.healguard !== build) throw new Error(`${build} did not make this run`);
+    if (run.manifest.baselineBy !== (own ? build : undefined)) throw new Error(`${build}: wrong baseline`);
     const problems = gateProblems(run, values.output, false);
     if (problems.length) throw new Error(`${build}: ${problems.join('; ')}`);
     return run;

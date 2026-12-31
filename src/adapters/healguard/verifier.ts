@@ -96,8 +96,11 @@ export async function verifyEffect(
   }
 }
 
-export const recordEffect = (page: Page, action: () => Promise<void>): Promise<Effect> =>
-  healGuardApi(BENCHMARK_RELEASE).captureEffect(page, action);
+export const recordEffect = (
+  page: Page,
+  action: () => Promise<void>,
+  build: BuildId = BENCHMARK_RELEASE,
+): Promise<Effect> => healGuardApi(build).captureEffect(page, action);
 
 export const notApplicable = (): EffectResult => ({
   status: 'not-applicable',

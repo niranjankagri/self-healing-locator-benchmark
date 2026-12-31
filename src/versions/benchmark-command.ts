@@ -13,8 +13,10 @@ export const REVIEWED_BENCHMARK = {
 };
 
 /** Where `npm run benchmark` leaves the results of a release. */
-export const runFile = (output: string, release: BuildId, browser: BrowserName): string =>
-  path.join(output, release === '1.0.0' ? '' : `healguard-${release}`, 'results', `recorded-${browser}.json`);
+export const runFile = (output: string, release: BuildId, browser: BrowserName, own = false): string => {
+  const folder = release === '1.0.0' ? '' : `healguard-${release}${own ? '-own-baseline' : ''}`;
+  return path.join(output, folder, 'results', `recorded-${browser}.json`);
+};
 
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 

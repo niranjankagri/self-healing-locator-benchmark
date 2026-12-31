@@ -192,6 +192,8 @@ export interface Manifest {
   mode: 'recorded' | 'live';
   browser: { name: BrowserName; version: string };
   baseline: 'committed' | 'fresh';
+  /** Only set when the build that checked also recorded the baseline, instead of the benchmark release. */
+  baselineBy?: string;
   repeats: number;
   workers: number;
   node: string;
