@@ -6,7 +6,10 @@ This project follows [Semantic Versioning](https://semver.org).
 
 - `npm run compare:containers` asks HealGuard about a button whose row or form is gone: 16 kinds of containers, three browsers.
   The [report](docs/CONTAINER_LOSS.md) includes the unreleased fix for F-19 and what it leaves open, listed as F-21 to F-23
-- `--healguard 1.1.0+pr12` runs the benchmark with that fix from a checkout of its exact commit
+- The second version of that fix is tested too, with 112 more scenarios (new order, replaced users, only one user left) and with
+  baselines recorded by 1.0.0 and by the build itself. The first comparison is kept unchanged
+- `--healguard 1.1.0+pr12.2` runs the benchmark with the second version of that fix, `1.1.0+pr12` with the first, each from a
+  checkout of its exact commit. With `--own-baseline` that build also records the baselines
 - `npm run compare:wrappers` checks a message and the panel around it: 26 invented repairs, HealGuard 1.0.0 and 1.1.0, default
   and strict mode, three browsers. New are panels without controls and the Dismiss layouts of HealGuard issue #11.
   CI compares the result with the [reviewed report](docs/WRAPPER_BENCHMARK.md)

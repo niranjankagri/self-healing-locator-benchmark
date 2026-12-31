@@ -113,18 +113,25 @@ dashboard shows the same with the screenshots.
 ## An unreleased HealGuard build
 
 [The report on lost containers](CONTAINER_LOSS.md) also has the answers of [HealGuard PR #12](https://github.com/SuneetMalhotra/healguard/pull/12).
-npm does not have this build. It runs only from a clean checkout of the commit named in `src/adapters/healguard/releases.ts`:
+npm does not have these builds. Each version runs only from a clean checkout of its commit in `src/adapters/healguard/releases.ts`:
 
 ```bash
 git clone https://github.com/SuneetMalhotra/healguard.git ../healguard-pr12
 git -C ../healguard-pr12 fetch origin pull/12/head
-git -C ../healguard-pr12 checkout 3515969d7fe5c607e104291c788450f75ffa5759
+git -C ../healguard-pr12 checkout 6af1e40a7f205496eb01eda5687cac47d37724c1
 npm --prefix ../healguard-pr12 ci --ignore-scripts
 npm --prefix ../healguard-pr12 run build
 
 export HEALGUARD_CANDIDATE=../healguard-pr12 # PowerShell: $env:HEALGUARD_CANDIDATE = '../healguard-pr12'
 npm run compare:containers
 npm run benchmark -- --healguard 1.1.0
-npm run benchmark -- --healguard 1.1.0+pr12
+npm run benchmark -- --healguard 1.1.0+pr12.2
 npm run compare:candidate
+
+# The fix also records the baselines
+npm run benchmark -- --healguard 1.1.0+pr12.2 --own-baseline
+npm run compare:candidate -- --own-baseline
 ```
+
+The first version is `3515969d7fe5c607e104291c788450f75ffa5759`. Build it in a second folder and name that in `HEALGUARD_CANDIDATE_1`.
+`npm run compare:containers -- --write` needs both, so no stored answer is lost.
