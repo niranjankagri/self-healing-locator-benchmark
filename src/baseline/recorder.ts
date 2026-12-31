@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { Browser } from '@playwright/test';
 import type { Effect, Fingerprint } from 'healguard';
 import { HealGuardVerifier, recordEffect } from '../adapters/healguard/verifier.ts';
+import { BENCHMARK_RELEASE, type BuildId } from '../adapters/healguard/releases.ts';
 import { workerPool } from '../benchmark/worker.ts';
 import { fromRoot } from '../configuration/config.ts';
 import type { CaseInput, DatasetName, LookupBaseline } from '../models/types.ts';
@@ -31,14 +32,18 @@ export async function recordBaseline(
   cases: CaseInput[],
   files: BaselineFiles,
   workers: number,
+  build: BuildId = BENCHMARK_RELEASE,
 ): Promise<{ lookups: number }> {
   // HealGuard merges into an existing file, which would keep lookups that no longer exist
   fs.rmSync(files.fingerprints, { force: true });
-  const guard = new HealGuardVerifier({
-    baselineFile: files.fingerprints,
-    reportFile: fromRoot('output', 'healguard-record-report.json'),
-    mode: 'record',
-  });
+  const guard = new HealGuardVerifier(
+    {
+      baselineFile: files.fingerprints,
+      reportFile: fromRoot('output', 'healguard-record-report.json'),
+      mode: 'record',
+    },
+    build,
+  );
   const behaviour: Record<string, LookupBaseline> = {};
   const lookups = uniqueLookups(cases);
   await runPool(lookups, workers, workerPool(browser), async (scenario, worker) => {
@@ -53,7 +58,9 @@ export async function recordBaseline(
       await guard.record(scenario.lookupId, original);
       let effect: Effect | null = null;
       const observation = await opened.observe(original, async () => {
-        if (scenario.action !== 'read') effect = await recordEffect(opened.page, () => opened.act(original));
+        if (scenario.action !== 'read') {
+          effect = await recordEffect(opened.page, () => opened.act(original), build);
+        }
       });
       if (observation.failure) throw new Error(`${scenario.lookupId}: ${observation.failure}`);
       behaviour[scenario.lookupId] = { effect, observation };

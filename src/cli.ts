@@ -86,6 +86,7 @@ const runOptions = (options: CliOptions): RunOptions => ({
   heal: options.strategy === null || options.strategy === 'F',
   mode: 'recorded',
   healguard: options.healguard,
+  ...(options.recordedBy ? { recordedBy: options.recordedBy } : {}),
 });
 
 async function live(options: CliOptions): Promise<number> {

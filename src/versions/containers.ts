@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import type { Browser, Page } from '@playwright/test';
-import { BUILDS, CANDIDATE, RELEASES, type BuildId } from '../adapters/healguard/releases.ts';
+import { BUILDS, CANDIDATES, type BuildId } from '../adapters/healguard/releases.ts';
 import { HealGuardVerifier } from '../adapters/healguard/verifier.ts';
 import { launch } from '../benchmark/runner.ts';
 import { fromRoot, VIEWPORT } from '../configuration/config.ts';
@@ -10,6 +10,8 @@ import { BROWSERS, type BrowserName, type Classification, type Verdict } from '.
 import { readJson, writeText } from '../utilities/files.ts';
 import { containerMarkdown } from './containers-report.ts';
 
+/** The comparison with the first version of the fix, as it was reviewed on 30 December 2026. Never written again. */
+export const FIRST_COMPARISON = fromRoot('reports', 'comparison', 'container-loss-3515969.json');
 export const REVIEWED_CONTAINERS = {
   json: fromRoot('reports', 'comparison', 'container-loss.json'),
   markdown: fromRoot('docs', 'CONTAINER_LOSS.md'),
@@ -134,9 +136,22 @@ export interface Question {
   page: PageState;
   /** The button another tool proposes. Without it, HealGuard heals on its own. */
   proposed?: string;
+  /** Added after the first comparison, and counted apart from it. */
+  added?: true;
 }
-const [ALICE, CARA] = ['Alice', 'Cara'];
+const [ALICE, CARA, DAVE] = ['Alice', 'Cara', 'Dave'];
 const ALL = [ALICE, BOB, CARA];
+/** Alice is now where Bob was recorded. */
+const SORTED = [BOB, ALICE, CARA];
+/** As many users as before, but Dave is where Bob was recorded. */
+const REPLACED = [ALICE, DAVE, CARA];
+
+/** Who recorded Bob's button. Only a baseline of the fix itself knows how many containers look alike. */
+export const BASELINES = {
+  older: 'Baseline recorded with 1.0.0',
+  own: 'Baseline recorded with the build itself',
+} as const;
+export type Baseline = keyof typeof BASELINES;
 
 /** The button of Bob was recorded, and its old selector no longer works on any of these pages. */
 export const QUESTIONS: Question[] = [
@@ -169,6 +184,37 @@ export const QUESTIONS: Question[] = [
     page: { users: [ALICE], outside: true },
   },
   { id: 'heal-none-left', what: 'No user is left, button outside', page: { users: [], outside: true } },
+  {
+    id: 'check-sorted',
+    what: "Bob's button, new order",
+    page: { users: SORTED },
+    proposed: BOB,
+    added: true,
+  },
+  {
+    id: 'check-sorted-other',
+    what: "Alice's button, now in Bob's place",
+    page: { users: SORTED },
+    proposed: ALICE,
+    added: true,
+  },
+  {
+    id: 'check-replaced',
+    what: "Dave's button, Dave replaced Bob",
+    page: { users: REPLACED },
+    proposed: DAVE,
+    added: true,
+  },
+  {
+    id: 'check-only-other',
+    what: "Alice's button, only she is left",
+    page: { users: [ALICE] },
+    proposed: ALICE,
+    added: true,
+  },
+  { id: 'heal-sorted', what: 'New order, Bob is there', page: { users: SORTED }, added: true },
+  { id: 'heal-replaced', what: 'Dave replaced Bob', page: { users: REPLACED }, added: true },
+  { id: 'heal-only-other', what: 'Only Alice is left', page: { users: [ALICE] }, added: true },
 ];
 
 export function pageOf(container: Container, { users, outside, redesigned }: PageState): string {
@@ -188,6 +234,7 @@ export type ContainerAnswer =
 export type Result = 'right' | 'wrong' | 'review';
 
 export interface ContainerResult {
+  baseline: Baseline;
   container: string;
   question: string;
   answers: Partial<Record<BuildId, ContainerAnswer>>;
@@ -195,7 +242,7 @@ export interface ContainerResult {
 export interface ContainerSummary {
   schemaVersion: string;
   builds: BuildId[];
-  candidate: { id: string; commit: string; url: string };
+  candidates: { id: string; commit: string; url: string }[];
   browsers: BrowserName[];
   results: ContainerResult[];
 }
@@ -243,7 +290,7 @@ async function ask(
   return normal;
 }
 
-/** All questions about the given containers in one browser. */
+/** All questions about the given containers in one browser, with both baselines. */
 export async function askContainers(
   browser: Browser,
   folder: string,
@@ -251,38 +298,50 @@ export async function askContainers(
   containers = CONTAINERS,
 ): Promise<ContainerResult[]> {
   fs.mkdirSync(folder, { recursive: true });
+  const reportFile = path.join(folder, 'report.json');
   const page = await browser.newPage({ viewport: VIEWPORT, locale: 'en-GB' });
   const results: ContainerResult[] = [];
-  for (const container of containers) {
-    const files = {
-      baselineFile: path.join(folder, `${container.id}.json`),
-      reportFile: path.join(folder, `${container.id}-report.json`),
-    };
-    fs.rmSync(files.baselineFile, { force: true });
+  const record = async (container: Container, baselineFile: string, build?: BuildId): Promise<string> => {
+    fs.rmSync(baselineFile, { force: true });
     await page.setContent(pageOf(container, { users: ALL }));
     await page
       .locator('button')
       .nth(ALL.indexOf(BOB))
       .evaluate((e) => (e.id = 'target'));
-    const recorder = new HealGuardVerifier({ ...files, mode: 'record' });
+    const recorder = new HealGuardVerifier({ baselineFile, reportFile, mode: 'record' }, build);
     await recorder.record('delete-bob', page.locator('#target'));
     recorder.save();
-    const guards = builds.map((build) => ({
-      build,
-      default: new HealGuardVerifier({ ...files, mode: 'verify' }, build),
-      strict: new HealGuardVerifier({ ...files, mode: 'verify', strict: true }, build),
-    }));
-    for (const question of QUESTIONS) {
-      const answers: ContainerResult['answers'] = {};
-      for (const guard of guards) answers[guard.build] = await ask(page, container, question, guard);
-      results.push({ container: container.id, question: question.id, answers });
+    return baselineFile;
+  };
+  for (const baseline of Object.keys(BASELINES) as Baseline[]) {
+    for (const container of containers) {
+      const file = (by: string): string => path.join(folder, `${container.id}-${by}.json`);
+      const older = baseline === 'older' ? await record(container, file('older')) : null;
+      const guards = [];
+      for (const build of builds) {
+        const options = {
+          baselineFile: older ?? (await record(container, file(build), build)),
+          reportFile,
+          mode: 'verify' as const,
+        };
+        guards.push({
+          build,
+          default: new HealGuardVerifier(options, build),
+          strict: new HealGuardVerifier({ ...options, strict: true }, build),
+        });
+      }
+      for (const question of QUESTIONS) {
+        const answers: ContainerResult['answers'] = {};
+        for (const guard of guards) answers[guard.build] = await ask(page, container, question, guard);
+        results.push({ baseline, container: container.id, question: question.id, answers });
+      }
     }
   }
   await page.close();
   return results;
 }
 
-/** The stored answers of the builds that ran now. CI has only the releases, not the unreleased fix. */
+/** The stored answers of the builds that ran now. */
 const only = (results: ContainerResult[], builds: readonly BuildId[]): ContainerResult[] =>
   results.map((r) => ({
     ...r,
@@ -292,12 +351,15 @@ const only = (results: ContainerResult[], builds: readonly BuildId[]): Container
 export async function compareContainers(options: {
   output: string;
   write: boolean;
-  candidate: boolean;
+  builds: readonly BuildId[];
   reviewed?: typeof REVIEWED_CONTAINERS;
 }): Promise<{ results: ContainerResult[]; problems: string[] }> {
-  const { write, candidate, reviewed = REVIEWED_CONTAINERS } = options;
-  if (write && !candidate) throw new Error('--write needs HEALGUARD_CANDIDATE, or its answers would be lost');
-  const builds = candidate ? BUILDS : RELEASES;
+  const { write, builds, reviewed = REVIEWED_CONTAINERS } = options;
+  if (write && builds.length !== BUILDS.length) {
+    throw new Error(
+      `--write needs ${CANDIDATES.map((c) => c.folder).join(' and ')}, or their answers would be lost`,
+    );
+  }
   const output = path.join(options.output, 'container-loss');
   const runs = await Promise.all(
     BROWSERS.map(async (name) => {
@@ -315,11 +377,10 @@ export async function compareContainers(options: {
     .map((run) => `${run.name} gives other answers than ${runs[0]?.name}`);
   writeText(path.join(output, 'results.json'), `${JSON.stringify(results, null, 2)}\n`);
   if (write && !problems.length) {
-    const { id, commit, url } = CANDIDATE;
     const summary: ContainerSummary = {
-      schemaVersion: '1.0.0',
+      schemaVersion: '2.0.0',
       builds: [...builds],
-      candidate: { id, commit, url },
+      candidates: CANDIDATES.map(({ id, commit, url }) => ({ id, commit, url })),
       browsers: [...BROWSERS],
       results,
     };

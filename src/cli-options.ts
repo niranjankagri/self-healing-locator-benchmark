@@ -46,6 +46,7 @@ Options
   --strategy <A-F>       print and run only what this strategy needs
   --browser <name>       chromium | firefox | webkit
   --healguard <version>  1.0.0 | 1.1.0 (benchmark only; 1.1.0 writes to its own folder, output/healguard-1.1.0)
+  --own-baseline         that version also records the baseline (its folder ends in -own-baseline)
   --mode <name>          recorded | live (benchmark only)
   --repeat <n>           run every case n times
   --workers <n>          parallel workers (Firefox always uses one)
@@ -80,6 +81,8 @@ export interface CliOptions extends Settings {
   repeats: number;
   screenshots: boolean;
   freshBaseline: boolean;
+  /** Set when the baseline is recorded by the build that checks, and not by the benchmark release. */
+  recordedBy?: BuildId;
   check: boolean;
   accept: boolean;
   keepBackend: boolean;
@@ -129,6 +132,7 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
         headless: { type: 'string', default: String(defaults.headless) },
         'no-screenshots': { type: 'boolean', default: false },
         'fresh-baseline': { type: 'boolean', default: false },
+        'own-baseline': { type: 'boolean', default: false },
         check: { type: 'boolean', default: false },
         accept: { type: 'boolean', default: false },
         'keep-backend': { type: 'boolean', default: false },
@@ -157,6 +161,8 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
   if (other && (command !== 'benchmark' || values.mode !== 'recorded' || values.accept)) {
     throw new UsageError(`--healguard ${healguard} only works with a recorded benchmark, without --accept`);
   }
+  const own = values['own-baseline'];
+  if (own && !other) throw new UsageError('--own-baseline needs --healguard with another version than 1.0.0');
   if (command === 'evidence' && !values.artifact) throw new UsageError('evidence needs --artifact <zip>');
   if (values.published && (values.submission || values.against || values.accept)) {
     throw new UsageError('--published only shows what is there: leave out submission, against and accept');
@@ -176,11 +182,14 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
       values.repeat === undefined ? (command === 'performance' ? 10 : 1) : positive('repeat', values.repeat),
     workers: maxWorkers(browser, positive('workers', values.workers)),
     // The dashboard is built from the output folder, so another release must not leave results there
-    output: other ? path.join(values.output, `healguard-${healguard}`) : values.output,
+    output: other
+      ? path.join(values.output, `healguard-${healguard}${own ? '-own-baseline' : ''}`)
+      : values.output,
     headless: !values.headed && oneOf('headless', values.headless, ['true', 'false'] as const) === 'true',
     // The evidence pictures come from Chromium; another browser would overwrite them
     screenshots: !values['no-screenshots'] && browser === 'chromium' && !other,
-    freshBaseline: values['fresh-baseline'] || browser !== 'chromium',
+    freshBaseline: values['fresh-baseline'] || own || browser !== 'chromium',
+    ...(own ? { recordedBy: healguard } : {}),
     check: values.check,
     accept: values.accept,
     keepBackend: values['keep-backend'],

@@ -40,8 +40,10 @@ export interface RunOptions {
   /** Also run HealGuard's own healing (strategy F). */
   heal: boolean;
   mode: 'recorded' | 'live';
-  /** The release that checks and heals. The baselines always come from the benchmark release. */
+  /** The build that checks and heals. */
   healguard?: BuildId;
+  /** The build that records a fresh baseline. The committed ones always come from the benchmark release. */
+  recordedBy?: BuildId;
   /** Cases from another source than the dataset files, used by live mode. */
   liveCases?: Partial<Record<DatasetName, CaseInput[]>>;
 }
@@ -138,6 +140,7 @@ export async function runBenchmark(options: RunOptions): Promise<RunResults> {
       mode: options.mode,
       browser: { name: options.browser, version: browser.version() },
       baseline: options.freshBaseline ? 'fresh' : 'committed',
+      ...(options.recordedBy ? { baselineBy: buildVersion(options.recordedBy) } : {}),
       repeats: options.repeats,
       workers: options.workers,
       ...environment,
@@ -170,7 +173,7 @@ async function openContext(
     const dir = options.freshBaseline ? path.join(options.output, 'baselines', options.browser) : undefined;
     const baseline = baselineFiles(source, dir);
     if (options.freshBaseline) {
-      await recordBaseline(browser, loadCases(source).cases, baseline, options.workers);
+      await recordBaseline(browser, loadCases(source).cases, baseline, options.workers, options.recordedBy);
     }
     files.push(baseline.fingerprints, baseline.behaviour);
     contexts.push({

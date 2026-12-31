@@ -202,11 +202,17 @@ describe('two releases on the complete benchmark', () => {
     expect(options).toMatchObject({ healguard: '1.1.0', screenshots: false });
     expect(options.output).toBe(path.join('output', 'healguard-1.1.0'));
     expect(parseCli(['benchmark'], {})).toMatchObject({ healguard: '1.0.0', output: 'output' });
+    expect(parseCli(['benchmark', '--healguard', '1.1.0', '--own-baseline'], {})).toMatchObject({
+      recordedBy: '1.1.0',
+      freshBaseline: true,
+      output: path.join('output', 'healguard-1.1.0-own-baseline'),
+    });
     for (const args of [
       ['benchmark', '--healguard', '1.1.0', '--accept'],
       ['record', '--healguard', '1.1.0'],
       ['benchmark', '--healguard', '1.1.0', '--mode', 'live'],
       ['benchmark', '--healguard', '2.0.0'],
+      ['benchmark', '--own-baseline'],
     ]) {
       expect(() => parseCli(args, {})).toThrow('--healguard');
     }
