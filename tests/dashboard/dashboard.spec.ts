@@ -244,8 +244,10 @@ test('tc404 the printed version report names author and date once, on the first 
   const footer = page.getByRole('contentinfo');
   const byline = page.locator('.hero .byline');
   await expect(footer).toContainText('Niranjan Kumar Agri');
+  const [date] = /\d{1,2} \w{3} \d{4}/.exec((await footer.textContent()) ?? '') ?? [];
+  if (!date) throw new Error('The footer has no date');
   await page.emulateMedia({ media: 'print' });
   await expect(footer).toBeHidden();
   await expect(byline).toContainText('Niranjan Kumar Agri');
-  await expect(byline).toContainText('30 Dec');
+  await expect(byline).toContainText(date);
 });
