@@ -1,5 +1,5 @@
 import { isDeepStrictEqual, parseArgs } from 'node:util';
-import { CANDIDATE } from '../src/adapters/healguard/releases.ts';
+import { CANDIDATE, MERGED } from '../src/adapters/healguard/releases.ts';
 import { gateProblems } from '../src/benchmark/gates.ts';
 import { BROWSERS, type RunResults } from '../src/models/types.ts';
 import { readJson } from '../src/utilities/files.ts';
@@ -8,21 +8,23 @@ import { caseAnswer, healAnswer } from '../src/versions/benchmark.ts';
 
 /**
  * Lists every answer the unreleased fix changes in complete benchmark runs, against HealGuard 1.1.0 with the baselines of
- * 1.0.0. With --own-baseline the fix also recorded its baselines.
+ * 1.0.0. With --own-baseline the fix also recorded its baselines, and --merged takes the fix as it was merged.
  */
 const { values } = parseArgs({
   options: {
     browser: { type: 'string', multiple: true, default: ['chromium'] },
     output: { type: 'string', default: 'output' },
     'own-baseline': { type: 'boolean', default: false },
+    merged: { type: 'boolean', default: false },
   },
 });
+const fix = values.merged ? MERGED.id : CANDIDATE.id;
 const print = (line: string): void => void process.stdout.write(`${line}\n`);
 for (const name of values.browser) {
   const browser = BROWSERS.find((b) => b === name);
   if (!browser) throw new Error(`Unknown browser "${name}"`);
-  const [before, after] = (['1.1.0', CANDIDATE.id] as const).map((build) => {
-    const own = values['own-baseline'] && build === CANDIDATE.id;
+  const [before, after] = (['1.1.0', fix] as const).map((build) => {
+    const own = values['own-baseline'] && build === fix;
     const run = readJson<RunResults>(runFile(values.output, build, browser, own));
     if (run.manifest.dependencies.healguard !== build) throw new Error(`${build} did not make this run`);
     if (run.manifest.baselineBy !== (own ? build : undefined)) throw new Error(`${build}: wrong baseline`);
