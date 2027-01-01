@@ -75,7 +75,7 @@ describe('a lost row or form', () => {
       expect(() => healGuardApi(id)).toThrow(`${id} is ${commit}, not`);
       vi.stubEnv(folder, '');
     }
-    expect(availableBuilds()).toEqual([...RELEASES]);
+    expect(availableBuilds(BUILDS)).toEqual([...RELEASES]);
     const output = path.join(os.tmpdir(), 'bench-containers-unused');
     await expect(compareContainers({ output, write: true, builds: RELEASES })).rejects.toThrow(
       '--write needs',

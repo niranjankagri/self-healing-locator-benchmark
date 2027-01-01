@@ -1,0 +1,7177 @@
+{
+  "schemaVersion": "1.0.0",
+  "builds": [
+    "1.1.0",
+    "1.1.0+main.4769342"
+  ],
+  "merged": {
+    "id": "1.1.0+main.4769342",
+    "commit": "4769342b208bcaf3811e86436ccd365b19fe0bde",
+    "url": "https://github.com/SuneetMalhotra/healguard/pull/12"
+  },
+  "browsers": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "attempts": [
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": "Dave",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": "Cara",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Dave",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Cara",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "uncertain",
+          "verdict": "uncertain",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "unchanged-place",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "swapped-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "replaced-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "removed-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "outside-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "swapped-bob",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "unchanged-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "swapped-primary",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Bob",
+            "error": null
+          },
+          "strict": {
+            "owner": "Bob",
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "attempt": "swapped-primary-place",
+      "answers": {
+        "1.1.0": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "different",
+          "verdict": "different",
+          "default": {
+            "owner": null,
+            "error": "FalseHealError"
+          },
+          "strict": {
+            "owner": null,
+            "error": "FalseHealError"
+          }
+        }
+      }
+    }
+  ],
+  "heals": [
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "form-in-row",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "input-row",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "legend",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Alice"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Dave"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Dave"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "article",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Alice"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Dave"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Dave"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "group",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Alice"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Dave"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Dave"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "aria-item",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Alice"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Dave"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Dave"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "section-by-id",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "row",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "card",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "older",
+      "container": "unique",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "form-in-row",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "input-row",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "legend",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Alice"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Dave"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Dave"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "article",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Alice"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Dave"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Dave"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "group",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Alice"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Dave"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Dave"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "aria-item",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Alice"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Alice"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Dave"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Dave"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "section-by-id",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Cara"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Cara"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "row",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "outside"
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "card",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "page": "unchanged",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "page": "swapped",
+      "answers": {
+        "1.1.0": {
+          "status": "accepted",
+          "accepted": "Bob"
+        },
+        "1.1.0+main.4769342": {
+          "status": "accepted",
+          "accepted": "Bob"
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "page": "replaced",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "page": "removed",
+      "answers": {
+        "1.1.0": {
+          "status": "rejected",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "rejected",
+          "accepted": null
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "container": "unique",
+      "page": "removed-outside",
+      "answers": {
+        "1.1.0": {
+          "status": "abstained",
+          "accepted": null
+        },
+        "1.1.0+main.4769342": {
+          "status": "abstained",
+          "accepted": null
+        }
+      }
+    }
+  ],
+  "twoRows": [
+    {
+      "baseline": "older",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          },
+          "heal": {
+            "status": "abstained",
+            "accepted": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          },
+          "heal": {
+            "status": "abstained",
+            "accepted": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          },
+          "heal": {
+            "status": "abstained",
+            "accepted": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          },
+          "heal": {
+            "status": "abstained",
+            "accepted": null
+          }
+        }
+      }
+    }
+  ]
+}

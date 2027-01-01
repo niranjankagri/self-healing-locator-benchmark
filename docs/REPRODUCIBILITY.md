@@ -65,6 +65,7 @@ commit, runs both Java suites, evaluates the answers and removes the containers 
 | `npm run compare:versions`                               | HealGuard 1.0.0 and 1.1.0 on the same elements, against the stored report  |
 | `npm run compare:wrappers`                               | A message and the panel around it, both releases, modes and three browsers |
 | `npm run compare:containers`                             | A button whose row or form is gone, both releases and three browsers       |
+| `npm run compare:fallbacks`                              | Whose button strict `resolve()` returns after rows changed, three browsers |
 | `npm run compare:candidate`                              | Two complete runs, HealGuard 1.1.0 against the unreleased fix              |
 | `npm run compare:published`                              | Checks and shows the published comparison                                  |
 | `npm run compare:baselines`                              | Pairs a private replay with the last-recorded baseline with the first one  |
@@ -135,3 +136,14 @@ npm run compare:candidate -- --own-baseline
 
 The first version is `3515969d7fe5c607e104291c788450f75ffa5759`. Build it in a second folder and name that in `HEALGUARD_CANDIDATE_1`.
 `npm run compare:containers -- --write` needs both, so no stored answer is lost.
+
+The fix as it was merged upstream is `4769342b208bcaf3811e86436ccd365b19fe0bde`. Build it in a third folder:
+
+```bash
+export HEALGUARD_MERGED=../healguard-merged
+npm run compare:fallbacks
+npm run benchmark -- --healguard 1.1.0+main.4769342
+npm run compare:candidate -- --merged
+```
+
+`npm run compare:fallbacks -- --write` needs that folder too.

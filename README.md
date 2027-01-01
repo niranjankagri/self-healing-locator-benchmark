@@ -118,9 +118,10 @@ The complete benchmark with 1.1.0, with effects and healing in Chromium, Firefox
 [Complete run](docs/HEALGUARD_1.1.0_BENCHMARK.md) · [Which release and which settings](docs/VERSION_REPORT.md#conclusion-which-release-and-which-settings) ·
 [All issues found](docs/VERSION_REPORT.md#all-issues-resolved-pending-and-why)
 
-HealGuard can also accept a button outside the recorded row or form. A fix is proposed but not released. With its second version,
-`heal()` takes a wrong button in 4 of 96 test scenarios instead of 41. Some gaps stay when rows are reordered or users replaced.
-[Lost containers](docs/CONTAINER_LOSS.md)
+HealGuard can also accept a button outside the recorded row or form. The fix is merged upstream, awaiting release. With it,
+`heal()` takes a wrong button in 4 of 96 test scenarios instead of 41. After rows are reordered or a user is
+replaced, a fallback that finds the button by its position can still return the button of another user, in strict mode too.
+[Lost containers](docs/CONTAINER_LOSS.md) · [Strict fallbacks](docs/STRICT_FALLBACKS.md)
 
 ## Quick start
 

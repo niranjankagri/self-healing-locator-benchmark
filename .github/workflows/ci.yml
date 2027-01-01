@@ -111,6 +111,12 @@ jobs:
         run: |
           npm run --silent compare:containers
           cat docs/CONTAINER_LOSS.md >> "$GITHUB_STEP_SUMMARY"
+      # Only 1.1.0. Its known wrong answers are recorded, and a build that changes them fails here until it is reviewed
+      - name: Strict fallbacks in three browsers, against the reviewed report
+        if: always()
+        run: |
+          npm run --silent compare:fallbacks
+          cat docs/STRICT_FALLBACKS.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -119,6 +125,7 @@ jobs:
             output/version-comparison/
             output/message-wrappers/
             output/container-loss/
+            output/strict-fallbacks/
           if-no-files-found: error
           retention-days: 14
 

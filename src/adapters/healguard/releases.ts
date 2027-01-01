@@ -26,14 +26,26 @@ export const CANDIDATE = {
   folder: 'HEALGUARD_CANDIDATE',
 } as const;
 export const CANDIDATES = [FIRST_CANDIDATE, CANDIDATE] as const;
-export type Candidate = (typeof CANDIDATES)[number];
+/** That fix on the main branch of HealGuard, not released yet. Its files are the same as in the second version. */
+export const MERGED = {
+  id: '1.1.0+main.4769342',
+  commit: '4769342b208bcaf3811e86436ccd365b19fe0bde',
+  url,
+  folder: 'HEALGUARD_MERGED',
+} as const;
+const UNRELEASED = [...CANDIDATES, MERGED] as const;
+export type Candidate = (typeof UNRELEASED)[number];
 export type BuildId = ReleaseId | Candidate['id'];
+/** The builds of the container comparison. The merged fix is not one of them, so its stored answers stay as they are. */
 export const BUILDS: readonly BuildId[] = [...RELEASES, ...CANDIDATES.map((c) => c.id)];
-const candidateOf = (build: BuildId): Candidate | undefined => CANDIDATES.find((c) => c.id === build);
+/** The builds of the fallback comparison. */
+export const FALLBACK_BUILDS = ['1.1.0', MERGED.id] as const satisfies readonly BuildId[];
+export const ALL_BUILDS: readonly BuildId[] = [...BUILDS, MERGED.id];
+const candidateOf = (build: BuildId): Candidate | undefined => UNRELEASED.find((c) => c.id === build);
 
-/** The releases, and the candidates whose folder is set. CI has only the releases. */
-export const availableBuilds = (): BuildId[] =>
-  BUILDS.filter((b) => {
+/** The releases, and the unreleased builds whose folder is set. CI has only the releases. */
+export const availableBuilds = <B extends BuildId>(builds: readonly B[]): B[] =>
+  builds.filter((b) => {
     const candidate = candidateOf(b);
     return !candidate || Boolean(process.env[candidate.folder]);
   });
