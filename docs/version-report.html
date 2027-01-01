@@ -1447,9 +1447,9 @@
           <p class="chapter">02 &nbsp; / &nbsp; Issues</p>
           <h2 id="i-title">All issues: resolved, pending and why</h2>
           <p class="intro">
-            Issue status on 31 December 2026. F-03 and F-19 to F-23 have an open upstream issue. An open pull
-            request has a fix for F-19 and F-21, and for a part of F-22 and F-23. The other pending ones are
-            not reported there yet. With both checks, 1.1.0 leaves
+            Issue status on 1 January 2027. F-03 and F-19 to F-23 have an open upstream issue. A fix for F-19
+            and F-21, and for a part of F-22 and F-23, is merged upstream and awaits a release. The other
+            pending ones are not reported there yet. With both checks, 1.1.0 leaves
             <strong>10 of 110 wrong repairs</strong> unrejected: F-03 has two, F-04 three, F-05 two, F-06 two
             and F-07 one.
           </p>
@@ -1563,7 +1563,7 @@
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged, fix proposed</dd>
+                  <dd>Unchanged, merged upstream, awaiting release</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
@@ -1572,12 +1572,13 @@
                     matching button outside that container. After Bob’s row is removed,
                     <code>heal()</code> accepts an unrelated “Delete” button outside the table. The same
                     happens with forms. Strict mode does not prevent this because the identity verdict is
-                    <code>same</code>. The maintainer proposed a fix in
-                    <a href="https://github.com/SuneetMalhotra/healguard/pull/12">PR #12</a>, which is not
-                    released. We tested its second version: <code>heal()</code> takes a wrong button in 4 of
-                    96 scenarios, 41 with 1.1.0 and 20 with the first version. No decision changes in the 258
-                    cases and 92 lookups in Chromium, Firefox and WebKit. The cost: a button that leaves its
-                    row or form becomes <code>uncertain</code>.
+                    <code>same</code>. The fix in
+                    <a href="https://github.com/SuneetMalhotra/healguard/pull/12">PR #12</a> is merged
+                    upstream, awaiting release. We tested its second version, which has the same files:
+                    <code>heal()</code> takes a wrong button in 4 of 96 scenarios, 41 with 1.1.0 and 20 with
+                    the first version. No decision changes in the 258 cases and 92 lookups in Chromium,
+                    Firefox and WebKit. The cost: a button that leaves its row or form becomes
+                    <code>uncertain</code>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/tests/integration/known-issues.test.ts"
                       >Test</a
@@ -1640,7 +1641,7 @@
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged, fix proposed</dd>
+                  <dd>Unchanged, merged upstream, awaiting release</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
@@ -1672,7 +1673,7 @@
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged, fix proposed for <code>heal()</code></dd>
+                  <dd>Unchanged, partly fixed upstream, awaiting release</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
@@ -1681,13 +1682,19 @@
                     inputs it does not read their values. The button in Alice’s row is then
                     <code>same</code> as the one in Bob’s, in strict mode too. With the second version of PR
                     #12, <code>heal()</code> abstains, and the wrong heal the first version added is gone. Two
-                    gaps stay: a proposed button in Bob’s old place is still <code>same</code> after a new
-                    order or a replaced user, and with a baseline of 1.0.0 the only row left is accepted. A
-                    new baseline closes the second gap. Reported in
+                    gaps stay. A button in Bob’s old place is still <code>same</code> after a new order or a
+                    replaced user, so strict <code>resolve()</code> returns the button of another user. And
+                    with a baseline of 1.0.0 the only row left is accepted. A new baseline closes the second
+                    gap, not the first. Reported in
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/14">issue #14</a>, first in
                     <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
                       >Results</a
+                    >
+                    <a
+                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/STRICT_FALLBACKS.md"
+                      >Strict fallbacks</a
                     >
                   </dd>
                 </div>
@@ -1707,7 +1714,7 @@
                 </div>
                 <div>
                   <dt>1.1.0</dt>
-                  <dd>Unchanged, partly covered by the proposed fix</dd>
+                  <dd>Unchanged, partly fixed upstream, awaiting release</dd>
                 </div>
                 <div class="why">
                   <dt>Reason</dt>
@@ -1716,11 +1723,17 @@
                     element do not count as containers. Only the position among the buttons is left. With PR
                     #12, <code>heal()</code> abstains when the number of buttons changes. It still takes
                     another user’s button when the users have a new order, when another user replaced Bob, or
-                    when a button outside makes up for his. A heading inside each card prevents this. Reported
-                    in <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
+                    when a button outside makes up for his. Strict <code>resolve()</code> returns these
+                    buttons too. A heading inside each card prevents both. Reported in
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/15">issue #15</a>, first in
+                    <a href="https://github.com/SuneetMalhotra/healguard/issues/13">issue #13</a>.
                     <a
                       href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/CONTAINER_LOSS.md"
                       >Results</a
+                    >
+                    <a
+                      href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/STRICT_FALLBACKS.md"
+                      >Strict fallbacks</a
                     >
                   </dd>
                 </div>
@@ -2203,8 +2216,10 @@
               a panel around a message, can pass both checks.
             </li>
             <li>
-              <strong>Review HealGuard’s own heals.</strong> It chose a wrong element in 4 of 92 lookups, and
-              it can leave the row or form (F-19, F-21) or take the button of another user (F-22, F-23).
+              <strong>Review HealGuard’s own heals, and fallbacks by position.</strong> Its healing chose a
+              wrong element in 4 of 92 lookups, and it can leave the row or form (F-19, F-21) or take the
+              button of another user (F-22, F-23). A fallback that finds the button by its position can do
+              that in strict mode too (F-22, F-23).
             </li>
             <li>
               <strong>Record the baseline again after an intended change</strong> of a label, container or
@@ -2628,6 +2643,20 @@
                 <code>6af1e40</code>, in three browsers.
               </dd>
             </div>
+            <div>
+              <dt><time datetime="2027-01-01">1 Jan 2027</time>Fix for F-19 merged, not released</dt>
+              <dd>
+                <a
+                  href="https://github.com/niranjankagri/self-healing-locator-benchmark/blob/main/docs/STRICT_FALLBACKS.md"
+                  >Strict fallbacks after the rows change</a
+                >: <code>check()</code>, <code>resolve()</code> and <code>heal()</code> with 1.1.0 and the
+                merged commit
+                <a
+                  href="https://github.com/SuneetMalhotra/healguard/commit/4769342b208bcaf3811e86436ccd365b19fe0bde"
+                  >4769342</a
+                >, in three browsers. The complete benchmark ran with the merged commit too.
+              </dd>
+            </div>
           </dl>
           <div class="grid">
             <div class="panel card">
@@ -2647,9 +2676,9 @@
             <div class="panel card">
               <h3>What stays open</h3>
               <p>
-                Fixes for the message with a Dismiss button (<a href="#f-20">F-20</a>) and for the button
-                outside its row or form (<a href="#f-19">F-19</a>). The proposed fix also covers
-                <a href="#f-21">F-21</a> and leaves a part of <a href="#f-22">F-22</a> and
+                A fix for the message with a Dismiss button (<a href="#f-20">F-20</a>), and a release with the
+                merged fix for the button outside its row or form (<a href="#f-19">F-19</a>). That fix also
+                covers <a href="#f-21">F-21</a> and leaves a part of <a href="#f-22">F-22</a> and
                 <a href="#f-23">F-23</a> open. All of these can be checked with the tests of this benchmark
                 once a new release is out.
               </p>
