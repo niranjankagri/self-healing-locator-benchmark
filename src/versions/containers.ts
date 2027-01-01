@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import type { Browser, Page } from '@playwright/test';
+import type { Browser, Locator, Page } from '@playwright/test';
 import { BUILDS, CANDIDATES, type BuildId } from '../adapters/healguard/releases.ts';
 import { HealGuardVerifier } from '../adapters/healguard/verifier.ts';
 import { launch } from '../benchmark/runner.ts';
@@ -123,8 +123,8 @@ export const CONTAINERS: Container[] = [
 ];
 
 const OUTSIDE = 'outside';
-const BOB = 'Bob';
-interface PageState {
+export const BOB = 'Bob';
+export interface PageState {
   users: string[];
   outside?: boolean;
   /** The users are plain cards now, whatever they were before. */
@@ -140,11 +140,11 @@ export interface Question {
   added?: true;
 }
 const [ALICE, CARA, DAVE] = ['Alice', 'Cara', 'Dave'];
-const ALL = [ALICE, BOB, CARA];
+export const ALL = [ALICE, BOB, CARA];
 /** Alice is now where Bob was recorded. */
-const SORTED = [BOB, ALICE, CARA];
+export const SORTED = [BOB, ALICE, CARA];
 /** As many users as before, but Dave is where Bob was recorded. */
-const REPLACED = [ALICE, DAVE, CARA];
+export const REPLACED = [ALICE, DAVE, CARA];
 
 /** Who recorded Bob's button. Only a baseline of the fix itself knows how many containers look alike. */
 export const BASELINES = {
@@ -217,7 +217,10 @@ export const QUESTIONS: Question[] = [
   { id: 'heal-only-other', what: 'Only Alice is left', page: { users: [ALICE] }, added: true },
 ];
 
-export function pageOf(container: Container, { users, outside, redesigned }: PageState): string {
+export function pageOf(
+  container: Omit<Container, 'group'>,
+  { users, outside, redesigned }: PageState,
+): string {
   const { part, whole = (parts: string) => parts, button = text } = container;
   const parts = redesigned
     ? users.map((u) => `<div><p>${u}</p>${button}</div>`).join('')
@@ -225,7 +228,7 @@ export function pageOf(container: Container, { users, outside, redesigned }: Pag
   return `<!doctype html><title>Users</title><h1>Users</h1>${parts}${outside ? button : ''}`;
 }
 /** Whose button is the first, second and so on. The pages carry no mark that a healer could use. */
-const owners = ({ users, outside }: PageState): string[] => [...users, ...(outside ? [OUTSIDE] : [])];
+export const owners = ({ users, outside }: PageState): string[] => [...users, ...(outside ? [OUTSIDE] : [])];
 
 /** A verdict for a proposal, or the owner of the button `heal()` accepted. */
 export type ContainerAnswer =
@@ -278,16 +281,40 @@ async function ask(
     await open();
     const { status, selector } = await g.heal(page, 'delete-bob', '#target');
     if (!selector) return { status, accepted: null };
-    const position = await page
-      .locator(selector)
-      .evaluate((e) => [...e.ownerDocument.querySelectorAll('button')].indexOf(e as HTMLButtonElement));
-    return { status, accepted: names[position] ?? 'unknown' };
+    return { status, accepted: await ownerOf(page.locator(selector), question.page) };
   };
   const normal = await heal(guard.default);
   if (!isDeepStrictEqual(normal, await heal(guard.strict))) {
     throw new Error(`${container.id}: heal() depends on the mode`);
   }
   return normal;
+}
+
+/** Records the button of Bob on the unchanged page into a new baseline file. */
+export async function recordBob(
+  page: Page,
+  container: Omit<Container, 'group'>,
+  files: { baselineFile: string; reportFile: string },
+  build?: BuildId,
+): Promise<string> {
+  fs.rmSync(files.baselineFile, { force: true });
+  await page.setContent(pageOf(container, { users: ALL }));
+  await page
+    .locator('button')
+    .nth(ALL.indexOf(BOB))
+    .evaluate((e) => (e.id = 'target'));
+  const recorder = new HealGuardVerifier({ ...files, mode: 'record' }, build);
+  await recorder.record('delete-bob', page.locator('#target'));
+  recorder.save();
+  return files.baselineFile;
+}
+
+/** Whose button the locator finds, read from the page. Nothing is clicked. */
+export async function ownerOf(locator: Locator, state: PageState): Promise<string> {
+  const position = await locator.evaluate((e) =>
+    [...e.ownerDocument.querySelectorAll('button')].indexOf(e as HTMLButtonElement),
+  );
+  return owners(state)[position] ?? 'unknown';
 }
 
 /** All questions about the given containers in one browser, with both baselines. */
@@ -301,18 +328,8 @@ export async function askContainers(
   const reportFile = path.join(folder, 'report.json');
   const page = await browser.newPage({ viewport: VIEWPORT, locale: 'en-GB' });
   const results: ContainerResult[] = [];
-  const record = async (container: Container, baselineFile: string, build?: BuildId): Promise<string> => {
-    fs.rmSync(baselineFile, { force: true });
-    await page.setContent(pageOf(container, { users: ALL }));
-    await page
-      .locator('button')
-      .nth(ALL.indexOf(BOB))
-      .evaluate((e) => (e.id = 'target'));
-    const recorder = new HealGuardVerifier({ baselineFile, reportFile, mode: 'record' }, build);
-    await recorder.record('delete-bob', page.locator('#target'));
-    recorder.save();
-    return baselineFile;
-  };
+  const record = (container: Container, baselineFile: string, build?: BuildId): Promise<string> =>
+    recordBob(page, container, { baselineFile, reportFile }, build);
   for (const baseline of Object.keys(BASELINES) as Baseline[]) {
     for (const container of containers) {
       const file = (by: string): string => path.join(folder, `${container.id}-${by}.json`);
