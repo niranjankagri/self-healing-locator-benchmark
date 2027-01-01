@@ -1,5 +1,5 @@
 import { parseArgs } from 'node:util';
-import { availableBuilds } from '../src/adapters/healguard/releases.ts';
+import { availableBuilds, BUILDS } from '../src/adapters/healguard/releases.ts';
 import { log } from '../src/utilities/logger.ts';
 import { compareContainers } from '../src/versions/containers.ts';
 
@@ -10,7 +10,7 @@ const { values } = parseArgs({
     write: { type: 'boolean', default: false },
   },
 });
-const builds = availableBuilds();
+const builds = availableBuilds(BUILDS);
 const { results, problems } = await compareContainers({ ...values, builds });
 for (const problem of problems) log.error(problem);
 if (!problems.length)

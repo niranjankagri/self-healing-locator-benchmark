@@ -1,7 +1,14 @@
 import type { Locator, Page } from '@playwright/test';
 import type { CheckResult, Effect, Fingerprint, HealDecision, HealGuard } from 'healguard';
-import type { EffectResult, IdentityResult } from '../../models/types.ts';
+import type { EffectResult, IdentityResult, Verdict } from '../../models/types.ts';
 import { BENCHMARK_RELEASE, healGuardApi, type BuildId } from './releases.ts';
+
+/** The locator `resolve()` gave back, or the error that stopped it. */
+export interface ResolveResult {
+  returned: Locator | null;
+  verdict: Verdict;
+  error: string | null;
+}
 
 /**
  * Thin wrapper around the published healguard package. It only calls the public API and copies the answers; no
@@ -47,6 +54,20 @@ export class HealGuardVerifier {
     } catch (error) {
       if (error instanceof healGuardApi(this.release).FalseHealError)
         return this.toIdentity(error.result, true);
+      throw error;
+    }
+  }
+
+  /** HealGuard's `resolve()`: it takes the first locator that finds something and checks it. Returns what a test would get. */
+  async resolve(key: string, locators: Locator[], primaryTimeout: number): Promise<ResolveResult> {
+    try {
+      const returned = await this.guard.resolve(key, locators, { primaryTimeout });
+      const last = this.guard.results.at(-1);
+      if (!last) throw new Error(`HealGuard returned "${key}" without a check`);
+      return { returned, verdict: last.verdict, error: null };
+    } catch (error) {
+      if (error instanceof healGuardApi(this.release).FalseHealError)
+        return { returned: null, verdict: error.result.verdict, error: error.name };
       throw error;
     }
   }
