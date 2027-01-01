@@ -296,12 +296,13 @@ export async function recordBob(
   container: Omit<Container, 'group'>,
   files: { baselineFile: string; reportFile: string },
   build?: BuildId,
+  users: string[] = ALL,
 ): Promise<string> {
   fs.rmSync(files.baselineFile, { force: true });
-  await page.setContent(pageOf(container, { users: ALL }));
+  await page.setContent(pageOf(container, { users }));
   await page
     .locator('button')
-    .nth(ALL.indexOf(BOB))
+    .nth(users.indexOf(BOB))
     .evaluate((e) => (e.id = 'target'));
   const recorder = new HealGuardVerifier({ ...files, mode: 'record' }, build);
   await recorder.record('delete-bob', page.locator('#target'));

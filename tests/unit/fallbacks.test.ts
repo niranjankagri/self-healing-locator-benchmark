@@ -11,7 +11,13 @@ import {
 } from '../../src/adapters/healguard/releases.ts';
 import { readJson } from '../../src/utilities/files.ts';
 import { BASELINES, BOB, owners, pageOf } from '../../src/versions/containers.ts';
-import { ATTEMPTS, FALLBACK_CONTAINERS, PAGES, positionOf } from '../../src/versions/fallback-cases.ts';
+import {
+  ATTEMPTS,
+  FALLBACK_CONTAINERS,
+  PAGES,
+  positionOf,
+  TWO_ROWS,
+} from '../../src/versions/fallback-cases.ts';
 import { fallbackMarkdown } from '../../src/versions/fallbacks-report.ts';
 import {
   compareFallbacks,
@@ -46,7 +52,8 @@ describe('strict fallbacks', () => {
     expect(stored.heals.map((r) => `${r.baseline}/${r.container}/${r.page}`)).toEqual(
       keys.flatMap((k) => Object.keys(PAGES).map((p) => `${k}/${p}`)),
     );
-    for (const { answers } of [...stored.attempts, ...stored.heals])
+    expect(stored.twoRows.map((r) => r.baseline)).toEqual(Object.keys(BASELINES));
+    for (const { answers } of [...stored.attempts, ...stored.heals, ...stored.twoRows])
       expect(Object.keys(answers)).toEqual([...FALLBACK_BUILDS]);
     const { id, commit, url } = MERGED;
     expect(stored.merged).toEqual({ id, commit, url });
@@ -69,6 +76,8 @@ describe('strict fallbacks', () => {
     const now = criteria(stored, MERGED.id, 'own');
     expect(now.strictFallback).toEqual({ n: 21, of: 40 });
     expect(now.strictPrimary).toEqual({ n: 7, of: 10 });
+    expect(now.strictWrong).toEqual({ n: 28, of: 90 });
+    expect(now.swappedButton).toEqual({ n: 0, of: 180 });
     expect(now.healUnseen).toEqual({ n: 12, of: 20 });
     expect(now.identifiedBob).toEqual({ n: 8, of: 8 });
 
@@ -87,10 +96,13 @@ describe('strict fallbacks', () => {
     const after = criteria(fixed, MERGED.id, 'own');
     expect(after).toEqual({
       ...now,
+      strictWrong: { n: 0, of: 90 },
       strictFallback: { n: 0, of: 40 },
       strictPrimary: { n: 0, of: 10 },
     });
-    expect(fallbackMarkdown(fixed)).toContain('| Merged fix | itself | 0/40 ✓ | 0/10 ✓ | 8/8 ✓ | 12/20 |');
+    expect(fallbackMarkdown(fixed)).toContain(
+      '| Merged fix | itself | 0/40 ✓ | 0/10 ✓ | 8/8 ✓ | 12/20 | 0/30 ✓ |',
+    );
   });
 
   it('tc414 a new wrong answer and a lost right one are named in the report', () => {
@@ -115,6 +127,43 @@ describe('strict fallbacks', () => {
     expect(text).toContain("- Table row (Alice and Bob swapped, Bob's button), baseline recorded by itself");
     expect(text).toContain('`check()` and `resolve()` disagree in: Table row');
     expect(criteria(changed, MERGED.id, 'own').identifiedBob).toEqual({ n: 7, of: 8 });
+  });
+
+  it.each(FALLBACK_CONTAINERS.map((c) => c.id))(
+    "tc417 another user's button is counted in %s, also when the primary locator finds Bob",
+    (container) => {
+      const before = criteria(stored, MERGED.id, 'own');
+      for (const mode of ['strict', 'default'] as const) {
+        const changed = structuredClone(stored);
+        const a = changed.attempts.find(
+          (r) => r.baseline === 'own' && r.container === container && r.attempt === 'unchanged-primary',
+        )?.answers[MERGED.id];
+        if (!a) throw new Error('no answer');
+        expect(a[mode]).toEqual({ owner: BOB, error: null });
+        a[mode] = { owner: 'Alice', error: null };
+        const after = criteria(changed, MERGED.id, 'own');
+        expect(after.swappedButton).toEqual({ n: 1, of: 180 });
+        expect(after.strictWrong.n - before.strictWrong.n).toBe(mode === 'strict' ? 1 : 0);
+        expect(fallbackMarkdown(changed)).toMatch(/\| Merged fix \| itself \| \d+\/90 \| 1\/180 \|/);
+      }
+    },
+  );
+
+  it('tc418 the two rows of HealGuard issue #14 are the page of the report, and still fail', () => {
+    const container = FALLBACK_CONTAINERS.find((c) => c.id === TWO_ROWS.container);
+    if (!container) throw new Error('no container');
+    const line = (user: string) =>
+      `<tr><td>${user}</td><td><form><button type="button">Delete</button></form></td></tr>`;
+    expect(pageOf(container, { users: TWO_ROWS.recorded })).toContain(
+      `<table>${line('Alice')}${line('Bob')}</table>`,
+    );
+    expect(pageOf(container, TWO_ROWS.page)).toContain(`<table>${line('Bob')}${line('Alice')}</table>`);
+    // A known answer, not a wanted one. A build that stops here changes the reviewed report
+    for (const { answers } of stored.twoRows)
+      for (const a of Object.values(answers)) {
+        expect(a).toMatchObject({ check: 'same', strict: { owner: 'Alice', error: null } });
+        expect(a.heal.accepted).toBeNull();
+      }
   });
 
   it('tc415 the merged fix needs its own folder and its exact commit', async () => {

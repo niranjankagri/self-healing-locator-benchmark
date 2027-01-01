@@ -109,6 +109,14 @@ export const ATTEMPTS: Attempt[] = [
   },
 ];
 
+/** The page of HealGuard issue #14, as it is written there: two rows, each with a form around the button, then swapped. */
+export const TWO_ROWS = {
+  container: 'form-in-row',
+  recorded: [ALICE, BOB],
+  page: { users: [BOB, ALICE] },
+  owner: ALICE,
+};
+
 /** Where a button is on the page, so a test never depends on a mark the healer could use. */
 export function positionOf(page: PageState, owner: string): number {
   const position = owners(page).indexOf(owner);

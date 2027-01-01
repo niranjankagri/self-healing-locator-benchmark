@@ -10,21 +10,41 @@ HealGuard 1.1.0 is compared with the merged fix for F-19, commit [`4769342`](htt
 
 Two findings, kept apart: the verifier behind `resolve()` (F-22, [issue #14](https://github.com/SuneetMalhotra/healguard/issues/14)) and automatic healing in containers that are not recorded (F-23, [issue #15](https://github.com/SuneetMalhotra/healguard/issues/15)). ✓ marks what is reached.
 
-| Build | Baseline by | Strict fallback returns another user (goal 0) | Strict primary locator returns another user (goal 0) | Identifiable Bob is returned (goal all) | `heal()` takes another user, container not recorded (goal 0) |
-| --- | --- | --- | --- | --- | --- |
-| 1.1.0 | 1.0.0 | 28/40 | 7/10 | 8/8 ✓ | 16/20 |
-| 1.1.0 | itself | 28/40 | 7/10 | 8/8 ✓ | 16/20 |
-| Merged fix | 1.0.0 | 21/40 | 7/10 | 8/8 ✓ | 12/20 |
-| Merged fix | itself | 21/40 | 7/10 | 8/8 ✓ | 12/20 |
+| Build | Baseline by | Strict fallback returns another user (goal 0) | Strict primary locator returns another user (goal 0) | Identifiable Bob is returned (goal all) | `heal()` takes another user, container not recorded (goal 0) | `heal()` takes another user, other layouts (goal 0) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1.1.0 | 1.0.0 | 28/40 | 7/10 | 8/8 ✓ | 16/20 | 1/30 |
+| 1.1.0 | itself | 28/40 | 7/10 | 8/8 ✓ | 16/20 | 1/30 |
+| Merged fix | 1.0.0 | 21/40 | 7/10 | 8/8 ✓ | 12/20 | 0/30 ✓ |
+| Merged fix | itself | 21/40 | 7/10 | 8/8 ✓ | 12/20 | 0/30 ✓ |
+
+Checks over **all** attempts, also the ones where the locator finds Bob. The first includes the two strict columns above. The second would catch a wrong button even where the verdict is right: the locator finds Bob, and the test gets Alice.
+
+| Build | Baseline by | Strict mode returns another user (goal 0) | A mode returns another button than the one it checked (goal 0) |
+| --- | --- | --- | --- |
+| 1.1.0 | 1.0.0 | 35/90 | 0/180 ✓ |
+| 1.1.0 | itself | 35/90 | 0/180 ✓ |
+| Merged fix | 1.0.0 | 28/90 | 0/180 ✓ |
+| Merged fix | itself | 28/90 | 0/180 ✓ |
 
 The same answers without a goal. Without strict mode, HealGuard returns a button it calls `uncertain`; that is how the mode is meant. Under a card heading Bob stays `uncertain` once the cards change places, so that layout is not part of the goal for Bob.
 
-| Build | Baseline by | Default mode returns another user | Strict mode returns Bob | `heal()` takes another user, other layouts | `heal()` takes Bob while he is there |
-| --- | --- | --- | --- | --- | --- |
-| 1.1.0 | 1.0.0 | 40/50 | 30/40 | 1/30 | 9/20 |
-| 1.1.0 | itself | 40/50 | 30/40 | 1/30 | 9/20 |
-| Merged fix | 1.0.0 | 40/50 | 24/40 | 0/30 | 9/20 |
-| Merged fix | itself | 40/50 | 24/40 | 0/30 | 9/20 |
+| Build | Baseline by | Default mode returns another user | Strict mode returns Bob | `heal()` takes Bob while he is there |
+| --- | --- | --- | --- | --- |
+| 1.1.0 | 1.0.0 | 40/50 | 30/40 | 9/20 |
+| 1.1.0 | itself | 40/50 | 30/40 | 9/20 |
+| Merged fix | 1.0.0 | 40/50 | 24/40 | 9/20 |
+| Merged fix | itself | 40/50 | 24/40 | 9/20 |
+
+### The two rows of issue #14
+
+The page as it is in [issue #14](https://github.com/SuneetMalhotra/healguard/issues/14): Alice and Bob only, a form around each button, then swapped. The fallback finds the second button, which is Alice's now. Counted apart from the tables above. Goal: stopped.
+
+| Build | Baseline by | `check()` | Strict `resolve()` returns | `heal()` takes |
+| --- | --- | --- | --- | --- |
+| 1.1.0 | 1.0.0 | `same` | **Alice** | none |
+| 1.1.0 | itself | `same` | **Alice** | none |
+| Merged fix | 1.0.0 | `same` | **Alice** | none |
+| Merged fix | itself | `same` | **Alice** | none |
 
 ## What strict `resolve()` returns
 

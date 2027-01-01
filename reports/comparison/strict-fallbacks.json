@@ -7097,5 +7097,81 @@
         }
       }
     }
+  ],
+  "twoRows": [
+    {
+      "baseline": "older",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          },
+          "heal": {
+            "status": "abstained",
+            "accepted": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          },
+          "heal": {
+            "status": "abstained",
+            "accepted": null
+          }
+        }
+      }
+    },
+    {
+      "baseline": "own",
+      "answers": {
+        "1.1.0": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          },
+          "heal": {
+            "status": "abstained",
+            "accepted": null
+          }
+        },
+        "1.1.0+main.4769342": {
+          "check": "same",
+          "verdict": "same",
+          "default": {
+            "owner": "Alice",
+            "error": null
+          },
+          "strict": {
+            "owner": "Alice",
+            "error": null
+          },
+          "heal": {
+            "status": "abstained",
+            "accepted": null
+          }
+        }
+      }
+    }
   ]
 }

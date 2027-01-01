@@ -6,7 +6,8 @@ This project follows [Semantic Versioning](https://semver.org).
 
 - `npm run compare:fallbacks` asks whose button strict `resolve()` returns after rows changed: 10 layouts, 9 attempts, two kinds
   of baselines, three browsers. The [report](docs/STRICT_FALLBACKS.md) keeps the verifier (F-22, HealGuard issue #14) and automatic
-  healing (F-23, issue #15) apart and names the goals a fix has to reach
+  healing (F-23, issue #15) apart and names the goals a fix has to reach. A wrong button counts in every attempt, also when the
+  locator finds the right one. The two rows of issue #14 are a case of their own
 - `--healguard 1.1.0+main.4769342` runs the benchmark with the fix for F-19 as it was merged upstream. F-19 and F-21 are merged and
   await a release, F-22 and F-23 are fixed in part
 - `npm run compare:containers` asks HealGuard about a button whose row or form is gone: 16 kinds of containers, three browsers.

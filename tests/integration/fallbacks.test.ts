@@ -14,7 +14,7 @@ it('tc416 check(), resolve() and heal() of 1.1.0 answer as reviewed after the ro
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'bench-fallbacks-'));
   const browser = await launch('chromium', true);
   try {
-    const { attempts, heals } = await askFallbacks(browser, temp, ['1.1.0'], chosen);
+    const { attempts, heals, twoRows } = await askFallbacks(browser, temp, ['1.1.0'], chosen);
     const stored = readJson<FallbackSummary>(REVIEWED_FALLBACKS.json);
     const mine = <T extends { container: string }>(rows: T[]): T[] =>
       rows.filter((r) => chosen.some((c) => c.id === r.container));
@@ -22,6 +22,8 @@ it('tc416 check(), resolve() and heal() of 1.1.0 answer as reviewed after the ro
     expect(heals).toHaveLength(2 * 3 * Object.keys(PAGES).length);
     for (const [i, r] of attempts.entries()) expect(mine(stored.attempts)[i]).toMatchObject(r);
     for (const [i, r] of heals.entries()) expect(mine(stored.heals)[i]).toMatchObject(r);
+    expect(twoRows).toHaveLength(2);
+    for (const [i, r] of twoRows.entries()) expect(stored.twoRows[i]).toMatchObject(r);
   } finally {
     await browser.close();
     fs.rmSync(temp, { recursive: true, force: true });

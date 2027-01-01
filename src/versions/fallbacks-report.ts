@@ -122,6 +122,7 @@ export function fallbackMarkdown(s: FallbackSummary): string {
         'Strict primary locator returns another user (goal 0)',
         'Identifiable Bob is returned (goal all)',
         '`heal()` takes another user, container not recorded (goal 0)',
+        '`heal()` takes another user, other layouts (goal 0)',
       ],
       per.map(({ build, baseline, c }) => [
         label(build),
@@ -130,6 +131,23 @@ export function fallbackMarkdown(s: FallbackSummary): string {
         zero(c.strictPrimary),
         all(c.identifiedBob),
         zero(c.healUnseen),
+        zero(c.healOther),
+      ]),
+    ),
+    'Checks over **all** attempts, also the ones where the locator finds Bob. The first includes the two strict columns above. The second would ' +
+      'catch a wrong button even where the verdict is right: the locator finds Bob, and the test gets Alice.',
+    table(
+      [
+        'Build',
+        'Baseline by',
+        'Strict mode returns another user (goal 0)',
+        'A mode returns another button than the one it checked (goal 0)',
+      ],
+      per.map(({ build, baseline, c }) => [
+        label(build),
+        short(baseline),
+        zero(c.strictWrong),
+        zero(c.swappedButton),
       ]),
     ),
     'The same answers without a goal. Without strict mode, HealGuard returns a button it calls `uncertain`; that is how the mode is meant. ' +
@@ -140,7 +158,6 @@ export function fallbackMarkdown(s: FallbackSummary): string {
         'Baseline by',
         'Default mode returns another user',
         'Strict mode returns Bob',
-        '`heal()` takes another user, other layouts',
         '`heal()` takes Bob while he is there',
       ],
       per.map(({ build, baseline, c }) => [
@@ -148,9 +165,21 @@ export function fallbackMarkdown(s: FallbackSummary): string {
         short(baseline),
         share(c.defaultMode),
         share(c.bobStrict),
-        share(c.healOther),
         share(c.healBob),
       ]),
+    ),
+    '### The two rows of issue #14',
+    `The page as it is in [issue #14](${ISSUES}/14): Alice and Bob only, a form around each button, then swapped. The fallback finds the second button, which is ` +
+      "Alice's now. Counted apart from the tables above. Goal: stopped.",
+    table(
+      ['Build', 'Baseline by', '`check()`', 'Strict `resolve()` returns', '`heal()` takes'],
+      s.builds.flatMap((build) =>
+        s.twoRows.map(({ baseline, answers }) => {
+          const a = answers[build];
+          if (!a) throw new Error(`two rows: no answer of ${build}`);
+          return [label(build), short(baseline), `\`${a.check}\``, owner(a.strict.owner), healText(a.heal)];
+        }),
+      ),
     ),
     '## What strict `resolve()` returns',
     `The verdict, then whose button the test gets. **Bold** is another user, \`stopped\` is a \`FalseHealError\`. \`${release} -> merged fix\` where they differ.`,
